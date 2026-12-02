@@ -7,6 +7,7 @@ import SocialIcons from "./SocialIcons";
 import { useT } from "../contexts/LanguageContext";
 import { itemEnter, transitions } from "../lib/motion";
 import { cvHref } from "../lib/cv";
+import Logo from "./Logo";
 import "../styles/Header.css";
 
 export const SECTIONS = ["home", "about", "skills", "projects", "experience", "contact"];
@@ -87,7 +88,7 @@ const Header = () => {
 
         <div className="header-inner">
           <button className="brand" onClick={() => go("home")} aria-label={t.home}>
-            JM<span className="brand-dot">.</span>
+            <Logo className="brand-logo" />
           </button>
 
           <nav className="nav-desktop" aria-label={t.mainNav}>
