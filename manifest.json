@@ -3,7 +3,17 @@
   "name": "João Marcos | Full Stack & QA",
   "icons": [
     {
-      "src": "icons/foto.png",
+      "src": "icons/logo.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "icons/logo-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icons/logo-512.png",
       "type": "image/png",
       "sizes": "512x512"
     }
