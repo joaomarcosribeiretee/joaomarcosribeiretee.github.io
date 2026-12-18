@@ -1,65 +1,95 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="_cover.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@1,800&display=block">
 <style>
-  :root { --c1: #8b5cf6; --c2: #22c55e; }
-  .screen { background: #0f0f14; }
-  .p1 { left: 330px; top: 160px; transform: rotate(-7deg); }
-  .p2 { left: 640px; top: 120px; z-index: 2; }
-  .p3 { left: 950px; top: 160px; transform: rotate(7deg); }
-  .pad { padding: 18px 20px; }
-  .brand { text-align: center; font-weight: 800; letter-spacing: .2em; color: #a1a1aa; font-size: 13px; margin-top: 6px; }
-  h3 { margin-top: 18px; font-size: 22px; font-weight: 800; line-height: 1.2; }
-  .sub { font-size: 13px; color: #8a8a96; margin-top: 6px; line-height: 1.5; }
-  .day { margin-top: 12px; padding: 14px; border-radius: 14px; background: #17171f; border: 1px solid #262631; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
-  .day b { font-size: 15px; }
-  .day span { font-size: 12px; color: #8a8a96; }
-  .go { margin-top: 16px; height: 48px; border-radius: 12px; background: #22c55e; color: #052e14; display: grid; place-items: center; font-weight: 800; }
-  .set { display: grid; grid-template-columns: 22px 1fr 1fr 30px; gap: 8px; align-items: center; margin-top: 10px; font-variant-numeric: tabular-nums; }
-  .cell { height: 38px; border-radius: 10px; border: 1px solid #262631; background: #17171f; display: grid; place-items: center; font-weight: 700; }
-  .ok .cell { border-color: rgba(34,197,94,.5); background: rgba(34,197,94,.1); color: #86efac; }
-  .ck { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
-  .ok .ck { background: #22c55e; color: #052e14; } .no .ck { border: 1px solid #333340; }
-  .meal { margin-top: 10px; padding: 14px; border-radius: 14px; background: #17171f; border: 1px solid #262631; }
-  .meal-h { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; }
-  .macros { margin-top: 10px; display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; font-size: 11px; color: #8a8a96; }
-  .macros b { display: block; color: #fff; font-size: 15px; }
-  .ring { margin: 18px auto 0; width: 150px; height: 150px; border-radius: 50%; background: conic-gradient(#22c55e 0 72%, #262631 72% 100%); display: grid; place-items: center; }
-  .ring div { width: 118px; height: 118px; border-radius: 50%; background: #0f0f14; display: grid; place-items: center; text-align: center; font-size: 12px; color: #8a8a96; }
-  .ring b { display: block; color: #fff; font-size: 24px; }
-  .brain { left: 70px; top: 830px; padding: 14px 18px; border-radius: 14px; background: #17171f; border: 1px solid #262631; font-size: 14px; font-weight: 600; }
-  .brain b { color: #a78bfa; }
+  :root { --c1: #2fae4a; --c2: #3b82f6; --g: #39a845; }
+  .screen { background: #0e0e10; font-family: -apple-system, "Segoe UI", Inter, sans-serif; }
+  .p1 { left: 300px; top: 180px; transform: rotate(-6deg); }
+  .p2 { left: 635px; top: 130px; z-index: 2; }
+  .p3 { left: 970px; top: 180px; transform: rotate(6deg); }
+  .head { height: 92px; background: #0b1220; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; position: relative; }
+  .head .w { font-family: Kanit, sans-serif; font-style: italic; font-weight: 800; letter-spacing: .12em; color: #8a909c; font-size: 20px; }
+  .head .x { position: absolute; right: 22px; bottom: 14px; color: #8a909c; font-size: 16px; }
+  .status { position: absolute; top: 0; left: 0; right: 0; color: #fff; font-size: 13px; padding: 16px 26px 0; z-index: 2; }
+  .pad { padding: 16px 18px; }
+  .chip { margin: 4px auto 0; width: max-content; padding: 4px 12px; border-radius: 99px; background: rgba(57,168,69,.14); color: #4cc35a; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+  h3 { text-align: center; font-size: 21px; font-weight: 800; line-height: 1.2; margin-top: 10px; color: #fff; }
+  .sub { text-align: center; font-size: 11.5px; color: #8b8f99; margin-top: 6px; line-height: 1.45; }
+  .rs { margin-top: 14px; font-weight: 700; font-size: 14px; color: #fff; }
+  .day { margin-top: 9px; padding: 11px 12px; border-radius: 12px; background: #17171b; border: 1px solid #26262c; display: flex; gap: 10px; align-items: center; color: #fff; }
+  .day .n { width: 30px; height: 30px; border-radius: 50%; background: #4a4d55; display: grid; place-items: center; font-size: 13px; font-weight: 700; flex: none; }
+  .day b { display: block; font-size: 12.5px; line-height: 1.25; }
+  .day small { font-size: 10px; color: #8b8f99; letter-spacing: .05em; }
+  .ok { margin-top: 12px; height: 40px; border-radius: 10px; background: var(--g); display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff; }
+  .row2 { margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row2 div { height: 34px; border-radius: 9px; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+  .light { background: #e5e5e9; height: 100%; }
+  .light .pad { color: #111; }
+  .q { font-size: 12.5px; font-weight: 600; margin-top: 12px; }
+  .q em { color: #e11; font-style: normal; }
+  .in { margin-top: 6px; height: 34px; border-radius: 8px; background: #fff; border: 1px solid #ccc; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; font-size: 12.5px; }
+  .in.ph { color: #888; }
+  .sec { font-weight: 800; font-size: 14px; margin-top: 16px; }
+  .ex { margin: 14px 14px 0; padding: 12px; border-radius: 14px; background: #17171b; border: 1px solid #26262c; color: #fff; }
+  .ex .t { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
+  .ex .t span { font-size: 10px; padding: 3px 8px; border-radius: 99px; background: #4a4d55; }
+  .ex small { color: #8b8f99; font-size: 11px; }
+  .hdr { margin-top: 10px; display: grid; grid-template-columns: 26px 1fr 1fr 32px 16px; gap: 6px; font-size: 9px; color: #8b8f99; font-weight: 700; letter-spacing: .06em; text-align: center; }
+  .set { margin-top: 8px; display: grid; grid-template-columns: 26px 1fr 1fr 32px 16px; gap: 6px; align-items: center; text-align: center; font-size: 13px; font-weight: 700; }
+  .set .c { height: 32px; border-radius: 8px; border: 1px solid #2f7a3a; background: rgba(57,168,69,.1); color: #9be3a4; display: grid; place-items: center; }
+  .set .c.e { border-color: #33333b; background: #1d1d22; color: #777; }
+  .set .k { width: 30px; height: 30px; border-radius: 50%; background: var(--g); display: grid; place-items: center; font-size: 13px; }
+  .set .k.e { background: #2a2a30; }
+  .set .d { color: #e23b3b; font-size: 12px; }
+  .fin { margin: 14px 14px 0; height: 40px; border-radius: 10px; background: var(--g); display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff; letter-spacing: .04em; }
+  .can { margin: 8px 14px 0; height: 40px; border-radius: 10px; background: #f03535; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff; letter-spacing: .04em; }
+  .ai { left: 70px; top: 840px; padding: 14px 18px; border-radius: 14px; background: #17171b; border: 1px solid #26262c; font-size: 14px; font-weight: 600; }
+  .ai b { color: #4cc35a; }
 </style></head>
 <body><div class="stage">
   <div class="mark"><i></i>AI Fitness System <small>TCC · PUC-SP</small></div>
 
-  <div class="phone p1"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●●</span></div>
-    <div class="pad"><div class="brand">WEIGHT</div>
-      <h3>Dieta · Hipertrofia</h3><div class="sub">2.650 kcal · calculado para você</div>
-      <div class="ring"><div><b>1.908</b>de 2.650 kcal</div></div>
-      <div class="meal"><div class="meal-h"><span>Almoço</span><span>712 kcal</span></div>
-        <div class="macros"><div><b>48 g</b>proteína</div><div><b>82 g</b>carbo</div><div><b>18 g</b>gordura</div></div></div>
-      <div class="meal"><div class="meal-h"><span>Lanche</span><span>380 kcal</span></div></div>
-    </div></div></div>
+  <div class="phone p1"><div class="screen light"><div class="island"></div>
+    <div class="head"><span class="w">WEIGHT</span><span class="x">⇥</span></div>
+    <div class="pad">
+      <div class="q">Qual seu peso atual (kg)? <em>*</em></div><div class="in">83</div>
+      <div class="sec">Nível de Experiência</div>
+      <div class="q">Como você classificaria sua experiência com treinos? <em>*</em></div><div class="in">Avançado <span>▾</span></div>
+      <div class="q">Há quanto tempo você treina? <em>*</em></div><div class="in ph">Selecione o tempo <span>▾</span></div>
+      <div class="sec">Frequência e Tempo</div>
+      <div class="q">Quantos dias por semana? <em>*</em></div><div class="in">5 dias <span>▾</span></div>
+      <div class="q">Objetivos</div><div class="in">Ganhar massa muscular <span>▾</span></div>
+    </div>
+  </div></div>
 
-  <div class="phone p2"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●●</span></div>
-    <div class="pad"><div class="brand">WEIGHT</div>
-      <h3>Full Body Balance · Low Carb</h3>
-      <div class="sub">Plano gerado pela IA a partir da sua anamnese: 4x por semana, sem impacto no joelho.</div>
-      <div class="day"><div><b>Treino A</b><br><span>Peito · Costas · Core</span></div><span>55 min</span></div>
-      <div class="day"><div><b>Treino B</b><br><span>Pernas (sem impacto)</span></div><span>50 min</span></div>
-      <div class="day"><div><b>Treino C</b><br><span>Ombros · Braços</span></div><span>45 min</span></div>
-      <div class="go">✓ Aceitar treino</div>
-    </div></div></div>
+  <div class="phone p2"><div class="screen"><div class="island"></div>
+    <div class="head"><span class="w">WEIGHT</span><span class="x">⇥</span></div>
+    <div class="pad">
+      <div class="chip">TREINO CRIADO</div>
+      <h3>Foco Total em Hipertrofia Avançada</h3>
+      <div class="sub">Rotina intensa para ganho de massa balanceada, focando em volume e variação de ângulo.</div>
+      <div class="rs">Rotina Semanal</div>
+      <div class="day"><span class="n">1</span><div><b>Treino 01 - Peito e Tríceps Hipertrofia</b><small>AVANÇADO</small></div></div>
+      <div class="day"><span class="n">2</span><div><b>Treino 02 - Costas e Bíceps Hipertrofia</b><small>AVANÇADO</small></div></div>
+      <div class="day"><span class="n">3</span><div><b>Treino 03 - Pernas Intensivo</b><small>AVANÇADO</small></div></div>
+      <div class="ok">✓ ACEITAR TREINO</div>
+      <div class="row2"><div style="border:1px solid #555;color:#fff">Pedir Alterações</div><div style="border:1px solid #d33;color:#f55">Recusar</div></div>
+    </div>
+  </div></div>
 
-  <div class="phone p3"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●●</span></div>
-    <div class="pad"><div class="brand">WEIGHT</div>
-      <h3>Agachamento livre</h3><div class="sub">Série 3 de 4 · descanso 90s</div>
-      <div class="set ok"><span>1</span><div class="cell">40 kg</div><div class="cell">12</div><div class="ck">✓</div></div>
-      <div class="set ok"><span>2</span><div class="cell">45 kg</div><div class="cell">10</div><div class="ck">✓</div></div>
-      <div class="set no"><span>3</span><div class="cell">45 kg</div><div class="cell">–</div><div class="ck"></div></div>
-      <div class="set no"><span>4</span><div class="cell">45 kg</div><div class="cell">–</div><div class="ck"></div></div>
-      <div class="go" style="background:#262631;color:#d4d4d8">+ Adicionar série</div>
-    </div></div></div>
+  <div class="phone p3"><div class="screen"><div class="island"></div>
+    <div class="head"><span class="w">WEIGHT</span><span class="x">⇥</span></div>
+    <div class="ex">
+      <div class="t">Agachamento Livre <span>2/3 sets</span></div><small>Perna</small>
+      <div class="hdr"><span>SET</span><span>PESO (KG)</span><span>REPS</span><span>✓</span><span></span></div>
+      <div class="set"><span>1</span><span class="c">40</span><span class="c">12</span><span class="k">✓</span><span class="d">🗑</span></div>
+      <div class="set"><span>2</span><span class="c">80</span><span class="c">10</span><span class="k">✓</span><span class="d">🗑</span></div>
+      <div class="set"><span>3</span><span class="c e">—</span><span class="c e">—</span><span class="k e"></span><span class="d">🗑</span></div>
+    </div>
+    <div class="ex"><div class="t">Cadeira Extensora <span>0/3 sets</span></div><small>Perna</small></div>
+    <div class="fin">FINALIZAR TREINO</div>
+    <div class="can">CANCELAR TREINO</div>
+  </div></div>
 
-  <div class="float brain">GPT-4o mini · <b>fine-tuning</b> · FastAPI</div>
+  <div class="ai float">Anamnese → <b>OpenAI</b> → treino e dieta personalizados</div>
 </div></body></html>

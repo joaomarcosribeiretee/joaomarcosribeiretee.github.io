@@ -1,69 +1,101 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="_cover.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600&display=block">
 <style>
-  :root { --c1: #38bdf8; --c2: #6366f1; }
-  .app { left: 200px; top: 140px; width: 1200px; height: 760px; display: grid; grid-template-rows: 44px 1fr; }
-  .body { display: grid; grid-template-columns: 220px 1fr; }
-  .side { border-right: 1px solid var(--line); padding: 24px 16px; display: flex; flex-direction: column; gap: 4px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; margin: 0 8px 22px; }
-  .logo i { width: 26px; height: 18px; border-radius: 14px 14px 6px 6px; background: linear-gradient(135deg, #7dd3fc, #6366f1); }
-  .nav { padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--text-2); }
-  .nav.on { background: rgba(99,102,241,.16); color: #fff; }
-  .main { padding: 26px 30px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto 1fr auto; gap: 16px; }
-  .main h2 { grid-column: 1 / -1; font-size: 22px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
-  .kpi { padding: 18px; }
-  .kpi .v { margin-top: 10px; font-size: 26px; font-weight: 700; }
-  .kpi .d { margin-top: 6px; font-size: 13px; color: #34d399; font-weight: 600; }
-  .kpi .d.neg { color: #f87171; }
-  .chart { grid-column: span 3; padding: 20px; display: flex; flex-direction: column; }
-  .chart svg { flex: 1; margin-top: 12px; }
-  .alloc { padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-  .legend { width: 100%; display: grid; gap: 8px; font-size: 13px; }
-  .legend div { display: flex; justify-content: space-between; color: var(--text-2); }
-  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 8px; }
-  .bills { grid-column: 1 / -1; padding: 16px 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .bill { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
-  .bill span:last-child { font-weight: 700; }
+  :root { --c1: #c9a35a; --c2: #1f7a55; --gold: #d4ad62; --green: #7fd6a3; --red: #e8806f; --pane: #111815; --ln: rgba(255,255,255,.07); }
+  body { font-family: Outfit, sans-serif; }
+  .app { left: 170px; top: 140px; width: 1260px; height: 790px; background: #0a0f0d; border-color: rgba(212,173,98,.18); display: grid; grid-template-columns: 230px 1fr; }
+  .side { background: #0d1311; border-right: 1px solid var(--ln); padding: 26px 18px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: Fraunces, serif; font-size: 24px; font-weight: 600; margin: 0 6px 24px; }
+  .new { display: flex; justify-content: space-between; align-items: center; height: 42px; padding: 0 14px; border-radius: 10px; background: var(--gold); color: #1d1606; font-weight: 600; font-size: 15px; }
+  .new small { font-size: 11px; opacity: .6; }
+  .nav { margin-top: 6px; padding: 10px 12px; border-radius: 9px; font-size: 15px; color: #9aa59f; display: flex; gap: 12px; align-items: center; }
+  .nav i { width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 4px; opacity: .8; }
+  .nav.on { background: rgba(212,173,98,.1); color: var(--gold); box-shadow: inset 3px 0 0 var(--gold); }
+  .sec { margin: 22px 12px 4px; font-size: 11px; letter-spacing: .16em; color: #66716b; }
+  .main { padding: 0 34px; }
+  .top { height: 66px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--ln); margin: 0 -34px 26px; padding: 0 34px; font-size: 14px; color: #8b968f; }
+  .top b { color: #fff; font-weight: 500; }
+  .top .m { color: #fff; font-weight: 500; letter-spacing: .02em; }
+  .hero { border-radius: 26px; background: linear-gradient(160deg, #18221e, #101613); border: 1px solid var(--ln); padding: 32px 40px; display: grid; grid-template-columns: 1fr 1px 300px; gap: 36px; }
+  .eyebrow { font-size: 12px; letter-spacing: .18em; color: var(--gold); font-weight: 600; }
+  .lbl { margin-top: 12px; color: #a7b2ab; font-size: 16px; }
+  .big { font-family: Fraunces, serif; font-size: 84px; line-height: 1.05; color: var(--green); letter-spacing: -.02em; margin-top: 4px; }
+  .flow { margin-top: 20px; display: grid; gap: 16px; }
+  .flow .r { display: flex; justify-content: space-between; font-size: 15px; color: #c8d0cb; }
+  .flow .r span:last-child b { color: #fff; font-size: 19px; font-weight: 500; margin-left: 10px; }
+  .flow .r em { font-style: normal; font-size: 12px; color: var(--green); }
+  .bar { height: 6px; margin-top: 8px; background: rgba(255,255,255,.06); }
+  .vr { background: var(--ln); }
+  .pat .lbl { margin-top: 26px; }
+  .pat .v { font-size: 34px; font-weight: 500; margin-top: 6px; }
+  .pat p { font-size: 13px; color: #7d8882; margin-top: 4px; }
+  .lower { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .box { border-radius: 22px; background: var(--pane); border: 1px solid var(--ln); padding: 22px 26px; }
+  .box h5 { font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; }
+  .box h5 small { font-size: 13px; color: #7d8882; font-weight: 400; }
+  .cat { margin-top: 16px; font-size: 14px; }
+  .cat .r { display: flex; justify-content: space-between; color: #d8ded9; }
+  .cat .r span:last-child { color: #fff; }
+  .cat .bar span { background: var(--gold); }
+  .tx { margin-top: 14px; display: flex; align-items: center; gap: 14px; }
+  .tx i { width: 36px; height: 36px; border-radius: 10px; background: #1b2420; display: grid; place-items: center; font-style: normal; color: var(--red); font-size: 15px; }
+  .tx i.in { color: var(--green); }
+  .tx div { flex: 1; font-size: 15px; }
+  .tx div small { display: block; font-size: 12px; color: #7d8882; margin-top: 2px; }
+  .tx b { font-weight: 500; font-size: 15px; }
 </style></head>
 <body><div class="stage">
   <div class="mark"><i></i>Nublar <small>Finanças pessoais</small></div>
   <div class="win app">
-    <div class="win-bar"><b></b><b></b><b></b></div>
-    <div class="body">
-      <aside class="side">
-        <div class="logo"><i></i>Nublar</div>
-        <div class="nav on">Início</div><div class="nav">Contas</div><div class="nav">Lançamentos</div><div class="nav">Cartões</div><div class="nav">Investimentos</div><div class="nav">Metas</div><div class="nav">Calendário</div>
-      </aside>
-      <section class="main">
-        <h2>Como está minha vida financeira? <span class="pill">Outubro 2026</span></h2>
-        <div class="card kpi"><div class="label">Patrimônio</div><div class="v num">R$ 84.320</div><div class="d">+3,2% no mês</div></div>
-        <div class="card kpi"><div class="label">Receitas</div><div class="v num">R$ 9.450</div><div class="d">Salário + freela</div></div>
-        <div class="card kpi"><div class="label">Despesas</div><div class="v num">R$ 5.870</div><div class="d neg">62% da renda</div></div>
-        <div class="card kpi"><div class="label">Comprometido</div><div class="v num">R$ 2.140</div><div class="d" style="color:var(--text-2)">próximos 3 meses</div></div>
-        <div class="card chart">
-          <div class="label">Evolução do patrimônio</div>
-          <svg viewBox="0 0 700 220" preserveAspectRatio="none">
-            <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity=".45"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs>
-            <g stroke="rgba(255,255,255,.06)"><line x1="0" y1="55" x2="700" y2="55"/><line x1="0" y1="110" x2="700" y2="110"/><line x1="0" y1="165" x2="700" y2="165"/></g>
-            <path d="M0,190 C60,182 90,170 140,168 S240,150 290,140 S380,128 430,110 S520,96 570,70 S650,48 700,38 L700,220 L0,220Z" fill="url(#g)"/>
-            <path d="M0,190 C60,182 90,170 140,168 S240,150 290,140 S380,128 430,110 S520,96 570,70 S650,48 700,38" fill="none" stroke="#818cf8" stroke-width="3"/>
-            <circle cx="700" cy="38" r="6" fill="#c7d2fe"/>
+    <aside class="side">
+      <div class="logo"><svg width="30" height="24" viewBox="0 0 30 24"><path d="M2 21 C6 9 9 4 12 12 S18 20 21 8 S26 2 28 4" fill="none" stroke="#2fa676" stroke-width="3.2" stroke-linecap="round"/><path d="M3 22 L9 6 L15 18 L21 4" fill="none" stroke="#d4ad62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Nublar</div>
+      <div class="new">+ &nbsp;Novo lançamento <small>N</small></div>
+      <div class="nav on" style="margin-top:20px"><i></i>Início</div><div class="nav"><i></i>Análises</div><div class="nav"><i></i>Lançamentos</div>
+      <div class="sec">PATRIMÔNIO</div>
+      <div class="nav"><i></i>Instituições</div><div class="nav"><i></i>Investimentos</div><div class="nav"><i></i>Cartões</div><div class="nav"><i></i>Faturas</div>
+      <div class="sec">PLANEJAMENTO</div>
+      <div class="nav"><i></i>Orçamentos</div><div class="nav"><i></i>Metas</div>
+    </aside>
+    <section class="main">
+      <div class="top"><span><span style="color:var(--gold)">●</span>&nbsp; Meu espaço &nbsp;/&nbsp; <b>Início</b></span><span class="m">‹ &nbsp; Dezembro 2026 &nbsp; ›</span><span>◉</span></div>
+      <div class="hero">
+        <div>
+          <div class="eyebrow">DEZEMBRO 2026</div>
+          <div class="lbl">Sobrou este mês</div>
+          <div class="big num">R$ 5.714,13</div>
+          <div class="flow">
+            <div><div class="r"><span>Entrou</span><span><em>+17% vs nov</em><b class="num">R$ 9.955,15</b></span></div><div class="bar"><span style="width:100%;background:var(--green)"></span></div></div>
+            <div><div class="r"><span>Saiu</span><span><em style="color:#8b968f">−0% vs nov</em><b class="num">R$ 4.241,02</b></span></div><div class="bar"><span style="width:43%;background:var(--red)"></span></div></div>
+          </div>
+        </div>
+        <div class="vr"></div>
+        <div class="pat">
+          <div class="lbl">Patrimônio</div>
+          <div class="v num">R$ 48.815,35</div>
+          <p>R$ 48.815,35 em contas</p>
+          <svg width="300" height="90" viewBox="0 0 300 90" style="margin-top:18px">
+            <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4ad62" stop-opacity=".35"/><stop offset="1" stop-color="#d4ad62" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0,70 L60,70 C90,70 110,58 140,52 S190,40 220,34 S270,18 300,10 L300,90 L0,90Z" fill="url(#pg)"/>
+            <path d="M0,70 L60,70 C90,70 110,58 140,52 S190,40 220,34 S270,18 300,10" fill="none" stroke="#d4ad62" stroke-width="2.5"/>
           </svg>
+          <p style="color:var(--green);font-weight:600">12 meses · +163,9%</p>
         </div>
-        <div class="card alloc">
-          <div class="label" style="align-self:flex-start">Investimentos</div>
-          <svg width="140" height="140" viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#1f1f29" stroke-width="6"/>
-            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#818cf8" stroke-width="6" stroke-dasharray="45 55" stroke-dashoffset="25"/>
-            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="30 70" stroke-dashoffset="80"/>
-            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#a1a1ab" stroke-width="6" stroke-dasharray="25 75" stroke-dashoffset="50"/></svg>
-          <div class="legend"><div><span><i style="background:#818cf8"></i>Renda fixa</span><span>45%</span></div><div><span><i style="background:#38bdf8"></i>Ações / FIIs</span><span>30%</span></div><div><span><i style="background:#a1a1ab"></i>Cripto</span><span>25%</span></div></div>
+      </div>
+      <div class="lower">
+        <div class="box"><h5>Para onde foi o dinheiro <small>Análises</small></h5>
+          <div class="cat"><div class="r"><span>Contas da casa</span><span class="num">52% &nbsp;R$ 2.200,00</span></div><div class="bar"><span style="width:100%"></span></div></div>
+          <div class="cat"><div class="r"><span>Mercado</span><span class="num">29% &nbsp;R$ 1.231,40</span></div><div class="bar"><span style="width:56%"></span></div></div>
+          <div class="cat"><div class="r"><span>Transporte</span><span class="num">9% &nbsp;R$ 380,20</span></div><div class="bar"><span style="width:17%"></span></div></div>
+          <div class="cat"><div class="r"><span>Restaurantes e delivery</span><span class="num">7% &nbsp;R$ 291,30</span></div><div class="bar"><span style="width:13%"></span></div></div>
         </div>
-        <div class="card bills">
-          <div class="bill"><span class="muted">Fatura Nubank · 10/11</span><span class="num">R$ 1.284</span></div>
-          <div class="bill"><span class="muted">Aluguel · 05/11</span><span class="num">R$ 1.900</span></div>
-          <div class="bill"><span class="muted">Notebook 4/10 · 15/11</span><span class="num">R$ 412</span></div>
+        <div class="box"><h5>Últimos lançamentos <small>Ver todos</small></h5>
+          <div class="tx"><i>↑</i><div>Cinema e streaming<small>Lazer · Nubank · Conta corrente</small></div><b class="num">− R$ 110,15</b></div>
+          <div class="tx"><i class="in">↓</i><div>Projeto freelance<small>Freelance · Itaú · Conta corrente</small></div><b class="num" style="color:var(--green)">+ R$ 1.455,15</b></div>
+          <div class="tx"><i>↑</i><div>Feira e hortifruti<small>Mercado · Nubank · Conta corrente</small></div><b class="num">− R$ 303,38</b></div>
+          <div class="tx"><i>↑</i><div>Restaurantes<small>Restaurantes e delivery · Nubank</small></div><b class="num">− R$ 291,30</b></div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </div>
 </div></body></html>
