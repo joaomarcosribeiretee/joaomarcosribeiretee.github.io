@@ -7,6 +7,21 @@
 
 const GH = "https://github.com/joaomarcosribeiretee";
 
+// Hover previews on the cards: public/projects/videos/<id>.webm and .mp4 (960x600,
+// muted, ~15 s loop). Add an id here once its files are in that folder.
+const PREVIEWS = [
+  "relampago",
+  "nublar",
+  "medprotocol",
+  "rotas",
+  "heart",
+  "tccFitness",
+  "ultrafit",
+  "marketplace",
+  "ligamaster",
+  "flashcards",
+];
+
 export const PROJECT_FILTERS = ["all", "ai", "web", "mobile"];
 
 export const projects = [
@@ -128,4 +143,9 @@ export const projects = [
     video: "https://www.youtube-nocookie.com/embed/VL5EffGGRXs",
     team: ["João Marcos Ribeirete Garbelini", "Felipe Espel", "Gustavo Leite Ioels", "Gabriel Souza de Carvalho"],
   },
-].map((p) => ({ ...p, cover: `${process.env.PUBLIC_URL}/projects/${p.id}.webp` }));
+].map((p) => ({
+  ...p,
+  cover: `${process.env.PUBLIC_URL}/projects/${p.id}.webp`,
+  // path without extension; the card offers .webm first, then .mp4
+  preview: PREVIEWS.includes(p.id) ? `${process.env.PUBLIC_URL}/projects/videos/${p.id}` : null,
+}));

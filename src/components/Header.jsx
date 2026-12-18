@@ -1,20 +1,22 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll } from "framer-motion";
-import { FiDownload } from "react-icons/fi";
+import { FiCommand, FiDownload } from "react-icons/fi";
 import LanguageToggle from "./LanguageToggle";
 import ThemeToggle from "./ThemeToggle";
 import SocialIcons from "./SocialIcons";
 import { useT } from "../contexts/LanguageContext";
 import { itemEnter, transitions } from "../lib/motion";
 import { cvHref } from "../lib/cv";
+import { smoothScrollTo } from "../lib/smoothScroll";
+import { isMac, openCommandPalette } from "../lib/commandPalette";
+import "../styles/CommandPalette.css";
 import Logo from "./Logo";
+import { useCvFx } from "./effects/CvSheet";
 import "../styles/Header.css";
 
 export const SECTIONS = ["home", "about", "skills", "projects", "experience", "contact"];
 
-export const scrollToSection = (id) => {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-};
+export const scrollToSection = (id) => smoothScrollTo(document.getElementById(id));
 
 const useActiveSection = () => {
   const [active, setActive] = useState("home");
@@ -42,6 +44,7 @@ const Header = () => {
   const t = useT("header");
   const contact = useT("contact");
   const meta = useT("meta");
+  const cvFx = useCvFx();
   const active = useActiveSection();
   const { scrollYProgress } = useScroll();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -108,6 +111,18 @@ const Header = () => {
           </nav>
 
           <div className="header-actions">
+            <button
+              type="button"
+              className="palette-trigger"
+              data-magnetic
+              onClick={openCommandPalette}
+              aria-label={t.palette}
+              aria-keyshortcuts={isMac() ? "Meta+K" : "Control+K"}
+              title={`${t.palette} (${isMac() ? "⌘" : "Ctrl"}+K)`}
+            >
+              <FiCommand aria-hidden="true" />
+              <kbd aria-hidden="true">{isMac() ? "⌘K" : "Ctrl K"}</kbd>
+            </button>
             <ThemeToggle />
             <LanguageToggle />
             <button
@@ -158,7 +173,14 @@ const Header = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1, transition: itemEnter(SECTIONS.length, 0.04) }}
               >
-                <a className="btn btn-ghost" href={cvHref(meta)} download={meta.cvFile} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="btn btn-ghost"
+                  href={cvHref(meta)}
+                  download={meta.cvFile}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => cvFx.celebrate(e.currentTarget)}
+                >
                   <FiDownload aria-hidden="true" /> {contact.downloadCV}
                 </a>
                 <SocialIcons variant="inline" />
@@ -167,6 +189,7 @@ const Header = () => {
           </motion.div>
         )}
       </AnimatePresence>
+      {cvFx.fx}
     </>
   );
 };

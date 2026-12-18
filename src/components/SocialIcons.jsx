@@ -34,7 +34,15 @@ const SocialIcons = ({ variant = "inline" }) => {
       aria-label={t.social}
     >
       {SOCIALS.map(({ label, href, Icon }) => (
-        <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={label}
+          title={label}
+          data-magnetic={variant === "rail" ? "" : undefined}
+        >
           <Icon aria-hidden="true" />
         </a>
       ))}

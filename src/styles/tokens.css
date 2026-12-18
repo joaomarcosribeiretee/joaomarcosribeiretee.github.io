@@ -40,6 +40,7 @@
   --wave: #737373;
   --mask: #000;
   --media-bg: #000;
+  --tilt-glare: rgba(255, 255, 255, 0.09);
 
   /* character effects (see src/components/effects) */
   --fx-ink-rgb: 255 255 255;
@@ -49,6 +50,8 @@
   --fx-ring: rgba(150, 195, 255, 0.9);
   --fx-trail-end: #ffffff;
   --fx-core: #ffffff;
+  --fx-skid: rgba(255, 255, 255, 0.13); /* tyre marks */
+  --fx-smoke: rgba(222, 226, 234, 0.55);
 
   /* type */
   --font-display: "Space Grotesk", system-ui, sans-serif;
@@ -117,6 +120,7 @@
   --scrim: rgba(10, 12, 16, 0.5);
   --grabber: rgba(20, 24, 32, 0.25);
   --wave: #94a3b8;
+  --tilt-glare: rgba(0, 115, 154, 0.08);
 
   --fx-ink-rgb: 20 28 40;
   --fx-streak: rgba(20, 28, 40, 0.6);
@@ -124,6 +128,8 @@
   --fx-vignette: rgba(30, 42, 64, 0.4);
   --fx-ring: rgba(30, 107, 255, 0.75);
   --fx-trail-end: #1346b8;
+  --fx-skid: rgba(20, 22, 28, 0.3);
+  --fx-smoke: rgba(110, 116, 128, 0.38);
   /* the pale yellow of the Flash bolts disappears on white: only the light theme sets this */
   --fx-bolt: #d99200;
   --fx-sparkle-edge: #1a0a00;

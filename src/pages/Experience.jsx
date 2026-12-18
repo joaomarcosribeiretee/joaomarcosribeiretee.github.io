@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { motion, useScroll } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { FiBriefcase, FiBookOpen } from "react-icons/fi";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
@@ -8,10 +8,33 @@ import { scrollToSection } from "../components/Header";
 import { requestProjectsFilter } from "../lib/projectsFilter";
 import "../styles/Experience.css";
 
-// A vertical timeline whose line fills as the user scrolls through it.
+const TRACK_INSET = 8; // px the track starts below the list's top (and ends above its bottom)
+
+// The card lights up under the mouse (CSS reads --mx/--my).
+const spotlight = (e) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+};
+
+// A vertical timeline whose line fills as the user scrolls through it. A glowing head
+// rides the end of the fill, and each dot lights up once the line reaches it.
 const Timeline = ({ label, Icon, items, copy, offset = 0 }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
+  const headTop = useTransform(scrollYProgress, (v) => `${v * 100}%`);
+  const headOpacity = useTransform(scrollYProgress, [0, 0.02, 0.98, 1], [0, 1, 1, 0]);
+
+  // dots are toggled straight on the DOM: no re-render while scrolling
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const list = ref.current;
+    if (!list) return;
+    const track = list.offsetHeight - TRACK_INSET * 2;
+    list.querySelectorAll(".timeline-dot").forEach((dot) => {
+      const center = dot.parentElement.offsetTop + dot.offsetTop + dot.offsetHeight / 2;
+      dot.classList.toggle("is-reached", v * track >= center - TRACK_INSET - 1);
+    });
+  });
 
   return (
     <div className="timeline-col">
@@ -23,11 +46,14 @@ const Timeline = ({ label, Icon, items, copy, offset = 0 }) => {
         <span className="timeline-track" aria-hidden="true">
           <motion.span className="timeline-fill" style={{ scaleY: scrollYProgress }} />
         </span>
+        <span className="timeline-rail" aria-hidden="true">
+          <motion.span className="timeline-head" style={{ top: headTop, opacity: headOpacity }} />
+        </span>
 
         {items.map((item, i) => (
           <Reveal as="li" key={`${item.company}-${item.role}`} index={offset + i + 1} className="timeline-item">
             <span className={`timeline-dot ${item.current ? "is-current" : ""}`} aria-hidden="true" />
-            <div className="timeline-card">
+            <div className="timeline-card" onPointerMove={spotlight}>
               <p className="timeline-period">{item.period}</p>
               <h3 className="timeline-role">{item.role}</h3>
               <p className="timeline-company">{item.company}</p>

@@ -1,9 +1,34 @@
-import React from "react";
+import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
 import { useT } from "../contexts/LanguageContext";
 import { SKILL_CATEGORIES } from "../data/skills";
 import "../styles/Skills.css";
+
+const SkillsWeb = lazy(() => import("../components/skillsWeb/SkillsWeb"));
+
+// Wide screens with a mouse; touch and small screens get the grid alone.
+const canPlay = () => window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)").matches;
+
+// Mount the web shortly before the section scrolls into view, not on page load.
+const useNearViewport = (ref, enabled) => {
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!enabled || !el) return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: "400px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref, enabled]);
+  return near;
+};
 
 const describe = (cat, copy) =>
   cat.id === "qa" && !cat.skills.some((s) => s.evals) ? copy.descriptionNoEvals : copy.description;
@@ -19,13 +44,42 @@ const SkillChip = ({ skill, coreLabel }) => {
   );
 };
 
+// The stage's text column before the web's code arrives (same layout, so nothing jumps).
+const StageCopy = ({ children }) => (
+  <div className="skills-overlay container">
+    <div className="skills-copy">{children}</div>
+  </div>
+);
+
 const Skills = () => {
   const t = useT("skills");
+  const sectionRef = useRef(null);
+  const [playable] = useState(canPlay);
+  const near = useNearViewport(sectionRef, playable);
+  const header = <SectionHeader id="skills-title" title={t.title} subtitle={t.subtitle} />;
 
   return (
-    <section id="skills" className="section skills" aria-labelledby="skills-title">
+    <section
+      id="skills"
+      className={`section skills ${playable ? "has-stage" : ""}`}
+      aria-labelledby="skills-title"
+      ref={sectionRef}
+    >
+      {/* desktop with a mouse: the heading sits beside the playable web, edge to edge */}
+      {playable && (
+        <div className="skills-stage">
+          {near ? (
+            <Suspense fallback={<StageCopy>{header}</StageCopy>}>
+              <SkillsWeb labels={t.play}>{header}</SkillsWeb>
+            </Suspense>
+          ) : (
+            <StageCopy>{header}</StageCopy>
+          )}
+        </div>
+      )}
+
       <div className="container">
-        <SectionHeader id="skills-title" title={t.title} subtitle={t.subtitle} />
+        {!playable && header}
 
         <div className="skills-grid">
           {SKILL_CATEGORIES.map((cat, i) => {

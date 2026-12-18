@@ -73,6 +73,18 @@
   }
 }
 
+/* JM particle monogram (src/components/three/HeroParticles.jsx) */
+.home-particles {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+}
+
+.home-particles.is-ready {
+  opacity: 1;
+}
+
 .home-spot {
   position: absolute;
   inset: 0;
@@ -220,7 +232,7 @@
   border: 0;
   background: none;
   padding: 8px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .home-scroll-mouse {

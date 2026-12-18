@@ -24,9 +24,11 @@
   border: 1px solid var(--line);
   background: var(--surface);
   text-align: left;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
+  position: relative;
   overflow: hidden;
-  transition-property: border-color, box-shadow, transform;
+  /* transform is driven by framer-motion (tilt + press), so it is not transitioned here */
+  transition-property: border-color, box-shadow;
   transition-duration: var(--dur-slow);
   transition-timing-function: var(--ease-out);
 }
@@ -36,9 +38,13 @@
   box-shadow: 0 24px 48px -24px var(--shadow-strong), 0 0 0 1px var(--line);
 }
 
-.project-card:active {
-  transform: scale(0.99);
-  transition-duration: var(--dur-press);
+/* Glare that follows the mouse (useTilt in Projects.jsx); sits above cover and body. */
+.project-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
 }
 
 .project-cover {
@@ -58,6 +64,22 @@
 
 .project-card:hover .project-cover img {
   transform: scale(1.04);
+}
+
+/* hover preview (usePreview in Projects.jsx): fades in over the cover once it plays */
+.project-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms var(--ease-out);
+}
+
+.project-preview.is-playing {
+  opacity: 1;
 }
 
 /* "Open case" label: always present on touch, revealed on hover with a mouse. */
@@ -186,18 +208,86 @@
   box-shadow: 0 40px 120px -40px var(--shadow-strong);
 }
 
-/* In flow, above the media: nothing overlaps the YouTube player or its controls. */
+/* In flow, above the media: nothing overlaps the YouTube player or its controls.
+   Three slots: media tabs (or the project's kicker), prev/next, close. */
 .modal-topbar {
   position: relative;
   z-index: 2;
   flex: none;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--line);
   background: var(--bg-raised);
+}
+
+.modal-topbar-start {
+  min-width: 0;
+}
+
+.modal-kicker {
+  display: block;
+  overflow: hidden;
+  padding-left: 6px;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.modal-nav {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--fill-subtle);
+}
+
+.modal-nav-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--text-2);
+  font-size: 1.1rem;
+  cursor: var(--cursor-pointer);
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+
+.modal-nav-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.modal-count {
+  min-width: 52px;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* how far down the case you've read */
+.modal-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: 0 50%;
 }
 
 .media-tabs {
@@ -223,7 +313,7 @@
   color: var(--text-2);
   font-size: var(--fs-sm);
   font-weight: 700;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .media-tab > svg,
@@ -243,6 +333,8 @@
 }
 
 .modal-close {
+  grid-column: 3;
+  justify-self: end;
   display: grid;
   place-items: center;
   width: 42px;
@@ -254,7 +346,7 @@
   backdrop-filter: blur(10px);
   color: var(--text);
   font-size: 1.2rem;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition: background-color var(--dur-base) var(--ease-out);
 }
 
@@ -268,6 +360,7 @@
 }
 
 .modal-media {
+  position: relative;
   aspect-ratio: 16 / 9;
   max-height: min(56vh, 540px);
   width: 100%;
@@ -281,6 +374,33 @@
   height: 100%;
   border: 0;
   object-fit: cover;
+}
+
+/* the cover melts into the panel (not over the video: its controls live down there) */
+.modal-media:has(img)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 28%;
+  background: linear-gradient(transparent, var(--bg-raised));
+  pointer-events: none;
+}
+
+/* while the cover flies between card and modal, only the flying copy shows */
+.modal-media.is-waiting img,
+html[data-cover-flight="out"] .modal-media img,
+.project-card.is-landing .project-cover img,
+.project-card.is-landing .project-preview {
+  visibility: hidden;
+}
+
+.cover-flight {
+  position: fixed;
+  z-index: 2001;
+  margin: 0;
+  object-fit: cover;
+  pointer-events: none;
+  box-shadow: 0 30px 80px -30px var(--shadow-strong);
 }
 
 .modal-content {
@@ -298,10 +418,28 @@
 .modal-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 32px;
+  gap: 12px 28px;
   margin: 20px 0 0;
   padding-bottom: 24px;
   border-bottom: 1px solid var(--line);
+}
+
+.modal-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-meta-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--r-control);
+  border: 1px solid var(--line);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .modal-meta dt {
@@ -408,6 +546,20 @@
   border: 1px solid var(--line-strong);
   font-size: var(--fs-xs);
   font-weight: 700;
+  transition: border-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+
+.modal-stack li:hover {
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+/* the stack and the repo link stay in view while you read the case */
+@media (min-width: 721px) {
+  .modal-side {
+    position: sticky;
+    top: 20px;
+  }
 }
 
 .modal-team {
@@ -486,5 +638,16 @@
 
   .modal-overview {
     font-size: var(--fs-md);
+  }
+}
+
+/* small phones: the counter makes room for the media tabs */
+@media (max-width: 520px) {
+  .modal-count {
+    display: none;
+  }
+
+  .media-tab {
+    padding: 0 10px;
   }
 }

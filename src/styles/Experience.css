@@ -45,6 +45,28 @@
   transform-origin: top;
 }
 
+/* same span as the track, but not clipped: carries the glowing head of the fill */
+.timeline-rail {
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  pointer-events: none;
+}
+
+.timeline-head {
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 0 18px 4px var(--accent-glow);
+  z-index: 1;
+}
+
 .timeline-item {
   position: relative;
 }
@@ -62,6 +84,22 @@
   border-radius: 50%;
   border: 2px solid var(--line-strong);
   background: var(--bg);
+  transition-property: border-color, background-color, box-shadow, scale;
+  transition-duration: var(--dur-slow);
+  transition-timing-function: var(--ease-out);
+}
+
+/* the fill has reached this entry (Experience.jsx) */
+.timeline-dot.is-reached {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  animation: dot-reached 450ms var(--ease-out);
+}
+
+@keyframes dot-reached {
+  40% {
+    scale: 1.35;
+  }
 }
 
 .timeline-dot.is-current {
@@ -91,6 +129,8 @@
 }
 
 .timeline-card {
+  --mx: -400px;
+  --my: -400px;
   padding: 18px 20px;
   border-radius: var(--r-surface);
   border: 1px solid var(--line);
@@ -100,6 +140,14 @@
 
 .timeline-card:hover {
   border-color: var(--line-strong);
+}
+
+/* soft light under the mouse (--mx/--my set in Experience.jsx) */
+@media (hover: hover) and (pointer: fine) {
+  .timeline-card:hover {
+    background: radial-gradient(320px circle at var(--mx) var(--my), var(--accent-glow-soft), transparent 70%),
+      var(--surface);
+  }
 }
 
 .timeline-period {
@@ -177,7 +225,8 @@
     padding-left: 26px;
   }
 
-  .timeline-track {
+  .timeline-track,
+  .timeline-rail {
     left: 5px;
   }
 

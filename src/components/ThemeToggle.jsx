@@ -14,7 +14,7 @@ const ThemeToggle = () => {
   const label = toLight ? t.themeToLight : t.themeToDark;
 
   return (
-    <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={label} title={label}>
+    <button type="button" className="theme-toggle" data-magnetic onClick={toggleTheme} aria-label={label} title={label}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={theme}

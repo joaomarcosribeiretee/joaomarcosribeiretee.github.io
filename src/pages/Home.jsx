@@ -1,11 +1,16 @@
-import React, { useEffect, useRef } from "react";
+import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { FiArrowRight, FiDownload } from "react-icons/fi";
 import { useT } from "../contexts/LanguageContext";
 import { scrollToSection } from "../components/Header";
 import { cvHref } from "../lib/cv";
 import { EASE_OUT, itemEnter, pressable } from "../lib/motion";
+import { getPerfTier } from "../lib/perfTier";
+import { useCvFx } from "../components/effects/CvSheet";
 import "../styles/Home.css";
+
+// three.js lives in its own chunk, fetched after the hero text has painted
+const HeroParticles = lazy(() => import("../components/three/HeroParticles"));
 
 // Spotlight that follows the pointer (mouse only; touch keeps the resting glow).
 const useSpotlight = (ref) => {
@@ -34,6 +39,8 @@ const Home = () => {
   const contact = useT("contact");
   const meta = useT("meta");
   const heroRef = useRef(null);
+  const [tier] = useState(getPerfTier);
+  const cvFx = useCvFx();
   useSpotlight(heroRef);
 
   const words = t.name.split(" ");
@@ -48,6 +55,11 @@ const Home = () => {
         <div className="home-grid" />
         <div className="home-glow home-glow--a" />
         <div className="home-glow home-glow--b" />
+        {tier !== "off" && (
+          <Suspense fallback={null}>
+            <HeroParticles tier={tier} heroRef={heroRef} />
+          </Suspense>
+        )}
         <div className="home-spot" />
         <svg className="home-wave" viewBox="0 0 1440 320" preserveAspectRatio="none">
           <path d="M0,96L48,122.7C96,149,192,203,288,234.7C384,267,480,277,576,245.3C672,213,768,139,864,133.3C960,128,1056,192,1152,213.3C1248,235,1344,213,1392,202.7L1440,192L1440,320L0,320Z" />
@@ -106,15 +118,17 @@ const Home = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0, transition: itemEnter(7, 0.08, 0.8) }}
         >
-          <motion.button className="btn btn-primary" onClick={() => scrollToSection("projects")} {...pressable}>
+          <motion.button className="btn btn-primary" data-magnetic onClick={() => scrollToSection("projects")} {...pressable}>
             {t.ctaProjects} <FiArrowRight aria-hidden="true" className="btn-arrow" />
           </motion.button>
           <motion.a
             className="btn btn-ghost"
+            data-magnetic
             href={cvHref(meta)}
             download={meta.cvFile}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={(e) => cvFx.celebrate(e.currentTarget)}
             {...pressable}
           >
             <FiDownload aria-hidden="true" /> {contact.downloadCV}
@@ -140,6 +154,7 @@ const Home = () => {
           <span className="home-scroll-dot" />
         </span>
       </button>
+      {cvFx.fx}
     </section>
   );
 };
