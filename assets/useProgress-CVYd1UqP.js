@@ -1,0 +1,1 @@
+import{Xn as e,qn as t}from"./index-DuVWd0ar.js";import{n}from"./About-D2cP8DBn.js";import{t as r}from"./use-motion-value-Dk15-DSW.js";var i=e(t(),1),a=(e,{delay:t=0,ease:a=`linear`}={})=>{let o=r(0),s=i.useRef({duration:e,delay:t,ease:a});return i.useEffect(()=>{let e=n(o,1,s.current);return()=>e.stop()},[o]),o};export{a as t};

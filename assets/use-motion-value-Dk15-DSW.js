@@ -1,0 +1,1 @@
+import{En as e,Un as t,Wn as n,Xn as r,qn as i}from"./index-DuVWd0ar.js";var a=r(i(),1);function o(r){let i=n(()=>e(r)),{isStatic:o}=a.useContext(t);if(o){let[,e]=a.useState(r);a.useEffect(()=>i.on(`change`,e),[])}return i}export{o as t};

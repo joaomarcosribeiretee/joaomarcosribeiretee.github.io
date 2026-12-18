@@ -1,0 +1,1 @@
+import{t as e}from"./use-motion-value-Dk15-DSW.js";import{Fn as t,Hn as n,Pn as r}from"./index-DuVWd0ar.js";function i(i,a){let o=e(a()),s=()=>o.set(a());return s(),n(()=>{let e=()=>t.preRender(s,!1,!0),n=i.map(t=>t.on(`change`,e));return()=>{n.forEach(e=>e()),r(s)}}),o}export{i as t};

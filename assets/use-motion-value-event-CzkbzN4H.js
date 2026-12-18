@@ -1,0 +1,1 @@
+import{Xn as e,qn as t}from"./index-DuVWd0ar.js";var n=e(t(),1);function r(e,t,r){n.useInsertionEffect(()=>e.on(t,r),[e,t,r])}export{r as t};

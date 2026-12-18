@@ -1,1 +1,0 @@
-import{Mt as e,kt as t,wt as n,xt as r}from"./index-8pYUyYlf.js";var i=e(t(),1),a=(e,{delay:t=0,ease:a=`linear`}={})=>{let o=n(0),s=i.useRef({duration:e,delay:t,ease:a});return i.useEffect(()=>{let e=r(o,1,s.current);return()=>e.stop()},[o]),o};export{a as t};
