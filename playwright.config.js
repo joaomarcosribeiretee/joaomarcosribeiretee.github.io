@@ -19,15 +19,27 @@ export default defineConfig({
     reducedMotion: "reduce",
     trace: "retain-on-failure",
   },
+  // reference screenshots: one set per OS (fonts render differently), next to the specs
+  snapshotPathTemplate: "{testDir}/__screenshots__/{platform}/{projectName}/{arg}{ext}",
   projects: [
     {
       name: "desktop",
-      testIgnore: /mobile\.spec/,
+      testIgnore: [/mobile\.spec/, /visual/],
       use: { ...devices["Desktop Chrome"], ...chrome, viewport: { width: 1440, height: 900 } },
     },
     {
       name: "mobile",
-      testMatch: /mobile\.spec/,
+      testMatch: /(?<!visual-)mobile\.spec/,
+      use: { ...devices["Pixel 7"], ...chrome },
+    },
+    {
+      name: "visual",
+      testMatch: /visual\.spec/,
+      use: { ...devices["Desktop Chrome"], ...chrome, viewport: { width: 1440, height: 900 } },
+    },
+    {
+      name: "visual-mobile",
+      testMatch: /visual-mobile\.spec/,
       use: { ...devices["Pixel 7"], ...chrome },
     },
   ],

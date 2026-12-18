@@ -5,8 +5,9 @@ import { translations } from "../translations";
 import { asset } from "../lib/asset";
 
 // The site's own quality seal, in the footer: the end-to-end tests that passed and the
-// Lighthouse scores measured at deploy (scripts/quality.mjs writes data/quality.json),
-// plus how long this very visit took to load. Without the file only the load time shows.
+// Lighthouse scores measured at deploy, desktop and mobile (scripts/quality.mjs writes
+// data/quality.json), plus how long this very visit took to load. Without the file only
+// the load time shows.
 
 const SCORES = ["performance", "accessibility", "bestPractices", "seo"];
 const RING = 2 * Math.PI * 15; // circumference of the score ring (r = 15)
@@ -80,6 +81,7 @@ const QualitySeal = () => {
 
   const tests = data?.tests;
   const scores = data?.lighthouse;
+  const mobile = data?.lighthouseMobile;
   const number = (v) => v.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const date = data?.at && new Date(data.at).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
 
@@ -103,8 +105,16 @@ const QualitySeal = () => {
           </ul>
         </div>
       )}
+      {mobile && (
+        <div className="seal-chip seal-chip--lighthouse">
+          <span className="seal-chip-label">{t.mobile}</span>
+          <ul className="seal-scores">
+            <Score value={mobile.performance} label={`${t.mobile} · ${t.scores.performance}`} />
+          </ul>
+        </div>
+      )}
       {load != null && (
-        <p className="seal-chip">
+        <p className="seal-chip seal-chip--load">
           <FiZap aria-hidden="true" />
           {t.load.replace("{s}", number(load))}
         </p>

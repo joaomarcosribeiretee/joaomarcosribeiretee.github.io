@@ -99,7 +99,8 @@ test("footer seal shows the deploy's tests and Lighthouse scores", async ({ page
   await seal.scrollIntoViewIfNeeded();
   const { passed, total } = QUALITY.tests;
   await expect(seal).toContainText(`${passed}/${total} testes e2e`);
-  await expect(seal.locator(".seal-score")).toHaveCount(4);
+  await expect(seal.locator(".seal-score")).toHaveCount(5);
+  await expect(seal).toContainText("Celular");
   await expect(seal.locator(".seal-score").first()).toContainText(String(QUALITY.lighthouse.performance));
   await expect(seal).toContainText(/carregou em \d+,\d s/);
 });

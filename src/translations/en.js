@@ -596,6 +596,7 @@ export const en = {
       label: "Site quality seal",
       tests: "{p}/{t} e2e tests passing",
       lighthouse: "Lighthouse (desktop)",
+      mobile: "Phone",
       scores: {
         performance: "Performance",
         accessibility: "Accessibility",

@@ -11,6 +11,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "test:e2e": "playwright test",
+    "test:visual": "playwright test --project=visual --project=visual-mobile",
+    "test:visual:update": "playwright test --project=visual --project=visual-mobile --update-snapshots=all",
     "github:snapshot": "node scripts/github-snapshot.mjs",
     "quality": "node scripts/quality.mjs",
     "predeploy": "npm run build && npm run github:snapshot && npm run test:e2e && npm run quality",

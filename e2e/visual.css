@@ -1,0 +1,24 @@
+/* Applied while the visual tests take their screenshots: hides what changes between
+   runs (canvases with random particles, videos, the decorative layers) and anything
+   that moves on its own, so a difference always means the page itself changed. */
+canvas,
+video,
+.starfield,
+.stardust,
+.cursor-comet,
+.touch-spark,
+.home-particles,
+.timeline-head {
+  visibility: hidden !important;
+}
+
+/* this visit's own load time */
+.seal-chip--load {
+  visibility: hidden !important;
+}
+
+*,
+*::before,
+*::after {
+  caret-color: transparent !important;
+}

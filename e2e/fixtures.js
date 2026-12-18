@@ -9,6 +9,7 @@ import { test as base, expect } from "@playwright/test";
 export const QUALITY = {
   tests: { passed: 30, total: 30 },
   lighthouse: { performance: 81, accessibility: 100, bestPractices: 100, seo: 100 },
+  lighthouseMobile: { performance: 68, accessibility: 100, bestPractices: 100, seo: 100 },
   at: "2026-12-18T12:00:00.000Z",
 };
 
@@ -25,8 +26,10 @@ export const GITHUB = {
   at: "2026-12-18T12:00:00.000Z",
 };
 
+// the visual tests freeze the page clock at NOW, so "yesterday" stays "yesterday"
+export const NOW = new Date("2026-12-18T15:00:00Z");
 const PUSH_EVENTS = [
-  { type: "PushEvent", repo: { name: "joaomarcosribeiretee/portfolio" }, created_at: new Date().toISOString() },
+  { type: "PushEvent", repo: { name: "joaomarcosribeiretee/portfolio" }, created_at: "2026-12-17T15:00:00Z" },
 ];
 
 // known noise: a three.js deprecation notice, and requests the tests block on purpose

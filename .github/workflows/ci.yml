@@ -12,7 +12,7 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,10 +23,33 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+
+      - name: End-to-end tests
+        run: npx playwright test --project=desktop --project=mobile
+
+      # Reference screenshots are per OS. Until the Linux ones are committed
+      # (e2e/__screenshots__/linux), this step creates them and uploads them as the
+      # "visual-references" artifact instead of comparing.
+      - name: Visual comparison
+        run: |
+          if [ -d e2e/__screenshots__/linux ]; then
+            npm run test:visual
+          else
+            echo "::warning::No Linux reference screenshots yet: creating them (see the visual-references artifact)"
+            npm run test:visual:update
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-references
+          path: e2e/__screenshots__/linux/
+          if-no-files-found: ignore
+          retention-days: 14
+
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: playwright-traces
+          name: playwright-results
           path: test-results/
           retention-days: 7

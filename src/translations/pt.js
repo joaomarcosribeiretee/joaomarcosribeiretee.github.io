@@ -600,6 +600,7 @@ export const pt = {
       label: "Selo de qualidade do site",
       tests: "{p}/{t} testes e2e passando",
       lighthouse: "Lighthouse (desktop)",
+      mobile: "Celular",
       scores: {
         performance: "Performance",
         accessibility: "Acessibilidade",
