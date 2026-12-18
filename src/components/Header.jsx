@@ -14,14 +14,18 @@ import Logo from "./Logo";
 import { useCvFx } from "./effects/CvSheet";
 import { BugHit, useBug } from "../game/Bug";
 import { track } from "../game/store";
+import { useSectionsReady, whenSectionsReady } from "../lib/sections";
 import "../styles/Header.css";
 
 export const SECTIONS = ["home", "about", "skills", "projects", "experience", "contact"];
 
-export const scrollToSection = (id) => smoothScrollTo(document.getElementById(id));
+// sections below the hero mount a moment after it: a very early click waits for them
+export const scrollToSection = (id) => whenSectionsReady(() => smoothScrollTo(document.getElementById(id)));
 
 const useActiveSection = () => {
   const [active, setActive] = useState("home");
+  // the sections below the hero mount a moment later: observe them once they exist
+  const ready = useSectionsReady();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -37,7 +41,7 @@ const useActiveSection = () => {
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [ready]);
 
   return active;
 };
@@ -194,6 +198,17 @@ const Header = () => {
                 >
                   <FiDownload aria-hidden="true" /> {contact.downloadCV}
                 </a>
+                {/* phones have no ⌘K button in the header: the palette opens from here */}
+                <button
+                  type="button"
+                  className="btn btn-ghost site-menu-palette"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    requestAnimationFrame(openCommandPalette);
+                  }}
+                >
+                  <FiCommand aria-hidden="true" /> {t.palette}
+                </button>
                 <SocialIcons variant="inline" />
               </motion.div>
             </div>

@@ -320,6 +320,14 @@
   mix-blend-mode: overlay;
 }
 
+/* the sheen follows the mouse only: touch screens skip the blended layers entirely */
+@media (hover: none), (pointer: coarse) {
+  .sheet-holo,
+  .sheet-glare {
+    display: none;
+  }
+}
+
 .sheet-scan {
   left: 0;
   right: 0;
@@ -461,19 +469,31 @@
 }
 
 .sheet-online-dot {
+  position: relative;
   width: 8px;
   height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+/* the pulse is a ring that grows and fades: transform and opacity, no repaints */
+.sheet-online-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
   background: var(--success);
   animation: online-pulse 2.2s var(--ease-out) infinite;
 }
 
 @keyframes online-pulse {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 55%, transparent);
+  from {
+    opacity: 0.55;
+    transform: scale(1);
   }
-  100% {
-    box-shadow: 0 0 0 8px transparent;
+  to {
+    opacity: 0;
+    transform: scale(3);
   }
 }
 
@@ -877,17 +897,19 @@ svg.about-icon-glyph {
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  box-shadow: 0 0 0 0 var(--char-glow);
+  border: 2px solid var(--char-glow);
   animation: char-pulse 1.4s var(--ease-out) infinite;
   pointer-events: none;
 }
 
 @keyframes char-pulse {
-  0% {
-    box-shadow: 0 0 0 0 var(--char-glow);
+  from {
+    opacity: 1;
+    transform: scale(1);
   }
-  100% {
-    box-shadow: 0 0 0 10px transparent;
+  to {
+    opacity: 0;
+    transform: scale(1.3);
   }
 }
 
@@ -1100,8 +1122,9 @@ svg.about-icon-glyph {
 @media (prefers-reduced-motion: reduce) {
   .clock-colon,
   .about-eq span,
-  .sheet-online-dot {
+  .sheet-online-dot::after {
     animation: none;
+    opacity: 0;
   }
 
   .about-icon:hover,
@@ -1114,7 +1137,7 @@ svg.about-icon-glyph {
 
   .about-icon.is-playing::after {
     animation: none;
-    box-shadow: 0 0 0 3px var(--char-glow);
+    opacity: 1;
   }
 }
 

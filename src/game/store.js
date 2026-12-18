@@ -3,6 +3,7 @@ import { CHARACTERS } from "../data/characters";
 import { projects } from "../data/projects";
 import { isRecruiter } from "../lib/recruiter";
 import { ACHIEVEMENTS, BUGS, SPEEDRUN_MS, levelOf, xpOf } from "./data";
+import { HAPTIC, buzz } from "../lib/haptics";
 
 // Game state: achievements, squashed bugs, the hunt and the invitation to it. Lives in
 // localStorage and is read by React through useGame(). Anything can report what the
@@ -91,7 +92,9 @@ let queue = [];
  * Events: { type: "achievement", id } | { type: "level", level } | { type: "squash", id, x, y } |
  * { type: "hunt" } | { type: "hint", level } | { type: "restored" } (every bug fixed)
  */
+const HAPTIC_OF = { squash: HAPTIC.squash, achievement: HAPTIC.achievement, level: HAPTIC.level, restored: HAPTIC.restored };
 const emit = (event) => {
+  if (HAPTIC_OF[event.type]) buzz(HAPTIC_OF[event.type]);
   if (handlers.size) handlers.forEach((fn) => fn(event));
   else queue = [...queue.slice(-5), event];
   listeners.forEach((l) => l());

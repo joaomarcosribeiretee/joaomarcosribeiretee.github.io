@@ -396,3 +396,8 @@ strong {
     padding: 0 14px;
   }
 }
+
+/* holds the page's length for the frame or two before the sections below the hero mount */
+.sections-pending {
+  min-height: 100vh;
+}

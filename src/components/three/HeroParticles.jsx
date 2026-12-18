@@ -380,6 +380,25 @@ const Particles = ({ tier, theme, heroRef }) => {
   );
 };
 
+// Phones and slower machines ("low") draw at 30 fps: half the work for the same look.
+const LOW_FPS = 30;
+const Throttle = ({ fps }) => {
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    let frame = 0;
+    let last = 0;
+    const tick = (now) => {
+      frame = requestAnimationFrame(tick);
+      if (now - last < 1000 / fps - 2) return;
+      last = now;
+      invalidate();
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [fps, invalidate]);
+  return null;
+};
+
 const HeroParticles = ({ tier, heroRef }) => {
   const { theme } = useTheme();
   const [visible, setVisible] = useState(true);
@@ -394,14 +413,15 @@ const HeroParticles = ({ tier, heroRef }) => {
     return () => observer.disconnect();
   }, [heroRef]);
 
-  const frameloop = tier === "static" ? "demand" : visible ? "always" : "never";
+  const low = tier === "low";
+  const frameloop = tier === "static" || low ? "demand" : visible ? "always" : "never";
 
   return (
     <SafeBoundary>
       <div className={`home-particles ${ready ? "is-ready" : ""}`}>
         <Canvas
           frameloop={frameloop}
-          dpr={tier === "high" ? [1, 2] : [1, 1.5]}
+          dpr={tier === "high" ? [1, 2] : [1, 1.25]}
           camera={{ position: [0, 0, CAMERA_Z], fov: 35, near: 0.1, far: 60 }}
           gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
           style={{ pointerEvents: "none" }}
@@ -409,6 +429,7 @@ const HeroParticles = ({ tier, heroRef }) => {
           onCreated={() => setReady(true)}
         >
           <Particles tier={tier} theme={theme} heroRef={heroRef} />
+          {low && visible && <Throttle fps={LOW_FPS} />}
         </Canvas>
       </div>
     </SafeBoundary>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { FaGithub, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import { useT } from "../contexts/LanguageContext";
+import { useSectionsReady } from "../lib/sections";
 import "../styles/SocialIcons.css";
 
 // One list for the rail, the Contact chips and the footer, so the order is the same everywhere.
@@ -13,13 +14,14 @@ export const SOCIALS = [
 // The rail fades out while the Contact section (which repeats the links) is on screen.
 const useHiddenOverContact = (enabled) => {
   const [hidden, setHidden] = useState(false);
+  const ready = useSectionsReady();
   useEffect(() => {
-    const section = enabled && document.getElementById("contact");
+    const section = enabled && ready && document.getElementById("contact");
     if (!section) return undefined;
     const observer = new IntersectionObserver(([entry]) => setHidden(entry.isIntersecting));
     observer.observe(section);
     return () => observer.disconnect();
-  }, [enabled]);
+  }, [enabled, ready]);
   return hidden;
 };
 

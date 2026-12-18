@@ -110,14 +110,100 @@ const playFromStart = (v) => {
   v.play().catch(() => {}); // interrupted by a quick leave, or blocked: the cover stays
 };
 
-// Muted looping preview over the cover while the mouse is on the card. Mouse only,
-// never with reduced motion or Save-Data; the video is fetched on the first hover.
+// Touch screens have no hover: there, the card resting nearest the middle of the screen
+// plays its preview once scrolling stops, one card at a time, and stops when scrolling
+// starts again. Only on a fast connection, never with Save-Data or reduced motion.
+const TOUCH_REST_MS = 650;
+const touchCards = new Set(); // { el, start, stop }
+let touchCurrent = null;
+let touchTimer = 0;
+
+const touchPreviewsAllowed = () => {
+  const c = navigator.connection;
+  return (
+    window.matchMedia("(hover: none), (pointer: coarse)").matches &&
+    !prefersReducedMotion() &&
+    !c?.saveData &&
+    !["slow-2g", "2g", "3g"].includes(c?.effectiveType)
+  );
+};
+
+const pickTouchCard = () => {
+  // not under an open dialog or menu
+  if (document.body.style.overflow === "hidden") return;
+  const mid = window.innerHeight / 2;
+  let best = null;
+  let bestDistance = Infinity;
+  touchCards.forEach((card) => {
+    const r = card.el.getBoundingClientRect();
+    // mostly on screen
+    const shown = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+    if (shown < r.height * 0.7) return;
+    const distance = Math.abs(r.top + r.height / 2 - mid);
+    if (distance < bestDistance) {
+      best = card;
+      bestDistance = distance;
+    }
+  });
+  if (best === touchCurrent) return;
+  touchCurrent?.stop();
+  touchCurrent = best;
+  best?.start();
+};
+
+const onTouchScroll = () => {
+  touchCurrent?.stop();
+  touchCurrent = null;
+  clearTimeout(touchTimer);
+  touchTimer = setTimeout(pickTouchCard, TOUCH_REST_MS);
+};
+
+const registerTouchCard = (card) => {
+  if (!touchCards.size) window.addEventListener("scroll", onTouchScroll, { passive: true });
+  touchCards.add(card);
+  clearTimeout(touchTimer);
+  touchTimer = setTimeout(pickTouchCard, TOUCH_REST_MS);
+  return () => {
+    touchCards.delete(card);
+    if (touchCurrent === card) {
+      card.stop();
+      touchCurrent = null;
+    }
+    if (!touchCards.size) {
+      window.removeEventListener("scroll", onTouchScroll);
+      clearTimeout(touchTimer);
+    }
+  };
+};
+
+// Muted looping preview over the cover while the mouse is on the card (or, on touch
+// screens, while the card rests in the middle of the screen, see above). Never with
+// reduced motion or Save-Data; the video is fetched the first time it should play.
 const usePreview = (src) => {
   const videoRef = useRef(null);
+  const cardRef = useRef(null);
   const hovering = useRef(false);
   const allowed = useRef(null);
   const [armed, setArmed] = useState(false);
   const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!src || !el || !touchPreviewsAllowed()) return undefined;
+    return registerTouchCard({
+      el,
+      start: () => {
+        hovering.current = true;
+        if (videoRef.current?.querySelector("source")) playFromStart(videoRef.current);
+        else setArmed(true);
+      },
+      stop: () => {
+        hovering.current = false;
+        setPlaying(false);
+        videoRef.current?.pause();
+      },
+    });
+  }, [src]);
 
   // sources are attached on the first hover; load them, then play if still hovering
   useEffect(() => {
@@ -167,7 +253,7 @@ const usePreview = (src) => {
     </video>
   ) : null;
 
-  return { video, onPointerEnter, onPointerLeave };
+  return { video, cardRef, onPointerEnter, onPointerLeave };
 };
 
 const ProjectCard = ({ project, copy, openLabel, onOpen, index, landing }) => {
@@ -187,9 +273,13 @@ const ProjectCard = ({ project, copy, openLabel, onOpen, index, landing }) => {
       transition={transitions.layout}
     >
       <motion.button
+        ref={preview.cardRef}
         className={`project-card ${landing ? "is-landing" : ""}`}
         data-project-id={project.id}
-        onClick={(e) => onOpen(project, e.currentTarget)}
+        onClick={(e) => {
+          onTouchScroll(); // a playing preview stops when its case opens
+          onOpen(project, e.currentTarget);
+        }}
         style={tilt.style}
         onPointerMove={tilt.handlers.onPointerMove}
         onPointerEnter={preview.onPointerEnter}

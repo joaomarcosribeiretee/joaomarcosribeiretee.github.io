@@ -8,10 +8,12 @@ import { cvHref } from "../lib/cv";
 import { EASE_OUT, itemEnter, pressable } from "../lib/motion";
 import { getPerfTier } from "../lib/perfTier";
 import { setRecruiter, useRecruiter } from "../lib/recruiter";
+import { prefersLightweight, useSettled } from "../lib/settled";
 import { useCvFx } from "../components/effects/CvSheet";
 import "../styles/Home.css";
 
-// three.js lives in its own chunk, fetched after the hero text has painted
+// three.js lives in its own chunk, fetched once the page has settled (never on slow or
+// data-saving connections), so it doesn't compete with the first paint
 const HeroParticles = lazy(() => import("../components/three/HeroParticles"));
 
 // Spotlight that follows the pointer (mouse only; touch keeps the resting glow).
@@ -42,6 +44,9 @@ const Home = () => {
   const meta = useT("meta");
   const heroRef = useRef(null);
   const [tier] = useState(getPerfTier);
+  const [lightweight] = useState(prefersLightweight);
+  // after the hero's own entrance (letters, role, description) has played
+  const settled = useSettled({ delay: tier === "low" ? 1600 : 1200 });
   const cvFx = useCvFx();
   const recruiter = useRecruiter();
   const recruiterCopy = useT("recruiter");
@@ -60,7 +65,7 @@ const Home = () => {
         <div className="home-grid" />
         <div className="home-glow home-glow--a" />
         <div className="home-glow home-glow--b" />
-        {tier !== "off" && !recruiter && (
+        {tier !== "off" && !recruiter && !lightweight && settled && (
           <Suspense fallback={null}>
             <HeroParticles tier={tier} heroRef={heroRef} />
           </Suspense>

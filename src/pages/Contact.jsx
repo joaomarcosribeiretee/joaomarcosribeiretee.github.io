@@ -16,7 +16,9 @@ import { cvHref } from "../lib/cv";
 import { pressable, transitions } from "../lib/motion";
 import "../styles/Contact.css";
 
-export const EMAIL = "jmribeirete@hotmail.com";
+import { EMAIL } from "../data/contact";
+
+export { EMAIL };
 // white confetti would vanish on the light theme
 const confettiColors = () =>
   document.documentElement.dataset.theme === "light" ? ["#00739a", "#14161a"] : ["#00BFFF", "#ffffff"];

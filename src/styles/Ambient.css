@@ -21,9 +21,116 @@
   pointer-events: none;
 }
 
+/* touch screens: the same specks, painted once per layer and only moved and faded */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.starfield-layer {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 200%;
+  background-repeat: repeat;
+  will-change: transform;
+}
+
+/* depth layers twinkle out of step; opacity only, so the compositor does it */
+.starfield-layer--1 {
+  animation: starfield-twinkle 7s ease-in-out infinite;
+}
+
+.starfield-layer--2 {
+  animation: starfield-twinkle 5s ease-in-out -2.5s infinite;
+}
+
+@keyframes starfield-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* a tap on a touch screen: a ring and a few specks flying out */
+.touch-spark {
+  position: fixed;
+  z-index: 2900;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  animation: touch-spark-life 520ms linear forwards;
+}
+
+.touch-spark-ring {
+  position: absolute;
+  left: -16px;
+  top: -16px;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 14px var(--accent-glow, transparent), inset 0 0 8px var(--accent-glow-soft, transparent);
+  animation: touch-spark-ring 520ms var(--ease-out) forwards;
+}
+
+.touch-spark-speck {
+  position: absolute;
+  left: -2.5px;
+  top: -2.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: touch-spark-speck 520ms var(--ease-out) forwards;
+}
+
+@keyframes touch-spark-life {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes touch-spark-ring {
+  from {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes touch-spark-speck {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starfield-layer {
+    animation: none;
+  }
+}
+
 @media print {
   .stardust,
-  .cursor-comet {
+  .starfield,
+  .cursor-comet,
+  .touch-spark {
     display: none;
   }
 }

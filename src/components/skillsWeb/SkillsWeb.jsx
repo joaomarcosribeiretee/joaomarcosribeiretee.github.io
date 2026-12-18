@@ -6,6 +6,7 @@ import { track } from "../../game/store";
 import { createScene } from "./scene";
 import * as sfx from "./audio";
 import { KEYS, OCTAVE_KEYS, OCTAVES, SONGS, songEvents, songLength } from "./music";
+import { HAPTIC, buzz } from "../../lib/haptics";
 
 // Skills section toy: a playable spider web with the main technologies caught in it.
 // The drawing, physics and sound live in scene.js / geometry.js / audio.js; this
@@ -94,10 +95,15 @@ const Piano = ({ keysRef, octave, notes, label, onKey }) => {
       onPointerDown={(e) => {
         if (e.button !== 0) return;
         held.current = true;
+        // touch captures the pointer to the first key; let go so a slide plays the others
+        if (e.pointerType !== "mouse") e.currentTarget.releasePointerCapture?.(e.pointerId);
+        if (e.pointerType === "touch") buzz(HAPTIC.tap);
         onKey(idx);
       }}
       onPointerEnter={(e) => {
-        if (held.current && e.buttons & 1) onKey(idx);
+        if (!held.current || !(e.buttons & 1 || e.pointerType === "touch")) return;
+        if (e.pointerType === "touch") buzz(HAPTIC.tap);
+        onKey(idx);
       }}
     >
       <span className="skills-key-cap" aria-hidden="true">

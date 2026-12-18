@@ -27,7 +27,7 @@ import { isMac } from "../lib/commandPalette";
 import { requestOpenProject } from "../lib/projectsFilter";
 import { setRecruiter, useRecruiter } from "../lib/recruiter";
 import { DUR, EASE_OUT, transitions } from "../lib/motion";
-import { EMAIL } from "../pages/Contact";
+import { EMAIL } from "../data/contact";
 import { SECTIONS, scrollToSection } from "./Header";
 import { SOCIALS } from "./SocialIcons";
 import "../styles/CommandPalette.css";

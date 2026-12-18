@@ -7,7 +7,7 @@ import { asset } from "../lib/asset";
 import { cvHref } from "../lib/cv";
 import { requestOpenProject } from "../lib/projectsFilter";
 import { setRecruiter } from "../lib/recruiter";
-import { EMAIL } from "../pages/Contact";
+import { EMAIL } from "../data/contact";
 import { SOCIALS } from "./SocialIcons";
 import "../styles/RecruiterBrief.css";
 
