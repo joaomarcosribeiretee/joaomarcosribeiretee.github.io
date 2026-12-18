@@ -347,12 +347,13 @@ export const en = {
         period: "2025 · now",
         current: true,
         details: [
-          "Manual and automated testing to ensure delivery quality.",
-          "Flow automation with Playwright and visual regression with Percy.",
-          "Focus on system reliability and user experience.",
+          "Manual and regression testing on web and mobile.",
+          "E2E automation with Playwright, run nightly and reported in Slack.",
+          "API and load testing.",
+          "Development tasks: fixes and internal tools.",
         ],
         description:
-          "Quality assurance combining manual and automated testing. Automation with Playwright and visual regression with Percy, focused on reliability and user experience.",
+          "I look after the quality of the Lucy platform, from manual testing to automation, and also work as a developer when the team needs it.",
       },
       {
         role: "Junior QA Analyst",

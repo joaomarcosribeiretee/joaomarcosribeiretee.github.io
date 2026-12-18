@@ -347,12 +347,13 @@ export const pt = {
         period: "2025 · atual",
         current: true,
         details: [
-          "Testes manuais e automatizados para garantir a qualidade das entregas.",
-          "Automação de fluxos com Playwright e regressão visual com Percy.",
-          "Foco em confiabilidade do sistema e experiência do usuário.",
+          "Testes manuais e de regressão em web e mobile.",
+          "Automação E2E com Playwright, com execução noturna e relatório no Slack.",
+          "Testes de API e de carga.",
+          "Tarefas de desenvolvimento: correções e ferramentas internas.",
         ],
         description:
-          "Garantia de qualidade combinando testes manuais e automatizados. Automação com Playwright e regressão visual com Percy, com foco em confiabilidade e experiência do usuário.",
+          "Cuido da qualidade da plataforma Lucy, dos testes manuais à automação, e também atuo como dev quando o time precisa.",
       },
       {
         role: "Analista de Testes Jr",
