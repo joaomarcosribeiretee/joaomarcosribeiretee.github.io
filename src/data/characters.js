@@ -1,3 +1,5 @@
+import { GiDinosaurRex } from "react-icons/gi";
+
 /**
  * Clickable characters in the About section.
  * Adding one = adding an item here (icon + audio files go in /public).
@@ -57,5 +59,14 @@ export const CHARACTERS = [
     audio: "/audio/flash.MP3",
     accentColor: "#ffd23f",
     effect: "bolt",
+  },
+  {
+    id: "trex",
+    name: { pt: "T-rex", en: "T-rex" },
+    icon: GiDinosaurRex,
+    // synthesized for the site: four footfalls and a roar (src/components/effects/TrexStomp.jsx)
+    audio: "/audio/characters/trex.mp3",
+    accentColor: "#e8a33d",
+    effect: "stomp",
   },
 ];

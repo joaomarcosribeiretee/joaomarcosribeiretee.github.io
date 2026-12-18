@@ -97,7 +97,8 @@ const Skills = () => {
       <div className="container">
         {!playable && header}
 
-        <div className="skills-grid">
+        {/* a spec sheet: one row per category, name and count on the left, chips on the right */}
+        <div className="skills-sheet">
           {SKILL_CATEGORIES.map((cat, i) => {
             const copy = t.categories[cat.id];
             return (
@@ -105,12 +106,16 @@ const Skills = () => {
                 as="article"
                 key={cat.id}
                 index={i}
-                className={`skill-card skill-card--${cat.size}`}
+                className="skill-row"
                 aria-labelledby={`skills-${cat.id}`}
               >
-                <header className="skill-card-header">
+                <header className="skill-row-head">
+                  <span className="skill-row-index" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <h3 id={`skills-${cat.id}`}>{copy.label}</h3>
-                  <p>{describe(cat, copy)}</p>
+                  <p className="skill-row-desc">{describe(cat, copy)}</p>
+                  <p className="skill-row-count">{t.count.replace("{n}", cat.skills.length)}</p>
                 </header>
                 <ul className="skill-list">
                   {cat.skills.map((skill) => (

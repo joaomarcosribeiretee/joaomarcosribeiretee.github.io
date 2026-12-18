@@ -1,6 +1,7 @@
 import React from "react";
 import { FiArrowUp } from "react-icons/fi";
 import SocialIcons from "./SocialIcons";
+import QualitySeal from "./QualitySeal";
 import { scrollToSection } from "./Header";
 import { useT } from "../contexts/LanguageContext";
 import { BugHit, useBug } from "../game/Bug";
@@ -32,6 +33,9 @@ const Footer = () => {
             <FiArrowUp aria-hidden="true" /> {t.top}
           </button>
         </div>
+      </div>
+      <div className="container">
+        <QualitySeal />
       </div>
     </footer>
   );

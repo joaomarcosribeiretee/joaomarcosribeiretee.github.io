@@ -1,0 +1,221 @@
+/* GitHub activity under the Experience timelines (GithubActivity.jsx) */
+
+.gh {
+  margin-top: 40px;
+  padding: 22px 24px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-surface);
+  background: var(--surface);
+}
+
+.gh-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.gh-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--text-strong);
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.gh-title svg {
+  color: var(--accent);
+}
+
+.gh-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.gh-profile:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.gh-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 28px;
+  margin: 16px 0 18px;
+}
+
+.gh-total {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.gh-total strong {
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.gh-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+}
+
+.gh-fact dt {
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+
+.gh-fact dd {
+  margin: 2px 0 0;
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* the map: one column per week, one row per weekday (Sunday first), months on top */
+.gh-map {
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.gh-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), minmax(10px, 1fr));
+  grid-template-rows: auto repeat(7, auto);
+  gap: 3px;
+  min-width: calc(var(--weeks) * 13px);
+}
+
+.gh-month {
+  grid-row: 1;
+  overflow: visible;
+  padding-bottom: 4px;
+  color: var(--text-2);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.gh-cell {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--fill-subtle);
+  outline: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  outline-offset: -1px;
+}
+
+.gh-cell.is-l1 { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+.gh-cell.is-l2 { background: color-mix(in srgb, var(--accent) 50%, transparent); }
+.gh-cell.is-l3 { background: color-mix(in srgb, var(--accent) 75%, transparent); }
+.gh-cell.is-l4 { background: var(--accent); }
+
+/* sweep in, week by week, the first time the block shows up */
+.gh-grid .gh-cell {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.gh-grid.is-in .gh-cell {
+  animation: gh-cell-in var(--dur-slow) var(--ease-out) both;
+  animation-delay: calc(var(--w) * 14ms);
+}
+
+@keyframes gh-cell-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-grid .gh-cell,
+  .gh-grid.is-in .gh-cell {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+[data-recruiter="true"] .gh-grid .gh-cell {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.gh-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-top: 14px;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+
+.gh-push {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.gh-push svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.gh-push strong {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.gh-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0;
+}
+
+.gh-legend .gh-cell {
+  width: 10px;
+}
+
+.gh-legend .gh-cell:first-of-type {
+  margin-left: 4px;
+}
+
+.gh-legend .gh-cell:last-of-type {
+  margin-right: 4px;
+}
+
+@media (max-width: 520px) {
+  .gh {
+    padding: 18px 16px 14px;
+  }
+}

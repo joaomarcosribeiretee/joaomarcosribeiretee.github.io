@@ -9,12 +9,12 @@ import { getGame, hasQueuedEvents, markOffered, refreshGame, track, useGame } fr
 
 const GameUI = lazy(() => import("./GameUI"));
 
-// The invitation never greets a first look: it waits until the visitor has been through
-// the page for a while, or comes back another time. At most OFFER_MAX times, once per visit.
+// The invitation never greets a first look: it waits until the visitor has spent a while
+// on the page (time with the tab in view), less on a return visit. At most OFFER_MAX
+// times, once per visit.
 const OFFER_MAX = 3;
-const FIRST_VISIT_AFTER = 60; // s on the page, with most sections seen
-const RETURN_VISIT_AFTER = 25; // s on the page
-const SECTIONS_SEEN = 5;
+const FIRST_VISIT_AFTER = 45; // s with the page in view
+const RETURN_VISIT_AFTER = 20;
 const OFFER_CHECK_MS = 3000;
 
 const KONAMI = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
@@ -40,11 +40,9 @@ const useKonami = (onCode) => {
 const offerDue = (game, seconds) => {
   if (game.hunt.active || game.offers.count >= OFFER_MAX || game.offers.visit === game.visits) return false;
   if (game.hunt.finishedAt) return false;
-  const ready = game.visits >= 2 ? seconds >= RETURN_VISIT_AFTER : seconds >= FIRST_VISIT_AFTER && game.seen.sections.length >= SECTIONS_SEEN;
-  if (!ready) return false;
-  // not over a modal, the menu or the palette, and not while the hero fills the screen
-  if (document.body.style.overflow === "hidden") return false;
-  return window.scrollY > window.innerHeight * 0.6;
+  if (seconds < (game.visits >= 2 ? RETURN_VISIT_AFTER : FIRST_VISIT_AFTER)) return false;
+  // not over the intro, a modal, the menu or the palette
+  return document.body.style.overflow !== "hidden";
 };
 
 const GameHost = () => {
@@ -53,7 +51,7 @@ const GameHost = () => {
   const [panelOpen, setPanelOpen] = useState(false);
   const [offerOpen, setOfferOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  const started = useRef(performance.now());
+  const inView = useRef(0); // seconds the page has been visible
 
   useKonami(useCallback(() => track("konami"), []));
 
@@ -77,7 +75,8 @@ const GameHost = () => {
     if (recruiter || offerOpen || game.hunt.active) return undefined;
     if (game.offers.count >= OFFER_MAX || game.offers.visit === game.visits) return undefined;
     const timer = setInterval(() => {
-      if (!offerDue(getGame(), (performance.now() - started.current) / 1000)) return;
+      if (document.visibilityState === "visible") inView.current += OFFER_CHECK_MS / 1000;
+      if (!offerDue(getGame(), inView.current)) return;
       markOffered();
       setOfferOpen(true);
     }, OFFER_CHECK_MS);

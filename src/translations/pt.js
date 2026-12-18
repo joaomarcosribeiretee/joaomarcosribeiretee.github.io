@@ -84,6 +84,7 @@ export const pt = {
         { name: "Games", bonus: "+10 curiosidade" },
         { name: "Ficção científica", bonus: "+10 imaginação" },
         { name: "Animação", bonus: "+10 criatividade" },
+        { name: "Dinossauros", bonus: "+10 hiperfoco" },
       ],
       perksNote: "É de lá que sai boa parte das ideias que viram projeto.",
       summons: "Invocações",
@@ -109,17 +110,24 @@ export const pt = {
     // the bug-hunt version of the subtitle ({bug} becomes a glitched word)
     subtitleBug: "O que uso no dia a dia, do protótipo ao {bug}.",
     coreTech: "Tecnologia principal",
+    count: "{n} tecnologias",
     play: {
       tracks: "Trilhas da teia",
       gesture: "Dedilhe os fios, puxe os nós ou clique no vazio pra lançar teia.",
-      keys: "tocam notas",
-      octave: "mudam a oitava",
+      piano: "Piano da teia: clique ou arraste nas teclas, ou use A a K no teclado",
+      octaveLabel: "Oitava",
+      octaveNow: "Oitava {name}",
+      octaveDown: "Descer uma oitava (Z)",
+      octaveUp: "Subir uma oitava (X)",
+      pause: "Pausar a trilha",
+      resume: "Continuar a trilha",
       reset: "Tecer de novo",
       shot: "VAI TEIA!!",
       soundLabel: "Som da teia",
       erasLabel: "Tema e lança-teia de cada era",
       playEra: "Tocar o tema e o lança-teia de {name}",
       stopEra: "Parar o tema de {name}",
+      resumeEra: "Continuar o tema de {name}",
       notes: ["Dó", "Dó♯", "Ré", "Ré♯", "Mi", "Fá", "Fá♯", "Sol", "Sol♯", "Lá", "Lá♯", "Si"],
     },
     categories: {
@@ -206,6 +214,13 @@ export const pt = {
       },
       rotas: {
         title: "Rotas Médicas",
+        // numbers quoted from the case text below (the modal shows them as a strip)
+        stats: [
+          { value: "14", label: "unidades de saúde" },
+          { value: "3", label: "veículos, no máximo" },
+          { value: "90 kg", label: "de capacidade" },
+          { value: "70 km", label: "de autonomia" },
+        ],
         meta: "Saúde · Otimização com IA",
         context: "Tech Challenge FIAP · Fase 2",
         role: "Engenheiro de IA",
@@ -217,6 +232,13 @@ export const pt = {
       },
       heart: {
         title: "Risco Cardíaco",
+        // numbers quoted from the case text below (the modal shows them as a strip)
+        stats: [
+          { value: "91,7%", label: "dos pacientes em risco encontrados" },
+          { value: "0,885", label: "ROC-AUC" },
+          { value: "5 / 60", label: "falsos negativos" },
+          { value: "4", label: "classificadores comparados" },
+        ],
         meta: "Saúde · Machine Learning",
         context: "Tech Challenge FIAP · Fase 1",
         role: "Engenheiro de ML",
@@ -297,12 +319,37 @@ export const pt = {
     techLabel: "Tecnologias",
     projectsLink: "Ver projetos →",
     projectsLinkLabel: "Ver projetos de IA & Agentes",
+    total: "{n}+ anos",
+    more: "Ver detalhes",
+    less: "Ver menos",
+    github: {
+      title: "Atividade no GitHub",
+      total: "{n} contribuições no último ano",
+      streak: "Sequência atual",
+      longest: "Maior sequência",
+      days: "{n} dias",
+      day: "1 dia",
+      repos: "Repositórios públicos",
+      lastPush: "Último push",
+      profile: "Ver perfil no GitHub",
+      none: "Nenhuma contribuição em {d}",
+      one: "1 contribuição em {d}",
+      many: "{n} contribuições em {d}",
+      less: "Menos",
+      more: "Mais",
+      updated: "Mapa atualizado em {d}",
+    },
     work: [
       {
         role: "QA Engineer",
         company: "Lucy",
         period: "2025 · atual",
         current: true,
+        details: [
+          "Testes manuais e automatizados para garantir a qualidade das entregas.",
+          "Automação de fluxos com Playwright e regressão visual com Percy.",
+          "Foco em confiabilidade do sistema e experiência do usuário.",
+        ],
         description:
           "Garantia de qualidade combinando testes manuais e automatizados. Automação com Playwright e regressão visual com Percy, com foco em confiabilidade e experiência do usuário.",
       },
@@ -313,11 +360,19 @@ export const pt = {
         description:
           "Execução e gestão do ciclo de testes no Jira. Criei um painel em HTML, CSS e JavaScript que automatizou tarefas recorrentes do time.",
         chips: ["JavaScript", "HTML", "CSS", "Jira"],
+        details: [
+          "Execução e gestão do ciclo de vida de testes no Jira.",
+          "Criação de um painel em HTML, CSS, JavaScript e Express que automatizou tarefas recorrentes do time.",
+        ],
       },
       {
         role: "Estagiário Unity",
         company: "VRGlass",
         period: "2022 · 2023",
+        details: [
+          "Suporte ao desenvolvimento de jogos: detecção e correção de erros.",
+          "Melhorias de processo para estabilidade e desempenho dos sistemas.",
+        ],
         description:
           "Suporte ao desenvolvimento de jogos: detecção e correção de erros e melhorias de processo para estabilidade e qualidade da experiência.",
       },
@@ -331,12 +386,20 @@ export const pt = {
         description:
           "Machine Learning, LLMs, fine-tuning, RAG e agentes, aplicados nos Tech Challenges de saúde: risco cardíaco, rotas médicas e protocolos hospitalares.",
         chips: ["Python", "LLMs", "RAG", "Agentes"],
+        details: [
+          "Fase 1, Risco Cardíaco: Random Forest otimizado para recall (91,7% e ROC-AUC 0,885 no teste).",
+          "Fase 2, Rotas Médicas: algoritmo genético para entregas de medicamentos, com um LLM que escreve as instruções.",
+          "Fase 3, MedProtocol AI: LLM ajustada (LoRA/QLoRA), RAG com fontes e validação humana em LangGraph.",
+        ],
         filterLink: "ai",
       },
       {
         role: "Ciência da Computação",
         company: "PUC-SP",
         period: "2022 · 2025",
+        details: [
+          "TCC: AI Fitness System, app de treino e dieta personalizados por um GPT-4o mini com fine-tuning (React Native, FastAPI, OpenAI, MySQL).",
+        ],
         description:
           "Bacharelado com base em algoritmos, engenharia de software, IA e sistemas. TCC: app fitness com fine-tuning do GPT-4o mini.",
       },
@@ -413,6 +476,9 @@ export const pt = {
       squash: "Bug corrigido",
       hunt: "Caça aberta!",
       huntBody: "10 bugs escondidos pelo site. Clique neles pra corrigir.",
+      hint: "Dica liberada",
+      // by hint level (1, 2)
+      hints: ["Pistas novas no painel de bugs.", "Agora o painel mostra onde cada bug está."],
     },
     panel: {
       title: "Conquistas",
@@ -433,10 +499,51 @@ export const pt = {
       wanders: "Anda pela tela de vez em quando",
       go: "Ir",
       goLabel: "Ir para {section}",
+      show: "Mostrar",
+      showLabel: "Mostrar onde está o bug em {section}",
+      call: "Chamar",
+      callLabel: "Fazer a joaninha aparecer agora",
+      hintsNote: "Travou? Com o tempo aparecem pistas aqui.",
+      hintsOn: "Pistas liberadas.",
       fixed: "Corrigido",
       secret: "Conquista secreta",
       reset: "Zerar progresso",
       resetConfirm: "Clique de novo para zerar",
+    },
+    // a clue per bug, shown once the visitor has been stuck for a while
+    clues: {
+      logo: "Tem algo torto lá no topo da página.",
+      typo: "Leia o título com calma: tem letra trocada.",
+      clock: "Esse relógio marca uma hora que não existe.",
+      nan: "Um dos números da ficha não é número.",
+      undefined: "O subtítulo termina de um jeito estranho.",
+      flip: "Uma das capas está de cabeça pra baixo.",
+      dot: "Um ponto escapou da linha do tempo.",
+      lorem: "Texto de exemplo esquecido no formulário. Clique no campo.",
+      year: "Confira o ano lá no rodapé.",
+      crawler: "Passa pela parte de baixo da tela de vez em quando. Fique de olho.",
+    },
+    // the secret achievement's hints (levels 1-3)
+    secretHints: [
+      "Dica: um código clássico de videogame funciona em qualquer lugar da página.",
+      "Dica: começa com ↑ ↑ ↓ ↓ no teclado.",
+      "Dica: ↑ ↑ ↓ ↓ ← → ← → B A",
+    ],
+    // when every bug is fixed: a control-room terminal comes back online
+    finale: {
+      label: "Todos os bugs corrigidos",
+      title: "sala de controle",
+      run: "npm run test:site",
+      passed: "{n} testes passando ({time})",
+      reboot: "religando os sistemas do site…",
+      systems: ["cercas elétricas", "portões", "relógio", "contador de missões", "formulário de contato"],
+      on: "ON",
+      online: "TODOS OS SISTEMAS ONLINE",
+      level: "Nível",
+      xp: "XP",
+      close: "Fechar",
+      panel: "Ver conquistas",
+      secret: "psst… ainda existe uma conquista secreta.",
     },
     bugLabel: "Bug: {title}. Corrigir",
     bugs: {
@@ -453,7 +560,7 @@ export const pt = {
     },
     achievements: {
       explorer: { title: "Explorador", desc: "Passou por todas as seções." },
-      summoner: { title: "Invocador", desc: "Invocou os 5 personagens." },
+      summoner: { title: "Invocador", desc: "Invocou os {n} personagens." },
       stylist: { title: "Troca de visual", desc: "Trocou o visual na ficha do jogador." },
       composer: { title: "Compositor", desc: "Tocou 20 notas na teia." },
       maestro: { title: "Maestro", desc: "Ouviu um tema da teia até o fim." },
@@ -489,5 +596,18 @@ export const pt = {
   footer: {
     built: "Feito com React e Motion",
     top: "Voltar ao topo",
+    seal: {
+      label: "Selo de qualidade do site",
+      tests: "{p}/{t} testes e2e passando",
+      lighthouse: "Lighthouse (desktop)",
+      scores: {
+        performance: "Performance",
+        accessibility: "Acessibilidade",
+        bestPractices: "Boas práticas",
+        seo: "SEO",
+      },
+      load: "Esta visita carregou em {s} s",
+      measured: "Medido no deploy · {d}",
+    },
   },
 };

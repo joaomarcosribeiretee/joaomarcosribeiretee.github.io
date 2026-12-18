@@ -1,13 +1,15 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue } from "framer-motion";
 import { FiCheck, FiLock, FiPause, FiPlay, FiRotateCcw, FiX } from "react-icons/fi";
-import { TbBug, TbBugOff, TbTrophy } from "react-icons/tb";
+import { TbBug, TbBugOff, TbBulb, TbTrophy } from "react-icons/tb";
 import { useT } from "../contexts/LanguageContext";
 import { scrollToSection } from "../components/Header";
+import { CHARACTERS } from "../data/characters";
+import { smoothScrollTo } from "../lib/smoothScroll";
 import { DUR, EASE_OUT, transitions } from "../lib/motion";
-import { ACHIEVEMENTS, BUGS, BUG_XP, LEVELS, levelOf, levelProgress, xpOf } from "./data";
+import { ACHIEVEMENTS, BUGS, BUG_XP, LEVELS, hintLevelOf, levelOf, levelProgress, secretHintLevelOf, xpOf } from "./data";
 import { openGamePanel } from "./events";
-import { declineOffer, onGameEvent, pauseHunt, resetGame, squash, startHunt, useBugActive, useGame } from "./store";
+import { declineOffer, getGame, noteHint, onGameEvent, pauseHunt, resetGame, squash, startHunt, useBugActive, useGame } from "./store";
 import "../styles/Game.css";
 
 // The bug hunt's interface, downloaded only once the game is in play (see GameHost):
@@ -17,6 +19,29 @@ const TOAST_MS = 4200;
 const MAX_TOASTS = 4;
 const fill = (text, values) => Object.entries(values).reduce((s, [k, v]) => s.replace(`{${k}}`, v), text);
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const achievementDesc = (copy, id) => fill(copy.achievements[id].desc, { n: CHARACTERS.length });
+const CRAWLER_EVENT = "portfolio:crawler-now";
+const HINT_CHECK_MS = 5000;
+const BEACON_MS = 4500;
+
+// The element to point at for a bug ("Show" in the panel): its hit area, or the field.
+const bugTarget = (id) => (id === "lorem" ? document.getElementById("contact-message") : document.querySelector(`.bug-hit--${id}`));
+
+// Scroll a bug into the middle of the screen and make it pulse for a few seconds.
+const revealBug = (id) => {
+  const el = bugTarget(id);
+  if (!el) return;
+  // the logo lives in the fixed header: going back to the top is enough
+  if (el.closest(".header")) smoothScrollTo(document.getElementById("home"));
+  else smoothScrollTo(el, { center: true });
+  el.setAttribute("data-beacon", "");
+  setTimeout(() => el.removeAttribute("data-beacon"), BEACON_MS);
+};
+
+const clock = (ms) => {
+  const total = Math.max(0, Math.round(ms / 1000));
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+};
 
 // ---------- toasts + splats ----------
 
@@ -44,7 +69,7 @@ const useToasts = () => {
       const copy = tRef.current;
       if (e.type === "achievement") {
         const a = ACHIEVEMENTS.find((x) => x.id === e.id);
-        push({ kind: "achievement", Icon: a.Icon, kicker: copy.toast.achievement, title: copy.achievements[e.id].title, body: copy.achievements[e.id].desc, xp: a.xp });
+        push({ kind: "achievement", Icon: a.Icon, kicker: copy.toast.achievement, title: copy.achievements[e.id].title, body: achievementDesc(copy, e.id), xp: a.xp });
       } else if (e.type === "level") {
         push({ kind: "level", Icon: TbTrophy, kicker: copy.toast.level, title: copy.levels[e.level] });
       } else if (e.type === "squash") {
@@ -52,6 +77,8 @@ const useToasts = () => {
         if (!reduced()) setSplats((list) => [...list, { key: `${Date.now()}`, x: e.x, y: e.y }]);
       } else if (e.type === "hunt") {
         push({ kind: "hunt", Icon: TbBug, kicker: copy.toast.hunt, title: copy.toast.huntBody });
+      } else if (e.type === "hint") {
+        push({ kind: "hint", Icon: TbBulb, kicker: copy.toast.hint, title: copy.toast.hints[e.level - 1] ?? copy.toast.hints[0] });
       }
     });
     return () => {
@@ -76,7 +103,10 @@ const Toasts = ({ toasts, dismiss }) => (
           animate={{ opacity: 1, x: 0, scale: 1 }}
           exit={{ opacity: 0, x: 48, transition: transitions.fast }}
           transition={{ type: "spring", stiffness: 420, damping: 32 }}
-          onClick={() => dismiss(toast.key)}
+          onClick={() => {
+            dismiss(toast.key);
+            if (toast.kind === "hint") openGamePanel();
+          }}
         >
           <span className="game-toast-icon" aria-hidden="true">
             <toast.Icon />
@@ -146,6 +176,11 @@ const Hud = ({ game }) => {
     >
       <span className="game-hud-bug" aria-hidden="true">
         <TbBug />
+        {game.hunt.hintLevel > 0 && found < BUGS.length && (
+          <motion.span className="game-hud-hint" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 20 }}>
+            <TbBulb />
+          </motion.span>
+        )}
       </span>
       <span className="game-hud-count" aria-hidden="true">
         <motion.span
@@ -278,9 +313,16 @@ const Panel = ({ game, onClose }) => {
   const unlocked = ACHIEVEMENTS.filter((a) => game.unlocked[a.id]).length;
   const done = found === BUGS.length;
 
+  const hint = hintLevelOf(game);
+  const secretHint = secretHintLevelOf(game);
+
   const go = (section) => {
     onClose();
     setTimeout(() => scrollToSection(section), DUR.slow * 1000);
+  };
+  const show = (id) => {
+    onClose();
+    setTimeout(() => (id === "crawler" ? window.dispatchEvent(new Event(CRAWLER_EVENT)) : revealBug(id)), DUR.slow * 1000);
   };
 
   const reset = () => {
@@ -337,7 +379,14 @@ const Panel = ({ game, onClose }) => {
               <span>{fill(t.panel.bugsCount, { n: found, total: BUGS.length })}</span>
             </div>
             <div className="game-hunt">
-              <p>{done ? t.panel.huntDone : game.hunt.active ? t.panel.huntOn : t.panel.huntOff}</p>
+              <p>
+                {done ? t.panel.huntDone : game.hunt.active ? t.panel.huntOn : t.panel.huntOff}
+                {!done && game.hunt.active && (
+                  <span className={`game-hunt-hint ${hint ? "is-on" : ""}`}>
+                    <TbBulb aria-hidden="true" /> {hint ? t.panel.hintsOn : t.panel.hintsNote}
+                  </span>
+                )}
+              </p>
               {!done &&
                 (game.hunt.active ? (
                   <button type="button" className="btn btn-ghost btn-sm" onClick={pauseHunt}>
@@ -365,11 +414,23 @@ const Panel = ({ game, onClose }) => {
                     </span>
                     <span className="game-bug-name">{fixed ? t.bugs[b.id] : "???"}</span>
                     <span className="game-bug-where">{fixed ? t.panel.fixed : where}</span>
-                    {!fixed && b.section && game.hunt.active && (
-                      <button type="button" className="game-bug-go" onClick={() => go(b.section)} aria-label={fill(t.panel.goLabel, { section: nav[b.section] })}>
-                        {t.panel.go}
+                    {!fixed && game.hunt.active && hint >= 1 && <span className="game-bug-clue">{t.clues[b.id]}</span>}
+                    {!fixed && game.hunt.active && (hint >= 2 ? (
+                      <button
+                        type="button"
+                        className="game-bug-go is-show"
+                        onClick={() => show(b.id)}
+                        aria-label={b.section ? fill(t.panel.showLabel, { section: nav[b.section] }) : t.panel.callLabel}
+                      >
+                        {b.section ? t.panel.show : t.panel.call}
                       </button>
-                    )}
+                    ) : (
+                      b.section && (
+                        <button type="button" className="game-bug-go" onClick={() => go(b.section)} aria-label={fill(t.panel.goLabel, { section: nav[b.section] })}>
+                          {t.panel.go}
+                        </button>
+                      )
+                    ))}
                   </motion.li>
                 );
               })}
@@ -391,7 +452,7 @@ const Panel = ({ game, onClose }) => {
                 return (
                   <motion.li
                     key={a.id}
-                    className={got ? "is-unlocked" : "is-locked"}
+                    className={`${got ? "is-unlocked" : "is-locked"} ${hidden && secretHint ? "has-hint" : ""}`}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0, transition: { ...transitions.slow, delay: 0.15 + i * 0.02 } }}
                   >
@@ -400,7 +461,7 @@ const Panel = ({ game, onClose }) => {
                     </span>
                     <span className="game-ach-text">
                       <strong>{hidden ? "???" : copy.title}</strong>
-                      <span>{hidden ? t.panel.secret : copy.desc}</span>
+                      <span>{hidden ? (secretHint ? t.secretHints[secretHint - 1] : t.panel.secret) : achievementDesc(t, a.id)}</span>
                     </span>
                     <span className="game-ach-xp">{a.xp} XP</span>
                   </motion.li>
@@ -466,6 +527,13 @@ const Crawler = () => {
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+
+  // "Call" in the panel: come out now
+  useEffect(() => {
+    const now = () => setRunning(true);
+    window.addEventListener(CRAWLER_EVENT, now);
+    return () => window.removeEventListener(CRAWLER_EVENT, now);
   }, []);
 
   // schedule runs
@@ -562,7 +630,136 @@ const Crawler = () => {
   );
 };
 
+// ---------- the finale ----------
+
+// Every bug fixed: a control-room terminal reruns the site's tests and brings its
+// systems back online, one line at a time.
+const LINE_S = 0.28; // between lines
+
+const Finale = ({ game, onClose, onPanel }) => {
+  const t = useT("game");
+  const f = t.finale;
+  const closeRef = useRef(null);
+  const reduce = reduced();
+  const xp = xpOf(game);
+  const time = clock((game.hunt.finishedAt || Date.now()) - game.hunt.startedAt);
+
+  useEffect(() => {
+    const returnTo = document.activeElement;
+    closeRef.current?.focus({ preventScroll: true });
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      returnTo?.focus?.({ preventScroll: true });
+    };
+  }, [onClose]);
+
+  let n = 0;
+  const line = (children, className = "", key = undefined) => {
+    const delay = reduce ? 0 : 0.35 + n++ * LINE_S;
+    return (
+      <motion.p
+        key={key}
+        className={`game-term-line ${className}`}
+        initial={reduce ? false : { opacity: 0, x: -6 }}
+        animate={{ opacity: 1, x: 0, transition: { delay, duration: DUR.fast } }}
+      >
+        {children}
+      </motion.p>
+    );
+  };
+  const half = Math.ceil(BUGS.length / 2);
+
+  return (
+    <motion.div
+      className="game-backdrop game-backdrop--term"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1, transition: transitions.base }}
+      exit={{ opacity: 0, transition: transitions.fast }}
+      onClick={onClose}
+    >
+      <motion.div
+        className="game-term"
+        role="dialog"
+        aria-modal="true"
+        aria-label={f.label}
+        onClick={(e) => e.stopPropagation()}
+        initial={{ opacity: 0, scale: 0.96, y: 16 }}
+        animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: DUR.slow, ease: EASE_OUT } }}
+        exit={{ opacity: 0, scale: 0.98, transition: transitions.fast }}
+      >
+        <div className="game-term-bar" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <span>{f.title}</span>
+        </div>
+        <div className="game-term-screen">
+          {line(<><span className="game-term-prompt">$</span> {f.run}</>)}
+          <div className="game-term-tests">
+            {[BUGS.slice(0, half), BUGS.slice(half)].map((col, c) => (
+              <div key={c}>{col.map((b) => line(<><span className="game-term-ok">✓</span> {t.bugs[b.id]}</>, "", b.id))}</div>
+            ))}
+          </div>
+          {line(fill(f.passed, { n: BUGS.length, time }), "is-pass")}
+          {line(<><span className="game-term-prompt">$</span> {f.reboot}</>)}
+          {f.systems.map((name) => line(<><span className="game-term-dots">{name}</span> <span className="game-term-on">{f.on}</span></>, "is-system", name))}
+          {line(f.online, "is-online")}
+          {line(
+            <>
+              {f.level}: <strong>{t.levels[levelOf(xp)]}</strong> · {f.xp}: <strong>{xp}</strong>
+            </>,
+            "is-stats"
+          )}
+          {!game.unlocked.konami && line(f.secret, "is-secret")}
+          <span className="game-term-cursor" aria-hidden="true" />
+        </div>
+        <div className="game-term-actions">
+          <button type="button" className="btn btn-ghost btn-sm" onClick={onPanel}>
+            <TbTrophy aria-hidden="true" /> {f.panel}
+          </button>
+          <button ref={closeRef} type="button" className="btn btn-primary btn-sm" onClick={onClose}>
+            {f.close}
+          </button>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
 // ---------- all together ----------
+
+// Every few seconds: has the visitor been stuck long enough for the next hint?
+const useHintClock = (on) => {
+  useEffect(() => {
+    if (!on) return undefined;
+    const check = () => noteHint(hintLevelOf(getGame()));
+    check();
+    const timer = setInterval(check, HINT_CHECK_MS);
+    return () => clearInterval(timer);
+  }, [on]);
+};
+
+// The finale, shortly after the last bug (once the toasts have had a moment).
+const useFinale = () => {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    let timer = 0;
+    const off = onGameEvent((e) => {
+      if (e.type !== "restored") return;
+      clearTimeout(timer);
+      timer = setTimeout(() => setOpen(true), 1400);
+    });
+    return () => {
+      off();
+      clearTimeout(timer);
+    };
+  }, []);
+  return [open, setOpen];
+};
 
 // The corner rises with the footer so the HUD never sits on its buttons.
 const useFooterLift = (ref) => {
@@ -594,6 +791,14 @@ const GameUI = ({ panelOpen, closePanel, offerOpen, closeOffer }) => {
   const { toasts, dismiss, splats, clearSplat } = useToasts();
   const cornerRef = useRef(null);
   useFooterLift(cornerRef);
+  const done = BUGS.every((b) => game.bugs[b.id]);
+  useHintClock(game.hunt.active && !done);
+  const [finaleOpen, setFinaleOpen] = useFinale();
+  const closeFinale = useCallback(() => setFinaleOpen(false), [setFinaleOpen]);
+  const finaleToPanel = () => {
+    setFinaleOpen(false);
+    openGamePanel();
+  };
 
   const accept = () => {
     closeOffer();
@@ -616,6 +821,9 @@ const GameUI = ({ panelOpen, closePanel, offerOpen, closeOffer }) => {
         <Splat key={s.key} x={s.x} y={s.y} onDone={() => clearSplat(s.key)} />
       ))}
       <AnimatePresence>{panelOpen && <Panel key="panel" game={game} onClose={closePanel} />}</AnimatePresence>
+      <AnimatePresence>
+        {finaleOpen && !panelOpen && <Finale key="finale" game={game} onClose={closeFinale} onPanel={finaleToPanel} />}
+      </AnimatePresence>
     </>
   );
 };

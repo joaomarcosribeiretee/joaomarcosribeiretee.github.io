@@ -58,6 +58,26 @@ export const BUGS = [
 export const BUG_XP = 30;
 export const SPEEDRUN_MS = 3 * 60 * 1000;
 
+// Hints grow while the visitor is stuck: time since the hunt started or the last bug was
+// fixed. Level 1 adds a clue to each missing bug, level 2 can point right at it.
+export const HINT_STEPS = [40 * 1000, 100 * 1000];
+// The secret achievement's hints, by time since the hunt first started: a nudge, the
+// start of the code, then all of it. Finishing the hunt gives the first one at once.
+export const SECRET_HINT_STEPS = [2 * 60 * 1000, 5 * 60 * 1000, 9 * 60 * 1000];
+
+const stepsPassed = (steps, elapsed) => steps.filter((ms) => elapsed >= ms).length;
+
+/** 0..2: how much help the missing bugs get right now. */
+export const hintLevelOf = (state, now = Date.now()) =>
+  state.hunt.active ? stepsPassed(HINT_STEPS, now - (state.hunt.lastProgress || now)) : 0;
+
+/** 0..3: how much of the secret has been given away (0 once found, or before any hunt). */
+export const secretHintLevelOf = (state, now = Date.now()) => {
+  if (state.unlocked.konami || !state.hunt.startedAt) return 0;
+  const level = stepsPassed(SECRET_HINT_STEPS, now - state.hunt.startedAt);
+  return state.unlocked.hunter ? Math.max(1, level) : level;
+};
+
 // Career-themed levels (names in translations: game.levels[i]), by total XP.
 export const LEVELS = [0, 120, 300, 520, 760];
 

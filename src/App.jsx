@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { MotionConfig } from "framer-motion";
 
 import Header from "./components/Header";
@@ -27,6 +27,9 @@ import "./styles/App.css";
 import "./styles/Cursor.css";
 
 installInputModality();
+
+// star dust behind the page and the cursor's comet tail: decoration, loaded after paint
+const Ambient = lazy(() => import("./components/ambient/Ambient"));
 
 const AppContent = () => {
   const recruiter = useRecruiter();
@@ -68,6 +71,9 @@ const AppContent = () => {
           <CommandPaletteHost />
           <GameHost />
           <Magnetic />
+          <Suspense fallback={null}>
+            <Ambient />
+          </Suspense>
         </div>
       )}
     </MotionConfig>

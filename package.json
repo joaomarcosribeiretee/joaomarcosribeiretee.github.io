@@ -10,7 +10,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "predeploy": "npm run build",
+    "test:e2e": "playwright test",
+    "github:snapshot": "node scripts/github-snapshot.mjs",
+    "quality": "node scripts/quality.mjs",
+    "predeploy": "npm run build && npm run github:snapshot && npm run test:e2e && npm run quality",
     "deploy": "gh-pages -d build"
   },
   "dependencies": {
@@ -27,6 +30,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
     "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^9.39.5",
     "eslint-plugin-react": "^7.37.5",

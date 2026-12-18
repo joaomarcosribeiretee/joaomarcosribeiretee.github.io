@@ -89,7 +89,7 @@ export const createScene = ({
   getFrame, // (w, h) => { cx, cy, a, b }: where the web sits in the panel (default: all of it)
   reduced,
   onSoundAuto,
-  onNote,
+  onNote, // (m, lead): a note sounded, timed to the sound (the piano lights its key)
   onPlay, // the visitor played a note by hand (a strummed string or a released knot)
 }) => {
   const ctx = canvas.getContext("2d");
@@ -988,7 +988,7 @@ export const createScene = ({
     const tip = web.points[web.grid[spokeFor(m)][RINGS]];
     sfx.pluck({ freq: sfx.mtof(m), velocity, pan: panAt(tip.x), when });
     const show = () => {
-      onNote?.(m);
+      onNote?.(m, lead);
       if (reduced) return;
       const s = spokeFor(m); // the web may have been re-spun meanwhile
       const tint = lead ? "hero" : "accent";

@@ -8,6 +8,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  min-height: 26px; /* the same in both columns, with or without the total pill */
   margin-bottom: 24px;
   font-size: var(--fs-sm);
   font-weight: 700;
@@ -18,6 +19,90 @@
 
 .timeline-label svg {
   color: var(--accent);
+}
+
+/* total experience, next to "Work" */
+.timeline-total {
+  margin-left: 4px;
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* ---------- shared time axis ----------
+   The years above each column line up with the bars inside the cards: same left
+   offset as the cards (timeline padding + card border + card padding). */
+.timeline-axis-row {
+  margin: -8px 0 14px;
+  padding: 0 21px 0 calc(32px + 21px);
+}
+
+.timeline-axis {
+  position: relative;
+  height: 14px;
+}
+
+.timeline-axis span {
+  position: absolute;
+  top: 0;
+  translate: -50% 0;
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.timeline-axis span:first-child {
+  translate: 0 0;
+}
+
+.timeline-span {
+  position: relative;
+  height: 4px;
+  margin: 12px 0 2px;
+  border-radius: var(--r-pill);
+  background: var(--line);
+}
+
+/* a notch at each new year */
+.timeline-span-tick {
+  position: absolute;
+  top: -2px;
+  width: 1px;
+  height: 8px;
+  background: var(--line-strong);
+}
+
+.timeline-span-tick:first-child {
+  display: none;
+}
+
+.timeline-span-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-fade), var(--accent));
+}
+
+/* still going: the bar ends in a glowing "now" */
+.timeline-span-bar.is-current::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 0 12px 2px var(--accent-glow);
 }
 
 .timeline {
@@ -200,9 +285,85 @@
   font-weight: 700;
 }
 
+/* ---------- footer: projects link + details toggle ---------- */
+
+.timeline-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.timeline-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: var(--cursor-pointer);
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.timeline-more:hover {
+  color: var(--text);
+}
+
+.timeline-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.timeline-more svg {
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.timeline-card.is-open .timeline-more svg {
+  transform: rotate(180deg);
+}
+
+.timeline-details {
+  overflow: hidden;
+}
+
+.timeline-details ul {
+  margin: 0;
+  padding: 14px 0 2px;
+  list-style: none;
+}
+
+.timeline-details li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+
+.timeline-details li + li {
+  margin-top: 8px;
+}
+
+.timeline-details li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
 .timeline-link {
   display: inline-block;
-  margin-top: 12px;
   color: var(--accent);
   font-size: var(--fs-sm);
   font-weight: 700;
@@ -238,5 +399,15 @@
 
   .timeline-card {
     padding: 16px;
+  }
+
+  .timeline-axis-row {
+    padding: 0 17px 0 calc(26px + 17px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-more svg {
+    transition: none;
   }
 }

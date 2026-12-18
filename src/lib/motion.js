@@ -14,6 +14,7 @@ export const DUR = {
   reveal: 0.6,
   scroll: 1.1, // smooth scroll to a section
   count: 1.4, // a number counting up
+  themeReveal: 0.7, // the new theme spreading from the toggle
 };
 
 export const transitions = {

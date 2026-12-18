@@ -13,7 +13,7 @@
 
 .footer-copy {
   margin: 0;
-  color: var(--text-3);
+  color: var(--text-2);
   font-size: var(--fs-sm);
 }
 
@@ -21,4 +21,113 @@
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+/* Quality seal (QualitySeal.jsx): tests, Lighthouse scores and this visit's load time */
+.seal {
+  --seal-good: var(--success);
+  --seal-fair: #e9a23b;
+  --seal-poor: var(--danger);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+
+.seal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  margin: 0;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--fill-subtle);
+}
+
+.seal-chip > svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.seal-chip--tests > svg {
+  color: var(--seal-good);
+}
+
+.seal-chip--lighthouse {
+  padding-block: 2px;
+  padding-right: 4px;
+}
+
+.seal-scores {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seal-score {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: var(--seal-good);
+}
+
+.seal-score.is-fair {
+  color: var(--seal-fair);
+}
+
+.seal-score.is-poor {
+  color: var(--seal-poor);
+}
+
+.seal-score svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.seal-score-track,
+.seal-score-arc {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.seal-score-track {
+  stroke: currentColor;
+  opacity: 0.18;
+}
+
+.seal-score-arc {
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.seal-score-value {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.seal-note {
+  margin: 0;
+  color: var(--text-2);
+}
+
+[data-theme="light"] .seal {
+  --seal-fair: #a35f00;
 }

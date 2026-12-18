@@ -2,6 +2,7 @@
 // (about.sheet); numbers and pictures live here.
 
 import { LuBrainCircuit, LuLayoutTemplate, LuSearchCheck, LuServer, LuSmartphone } from "react-icons/lu";
+import { GiDinosaurRex } from "react-icons/gi";
 import { TbBallFootball, TbBarbell, TbDeviceGamepad2, TbMovie, TbRocket } from "react-icons/tb";
 
 // Attributes, 0-100: a self-assessment shown as stat bars (names: about.sheet.attrNames).
@@ -15,7 +16,7 @@ export const ATTRIBUTES = [
 ];
 
 // Passives: one icon per entry of about.sheet.perkList, same order.
-export const PERK_ICONS = [TbBarbell, TbBallFootball, TbDeviceGamepad2, TbRocket, TbMovie];
+export const PERK_ICONS = [TbBarbell, TbBallFootball, TbDeviceGamepad2, TbRocket, TbMovie, GiDinosaurRex];
 
 // Outfits for the portrait card (files in /public, 3:4). The first one shows by default.
 export const OUTFITS = [

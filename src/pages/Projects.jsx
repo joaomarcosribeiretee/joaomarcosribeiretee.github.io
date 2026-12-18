@@ -10,17 +10,7 @@ import {
   useSpring,
 } from "framer-motion";
 import { FaGithub } from "react-icons/fa";
-import {
-  FiArrowUpRight,
-  FiCalendar,
-  FiChevronLeft,
-  FiChevronRight,
-  FiImage,
-  FiLayers,
-  FiPlay,
-  FiUser,
-  FiX,
-} from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiChevronLeft, FiChevronRight, FiImage, FiPlay, FiX } from "react-icons/fi";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
 import { scrollToSection } from "../components/Header";
@@ -268,10 +258,22 @@ const CoverFlight = ({ flight, onDone }) =>
     document.body
   );
 
+// A case's highlights are a run of <h3>title</h3><ul>…</ul> blocks: one numbered card each.
+const sectionsOf = (html = "") =>
+  html
+    .split("<h3>")
+    .filter((chunk) => chunk.trim())
+    .map((chunk) => {
+      const [title, body] = chunk.includes("</h3>") ? chunk.split("</h3>") : ["", chunk];
+      return { title, body };
+    });
+
+const pad2 = (n) => String(n).padStart(2, "0");
+
 const CARD_RADIUS = "17px 17px 0px 0px"; // the cover's corners inside a card
 const MEDIA_RADIUS = "0px 0px 0px 0px";
 
-const ProjectModal = ({ project, copy, t, onClose, onNavigate, position, flightFrom, onLanded }) => {
+const ProjectModal = ({ project, copy, t, onClose, onNavigate, position, next, flightFrom, onLanded }) => {
   const isMobile = useMediaQuery("(max-width: 720px)");
   const { language } = useLanguage();
   const [media, setMedia] = useState("cover");
@@ -281,10 +283,15 @@ const ProjectModal = ({ project, copy, t, onClose, onNavigate, position, flightF
   const panelRef = useRef(null);
   const scrollRef = useRef(null);
   const mediaRef = useRef(null);
-  const { scrollYProgress } = useScroll({ container: scrollRef });
+  const heroRef = useRef(null);
+  const [heroGone, setHeroGone] = useState(false); // the title moves up into the bar
+  const { scrollY, scrollYProgress } = useScroll({ container: scrollRef });
   // a case read to the end (Reader achievement)
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     if (v > 0.97) track("caseEnd");
+  });
+  useMotionValueEvent(scrollY, "change", (y) => {
+    setHeroGone(y > (heroRef.current?.offsetHeight ?? Infinity) - 40);
   });
   const quality = project.quality?.[language] ?? [];
   const flying = Boolean(flightFrom);
@@ -378,11 +385,16 @@ const ProjectModal = ({ project, copy, t, onClose, onNavigate, position, flightF
       };
 
   const solo = project.team.length === 1;
-  const meta = [
-    { label: t.year, value: project.year, Icon: FiCalendar },
-    { label: t.context, value: copy.context, Icon: FiLayers },
-    { label: t.role, value: copy.role, Icon: FiUser },
+  const facts = [
+    { label: t.year, value: project.year },
+    { label: t.context, value: copy.context },
+    { label: t.role, value: copy.role },
   ];
+  // the title sits on the cover; below it on phones and while the video plays
+  const overlay = !isMobile && media === "cover";
+  const stats = copy.stats ?? [];
+  const cards = sectionsOf(copy.fullDetails);
+  const nextCopy = next ? t.items[next.id] : null;
 
   return (
     <motion.div
@@ -424,7 +436,17 @@ const ProjectModal = ({ project, copy, t, onClose, onNavigate, position, flightF
                 ))}
               </div>
             ) : (
-              <span className="modal-kicker">{copy.meta ?? copy.context}</span>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={heroGone ? "title" : "kicker"}
+                  className={`modal-kicker ${heroGone ? "is-title" : ""}`}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0, transition: transitions.fast }}
+                  exit={{ opacity: 0, y: -6, transition: transitions.fast }}
+                >
+                  {heroGone ? copy.title : copy.meta ?? copy.context}
+                </motion.span>
+              </AnimatePresence>
             )}
           </div>
 
@@ -460,60 +482,90 @@ const ProjectModal = ({ project, copy, t, onClose, onNavigate, position, flightF
               animate="show"
               exit="leave"
             >
-              <div className={`modal-media ${flight ? "is-waiting" : ""}`} ref={mediaRef}>
-                {media === "video" && project.video ? (
-                  <iframe
-                    src={`${project.video}?autoplay=1&rel=0`}
-                    title={copy.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                ) : (
-                  <img src={project.cover} alt={copy.title} />
-                )}
-              </div>
+              <div className={`modal-hero ${overlay ? "is-overlay" : ""}`} ref={heroRef}>
+                <div className={`modal-media ${flight ? "is-waiting" : ""}`} ref={mediaRef}>
+                  {media === "video" && project.video ? (
+                    <iframe
+                      src={`${project.video}?autoplay=1&rel=0`}
+                      title={copy.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <img src={project.cover} alt={copy.title} />
+                  )}
+                </div>
 
-              <motion.div className="modal-content" initial="hidden" animate="show">
-                <header className="modal-header">
+                <motion.header className="modal-header" initial="hidden" animate="show">
+                  {copy.meta && (
+                    <motion.p className="modal-eyebrow" variants={fadeInUp} custom={0}>
+                      {copy.meta}
+                    </motion.p>
+                  )}
                   <motion.h2 id="project-modal-title" className="modal-title" variants={fadeInUp} custom={1}>
                     {copy.title}
                   </motion.h2>
-                  <motion.dl className="modal-meta" variants={fadeInUp} custom={2}>
-                    {meta.map(({ label, value, Icon }) => (
-                      <div key={label} className="modal-meta-item">
-                        <span className="modal-meta-icon" aria-hidden="true">
-                          <Icon />
-                        </span>
-                        <div>
-                          <dt>{label}</dt>
-                          <dd>{value}</dd>
-                        </div>
+                  <motion.dl className="modal-facts" variants={fadeInUp} custom={2}>
+                    {facts.map(({ label, value }) => (
+                      <div key={label}>
+                        <dt>{label}</dt>
+                        <dd>{value}</dd>
                       </div>
                     ))}
                   </motion.dl>
-                </header>
+                </motion.header>
+              </div>
+
+              <motion.div className="modal-content" initial="hidden" animate="show">
+                {/* the case's own numbers, quoted from its text */}
+                {stats.length > 0 && (
+                  <motion.ul className="modal-stats" variants={fadeInUp} custom={3}>
+                    {stats.map(({ value, label }) => (
+                      <li key={label} className="modal-stat">
+                        <strong>{value}</strong>
+                        <span>{label}</span>
+                      </li>
+                    ))}
+                  </motion.ul>
+                )}
 
                 <div className="modal-columns">
-                  <motion.div className="modal-main" variants={fadeInUp} custom={3}>
+                  <motion.div className="modal-main" variants={fadeInUp} custom={4}>
                     <h3 className="modal-label">{t.overview}</h3>
                     <p className="modal-overview" dangerouslySetInnerHTML={{ __html: copy.longDesc }} />
 
                     <h3 className="modal-label">{t.highlights}</h3>
-                    <div className="modal-details" dangerouslySetInnerHTML={{ __html: copy.fullDetails }} />
-
-                    {quality.length > 0 && (
-                      <div className="modal-details modal-quality">
-                        <h3>{t.quality}</h3>
-                        <ul>
-                          {quality.map((item) => (
-                            <li key={item}>{item}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
+                    <ol className="modal-highlights">
+                      {cards.map(({ title, body }, i) => (
+                        <li key={title || i} className="modal-highlight">
+                          <span className="modal-highlight-n" aria-hidden="true">
+                            {pad2(i + 1)}
+                          </span>
+                          <div className="modal-details">
+                            {title && <h4 dangerouslySetInnerHTML={{ __html: title }} />}
+                            <div dangerouslySetInnerHTML={{ __html: body }} />
+                          </div>
+                        </li>
+                      ))}
+                      {quality.length > 0 && (
+                        <li className="modal-highlight">
+                          <span className="modal-highlight-n" aria-hidden="true">
+                            {pad2(cards.length + 1)}
+                          </span>
+                          <div className="modal-details">
+                            <h4>{t.quality}</h4>
+                            <ul>
+                              {quality.map((item) => (
+                                <li key={item}>{item}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        </li>
+                      )}
+                    </ol>
                   </motion.div>
 
-                  <motion.aside className="modal-side" variants={fadeInUp} custom={4}>
+                  <motion.aside className="modal-side" variants={fadeInUp} custom={5}>
                     <div className="modal-block">
                       <h3 className="modal-label">{t.stack}</h3>
                       <ul className="modal-stack">
@@ -559,6 +611,28 @@ const ProjectModal = ({ project, copy, t, onClose, onNavigate, position, flightF
                     </p>
                   </motion.aside>
                 </div>
+
+                {/* the next case, with its cover: keep reading without going back to the grid */}
+                {next && nextCopy && (
+                  <motion.button
+                    type="button"
+                    className="modal-next"
+                    onClick={() => go(1)}
+                    variants={fadeInUp}
+                    custom={6}
+                    {...pressable}
+                  >
+                    <span className="modal-next-cover">
+                      <img src={next.cover} alt="" loading="lazy" />
+                    </span>
+                    <span className="modal-next-text">
+                      <span className="modal-next-label">{t.next}</span>
+                      <span className="modal-next-title">{nextCopy.title}</span>
+                      <span className="modal-next-meta">{nextCopy.meta ?? nextCopy.context}</span>
+                    </span>
+                    <FiArrowRight className="modal-next-arrow" aria-hidden="true" />
+                  </motion.button>
+                )}
               </motion.div>
             </motion.div>
           </AnimatePresence>
@@ -753,6 +827,7 @@ const Projects = () => {
             onClose={close}
             onNavigate={navigate}
             position={{ n: index + 1, total: deck.length }}
+            next={deck.length > 1 ? deck[(index + 1) % deck.length] : null}
             flightFrom={flightIn}
             onLanded={() => {
               setFlightIn(null);

@@ -18,14 +18,13 @@ import {
 
 /**
  * @typedef {{ id: string, label: string, icon: import("react-icons").IconType, primary?: boolean, evals?: boolean }} Skill
- * @typedef {{ id: string, size: "wide" | "normal", skills: Skill[] }} SkillCategory
+ * @typedef {{ id: string, skills: Skill[] }} SkillCategory
  */
 
 /** @type {SkillCategory[]} */
 export const SKILL_CATEGORIES = [
   {
     id: "ai",
-    size: "wide",
     skills: [
       { id: "openai", label: "OpenAI API", icon: SiOpenai, primary: true },
       { id: "langchain", label: "LangChain", icon: SiLangchain, primary: true },
@@ -41,7 +40,6 @@ export const SKILL_CATEGORIES = [
   },
   {
     id: "qa",
-    size: "normal",
     skills: [
       { id: "playwright", label: "Playwright", icon: LuDrama, primary: true },
       { id: "cypress", label: "Cypress", icon: SiCypress },
@@ -59,7 +57,6 @@ export const SKILL_CATEGORIES = [
   },
   {
     id: "frontend",
-    size: "normal",
     skills: [
       { id: "react", label: "React", icon: SiReact, primary: true },
       { id: "react-native", label: "React Native", icon: SiReact },
@@ -73,7 +70,6 @@ export const SKILL_CATEGORIES = [
   },
   {
     id: "backend",
-    size: "normal",
     skills: [
       { id: "nodejs", label: "Node.js", icon: SiNodedotjs, primary: true },
       { id: "python", label: "Python", icon: SiPython, primary: true },
@@ -89,7 +85,6 @@ export const SKILL_CATEGORIES = [
   },
   {
     id: "tools",
-    size: "normal",
     skills: [
       { id: "git", label: "Git", icon: SiGit },
       { id: "github", label: "GitHub", icon: SiGithub },

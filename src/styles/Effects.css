@@ -484,3 +484,100 @@
   inset: 0;
   background: #fff;
 }
+
+/* T-rex: dusk light along the ground, the walking silhouette, prints, the roar, the glass */
+.fx-trex-dusk {
+  position: absolute;
+  inset: auto 0 0;
+  height: 46vh;
+  background:
+    radial-gradient(120% 90% at 50% 100%, rgba(232, 163, 61, 0.32), transparent 70%),
+    linear-gradient(0deg, rgba(232, 163, 61, 0.18), transparent 60%);
+}
+
+[data-theme="light"] .fx-trex-dusk {
+  background:
+    radial-gradient(120% 90% at 50% 100%, rgba(214, 140, 30, 0.26), transparent 70%),
+    linear-gradient(0deg, rgba(214, 140, 30, 0.12), transparent 60%);
+}
+
+.fx-trex {
+  position: absolute;
+  left: 0;
+}
+
+.fx-trex svg {
+  display: block;
+  overflow: visible;
+  fill: #050506;
+  stroke: rgba(240, 170, 70, 0.55);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 14px rgba(232, 163, 61, 0.45));
+}
+
+[data-theme="light"] .fx-trex svg {
+  fill: #17191d;
+  stroke: rgba(150, 90, 10, 0.35);
+  filter: drop-shadow(0 6px 18px rgba(120, 70, 0, 0.25));
+}
+
+/* a solid silhouette (paths in the layer are outlines by default) */
+.fx-layer .fx-trex path {
+  fill: inherit;
+}
+
+.fx-layer .fx-trex path.fx-trex-far {
+  fill: #121214;
+}
+
+[data-theme="light"] .fx-layer .fx-trex path.fx-trex-far {
+  fill: #2b2e34;
+}
+
+.fx-trex .fx-trex-eye {
+  fill: #ffb347;
+  stroke: none;
+  filter: drop-shadow(0 0 4px #ffb347);
+}
+
+.fx-trex-print {
+  fill: rgba(120, 72, 20, 0.55);
+}
+
+[data-theme="dark"] .fx-trex-print {
+  fill: rgba(232, 163, 61, 0.35);
+}
+
+.fx-trex-wave {
+  fill: none;
+  stroke: rgba(232, 163, 61, 0.85);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.fx-glass {
+  fill: rgba(255, 255, 255, 0.06);
+  stroke: rgba(220, 235, 255, 0.7);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+[data-theme="light"] .fx-glass {
+  fill: rgba(20, 30, 40, 0.04);
+  stroke: rgba(30, 40, 50, 0.55);
+}
+
+.fx-glass-water {
+  fill: rgba(0, 191, 255, 0.22);
+}
+
+.fx-glass-ring {
+  fill: none;
+  stroke: rgba(200, 240, 255, 0.95);
+  stroke-width: 1.4;
+}
+
+[data-theme="light"] .fx-glass-ring {
+  stroke: rgba(0, 100, 140, 0.8);
+}

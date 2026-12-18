@@ -6,7 +6,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 // Close to what Create React App used to run: JS recommended, JSX awareness and the two
 // classic hooks rules. Run with `npm run lint`.
 export default [
-  { ignores: ["build/", "node_modules/", "scripts/", "cv/"] },
+  { ignores: ["build/", "node_modules/", "scripts/", "cv/", "test-results/", "playwright-report/"] },
   js.configs.recommended,
   {
     files: ["**/*.{js,jsx}"],
@@ -29,7 +29,12 @@ export default [
     },
   },
   {
-    files: ["*.config.js"],
+    files: ["*.config.js", "e2e/**/*.js"],
     languageOptions: { globals: { ...globals.node } },
+  },
+  {
+    // Playwright fixtures call `use()`, which the hooks rule mistakes for React's
+    files: ["e2e/**/*.js"],
+    rules: { "react-hooks/rules-of-hooks": "off" },
   },
 ];

@@ -84,6 +84,7 @@ export const en = {
         { name: "Video games", bonus: "+10 curiosity" },
         { name: "Sci-fi", bonus: "+10 imagination" },
         { name: "Animation", bonus: "+10 creativity" },
+        { name: "Dinosaurs", bonus: "+10 hyperfocus" },
       ],
       perksNote: "That's where many of my project ideas come from.",
       summons: "Summons",
@@ -109,17 +110,24 @@ export const en = {
     // the bug-hunt version of the subtitle ({bug} becomes a glitched word)
     subtitleBug: "What I use day to day, from prototype to {bug}.",
     coreTech: "Core technology",
+    count: "{n} technologies",
     play: {
       tracks: "Web tracks",
       gesture: "Strum the threads, pull the knots or click empty space to shoot web.",
-      keys: "play notes",
-      octave: "change octave",
+      piano: "Web piano: click or drag across the keys, or use A to K on your keyboard",
+      octaveLabel: "Octave",
+      octaveNow: "Octave {name}",
+      octaveDown: "Octave down (Z)",
+      octaveUp: "Octave up (X)",
+      pause: "Pause the track",
+      resume: "Resume the track",
       reset: "Spin again",
       shot: "THWIP!",
       soundLabel: "Web sound",
       erasLabel: "Each era's theme and web-shooter",
       playEra: "Play the {name} theme and web-shooter",
       stopEra: "Stop the {name} theme",
+      resumeEra: "Resume the {name} theme",
       notes: ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"],
     },
     categories: {
@@ -206,6 +214,13 @@ export const en = {
       },
       rotas: {
         title: "Medical Routes",
+        // numbers quoted from the case text below (the modal shows them as a strip)
+        stats: [
+          { value: "14", label: "health units" },
+          { value: "3", label: "vehicles, at most" },
+          { value: "90 kg", label: "capacity" },
+          { value: "70 km", label: "range" },
+        ],
         meta: "Health · AI Optimization",
         context: "FIAP Tech Challenge · Phase 2",
         role: "AI Engineer",
@@ -217,6 +232,13 @@ export const en = {
       },
       heart: {
         title: "Heart Risk",
+        // numbers quoted from the case text below (the modal shows them as a strip)
+        stats: [
+          { value: "91.7%", label: "of at-risk patients found" },
+          { value: "0.885", label: "ROC-AUC" },
+          { value: "5 / 60", label: "false negatives" },
+          { value: "4", label: "classifiers compared" },
+        ],
         meta: "Health · Machine Learning",
         context: "FIAP Tech Challenge · Phase 1",
         role: "ML Engineer",
@@ -297,12 +319,37 @@ export const en = {
     techLabel: "Technologies",
     projectsLink: "See projects →",
     projectsLinkLabel: "See AI & Agents projects",
+    total: "{n}+ years",
+    more: "Show details",
+    less: "Show less",
+    github: {
+      title: "GitHub activity",
+      total: "{n} contributions in the last year",
+      streak: "Current streak",
+      longest: "Longest streak",
+      days: "{n} days",
+      day: "1 day",
+      repos: "Public repositories",
+      lastPush: "Last push",
+      profile: "See GitHub profile",
+      none: "No contributions on {d}",
+      one: "1 contribution on {d}",
+      many: "{n} contributions on {d}",
+      less: "Less",
+      more: "More",
+      updated: "Map updated on {d}",
+    },
     work: [
       {
         role: "QA Engineer",
         company: "Lucy",
         period: "2025 · now",
         current: true,
+        details: [
+          "Manual and automated testing to ensure delivery quality.",
+          "Flow automation with Playwright and visual regression with Percy.",
+          "Focus on system reliability and user experience.",
+        ],
         description:
           "Quality assurance combining manual and automated testing. Automation with Playwright and visual regression with Percy, focused on reliability and user experience.",
       },
@@ -313,11 +360,19 @@ export const en = {
         description:
           "Ran and managed the test life cycle in Jira. Built an HTML, CSS and JavaScript panel that automated the team's recurring tasks.",
         chips: ["JavaScript", "HTML", "CSS", "Jira"],
+        details: [
+          "Ran and managed the test life cycle in Jira.",
+          "Built an HTML, CSS, JavaScript and Express panel that automated the team's recurring tasks.",
+        ],
       },
       {
         role: "Unity Intern",
         company: "VRGlass",
         period: "2022 · 2023",
+        details: [
+          "Supported game development: finding and fixing bugs.",
+          "Process improvements for system stability and performance.",
+        ],
         description:
           "Supported game development: finding and fixing bugs and improving processes for stability and experience quality.",
       },
@@ -331,12 +386,20 @@ export const en = {
         description:
           "Machine Learning, LLMs, fine-tuning, RAG and agents, applied in healthcare Tech Challenges: heart risk, medical routes and hospital protocols.",
         chips: ["Python", "LLMs", "RAG", "Agents"],
+        details: [
+          "Phase 1, Heart Risk: a Random Forest tuned for recall (91.7% and 0.885 ROC-AUC on test).",
+          "Phase 2, Medical Routes: a genetic algorithm for medicine deliveries, with an LLM writing the instructions.",
+          "Phase 3, MedProtocol AI: a fine-tuned LLM (LoRA/QLoRA), cited RAG and human review in LangGraph.",
+        ],
         filterLink: "ai",
       },
       {
         role: "Computer Science",
         company: "PUC-SP",
         period: "2022 · 2025",
+        details: [
+          "Capstone: AI Fitness System, a training and diet app personalized by a fine-tuned GPT-4o mini (React Native, FastAPI, OpenAI, MySQL).",
+        ],
         description:
           "Bachelor's degree grounded in algorithms, software engineering, AI and systems. Capstone project: fitness app with a fine-tuned GPT-4o mini.",
       },
@@ -413,6 +476,8 @@ export const en = {
       squash: "Bug fixed",
       hunt: "Hunt is on!",
       huntBody: "10 bugs hidden around the site. Click them to fix.",
+      hint: "Hint unlocked",
+      hints: ["New clues in the bug panel.", "The panel can now show where each bug is."],
     },
     panel: {
       title: "Achievements",
@@ -433,10 +498,48 @@ export const en = {
       wanders: "Wanders across the screen now and then",
       go: "Go",
       goLabel: "Go to {section}",
+      show: "Show",
+      showLabel: "Show where the bug in {section} is",
+      call: "Call",
+      callLabel: "Make the ladybug show up now",
+      hintsNote: "Stuck? Clues show up here over time.",
+      hintsOn: "Clues unlocked.",
       fixed: "Fixed",
       secret: "Secret achievement",
       reset: "Reset progress",
       resetConfirm: "Click again to reset",
+    },
+    clues: {
+      logo: "Something up at the top of the page is crooked.",
+      typo: "Read the headline slowly: two letters swapped places.",
+      clock: "That clock shows a time that doesn't exist.",
+      nan: "One of the numbers on the sheet isn't a number.",
+      undefined: "The subtitle ends in a strange way.",
+      flip: "One of the covers is upside down.",
+      dot: "A dot escaped from the timeline.",
+      lorem: "Placeholder text left in the form. Click the field.",
+      year: "Check the year down in the footer.",
+      crawler: "It walks along the bottom of the screen now and then. Keep an eye out.",
+    },
+    secretHints: [
+      "Hint: a classic video game code works anywhere on the page.",
+      "Hint: it starts with ↑ ↑ ↓ ↓ on the keyboard.",
+      "Hint: ↑ ↑ ↓ ↓ ← → ← → B A",
+    ],
+    finale: {
+      label: "Every bug fixed",
+      title: "control room",
+      run: "npm run test:site",
+      passed: "{n} tests passing ({time})",
+      reboot: "bringing the site's systems back online…",
+      systems: ["electric fences", "gates", "clock", "quest counter", "contact form"],
+      on: "ON",
+      online: "ALL SYSTEMS ONLINE",
+      level: "Level",
+      xp: "XP",
+      close: "Close",
+      panel: "See achievements",
+      secret: "psst… there's still a secret achievement.",
     },
     bugLabel: "Bug: {title}. Fix it",
     bugs: {
@@ -453,7 +556,7 @@ export const en = {
     },
     achievements: {
       explorer: { title: "Explorer", desc: "Visited every section." },
-      summoner: { title: "Summoner", desc: "Summoned all 5 characters." },
+      summoner: { title: "Summoner", desc: "Summoned all {n} characters." },
       stylist: { title: "New look", desc: "Switched outfits on the player sheet." },
       composer: { title: "Composer", desc: "Played 20 notes on the web." },
       maestro: { title: "Maestro", desc: "Listened to a web theme to the end." },
@@ -489,5 +592,18 @@ export const en = {
   footer: {
     built: "Built with React and Motion",
     top: "Back to top",
+    seal: {
+      label: "Site quality seal",
+      tests: "{p}/{t} e2e tests passing",
+      lighthouse: "Lighthouse (desktop)",
+      scores: {
+        performance: "Performance",
+        accessibility: "Accessibility",
+        bestPractices: "Best practices",
+        seo: "SEO",
+      },
+      load: "This visit loaded in {s} s",
+      measured: "Measured at deploy · {d}",
+    },
   },
 };

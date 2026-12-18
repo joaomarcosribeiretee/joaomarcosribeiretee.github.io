@@ -51,9 +51,16 @@ export const setSmoothScroll = (value) => {
   lenis = null;
 };
 
-/** Scrolls an element to the top of the page (honouring its scroll-margin-top). */
-export const smoothScrollTo = (el) => {
+/**
+ * Scrolls an element to the top of the page (honouring its scroll-margin-top), or to
+ * the middle of the screen with `center`.
+ */
+export const smoothScrollTo = (el, { center = false } = {}) => {
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { duration: DUR.scroll, force: true });
-  else el.scrollIntoView({ behavior: enabled ? "smooth" : "auto", block: "start" });
+  if (lenis) {
+    const offset = center ? -(window.innerHeight - el.getBoundingClientRect().height) / 2 : 0;
+    lenis.scrollTo(el, { duration: DUR.scroll, force: true, offset });
+  } else {
+    el.scrollIntoView({ behavior: enabled ? "smooth" : "auto", block: center ? "center" : "start" });
+  }
 };

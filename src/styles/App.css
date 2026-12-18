@@ -24,8 +24,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* the page colour lives on <html>; body stays see-through so the star dust behind the
+   content (src/components/ambient) shows between the sections */
 body {
   min-height: 100dvh;
+  background-color: transparent;
 }
 
 img,
@@ -96,6 +99,14 @@ html[data-input="pointer"] :focus-visible:not(input, textarea, select) {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Theme switch: the new theme is revealed in a growing circle (ThemeContext animates the
+   clip-path of the new snapshot), so the default cross-fade is turned off. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* Lenis smooth scrolling (src/lib/smoothScroll.js) */

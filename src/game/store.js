@@ -24,7 +24,9 @@ const blank = () => ({
   bugs: {}, // bug id -> timestamp
   seen: { sections: [], characters: [], projects: [] },
   notes: 0,
-  hunt: { active: false, startedAt: 0, finishedAt: 0 },
+  // lastProgress: when the hunt started or the last bug was fixed (drives the hints);
+  // hintLevel: the hint level the visitor was already told about
+  hunt: { active: false, startedAt: 0, finishedAt: 0, lastProgress: 0, hintLevel: 0 },
   offers: { count: 0, visit: 0, declined: false },
   visits: 0,
   lastSeen: 0,
@@ -33,7 +35,10 @@ const blank = () => ({
 const read = () => {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
-    if (saved?.v === 1) return { ...blank(), ...saved, seen: { ...blank().seen, ...saved.seen } };
+    if (saved?.v === 1) {
+      const base = blank();
+      return { ...base, ...saved, seen: { ...base.seen, ...saved.seen }, hunt: { ...base.hunt, ...saved.hunt } };
+    }
   } catch {
     // unreadable: start over
   }
@@ -82,7 +87,10 @@ export const useGame = () => useSyncExternalStore(subscribe, getGame, getGame);
 
 const handlers = new Set();
 let queue = [];
-/** Events: { type: "achievement", id } | { type: "level", level } | { type: "squash", id, x, y } | { type: "hunt" } */
+/**
+ * Events: { type: "achievement", id } | { type: "level", level } | { type: "squash", id, x, y } |
+ * { type: "hunt" } | { type: "hint", level } | { type: "restored" } (every bug fixed)
+ */
 const emit = (event) => {
   if (handlers.size) handlers.forEach((fn) => fn(event));
   else queue = [...queue.slice(-5), event];
@@ -177,9 +185,16 @@ export const track = (type, value) => {
 
 export const startHunt = () => {
   if (state.hunt.active) return;
-  const done = BUGS.every((b) => state.bugs[b.id]);
+  const now = Date.now();
   set({
-    hunt: { active: true, startedAt: done ? state.hunt.startedAt : Date.now(), finishedAt: state.hunt.finishedAt },
+    hunt: {
+      ...state.hunt,
+      active: true,
+      // kept across pauses: the speedrun and the secret's hints count from the first start
+      startedAt: state.hunt.startedAt || now,
+      lastProgress: now,
+      hintLevel: 0,
+    },
     offers: { ...state.offers, declined: false },
   });
   emit({ type: "hunt" });
@@ -190,14 +205,23 @@ export const pauseHunt = () => set({ hunt: { ...state.hunt, active: false } });
 /** A bug was clicked: fixed for good. `at` is where, for the splat. */
 export const squash = (id, at) => {
   if (!isOn() || state.bugs[id]) return;
-  set({ bugs: { ...state.bugs, [id]: Date.now() } });
+  const now = Date.now();
+  set({ bugs: { ...state.bugs, [id]: now }, hunt: { ...state.hunt, lastProgress: now, hintLevel: 0 } });
   emit({ type: "squash", id, x: at?.x ?? 0, y: at?.y ?? 0 });
   unlock("firstBug");
   if (BUGS.every((b) => state.bugs[b.id])) {
-    set({ hunt: { ...state.hunt, finishedAt: Date.now() } });
+    set({ hunt: { ...state.hunt, finishedAt: now } });
     unlock("hunter");
-    if (Date.now() - state.hunt.startedAt <= SPEEDRUN_MS) unlock("speedrun");
+    if (now - state.hunt.startedAt <= SPEEDRUN_MS) unlock("speedrun");
+    emit({ type: "restored" });
   }
+};
+
+/** A new hint level was reached while the visitor was stuck: remember it and say so. */
+export const noteHint = (level) => {
+  if (!isOn() || level <= state.hunt.hintLevel) return;
+  set({ hunt: { ...state.hunt, hintLevel: level } });
+  emit({ type: "hint", level });
 };
 
 /** Is this bug on screen right now? */

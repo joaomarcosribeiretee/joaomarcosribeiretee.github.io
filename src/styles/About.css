@@ -816,7 +816,7 @@
 
 .about-icons {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 72px));
+  grid-template-columns: repeat(6, minmax(0, 72px));
   gap: 12px;
 }
 
