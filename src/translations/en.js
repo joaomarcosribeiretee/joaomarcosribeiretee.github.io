@@ -347,12 +347,14 @@ export const en = {
         period: "2025 · now",
         current: true,
         details: [
-          "Manual and automated testing to ensure delivery quality.",
-          "Flow automation with Playwright and visual regression with Percy.",
-          "Focus on system reliability and user experience.",
+          "Manual and regression testing on web and mobile, checking every release before it reaches users.",
+          "E2E automation with Playwright: a nightly run walks through the platform's main journeys, each with an account created just for the test and cleaned up at the end, and the results land in Slack every day.",
+          "API testing to check the business rules behind the screens.",
+          "Load testing: I built a Slack bot that fires Key Visual adaptations in parallel and tracks the queue (Kafka), pod scaling (KEDA) and database health.",
+          "Dev work when the problem needs code: in Sign in with Apple, I fixed the empty name at sign-up and the account disconnection, adapting the flow to what Apple requires to approve the app.",
         ],
         description:
-          "Quality assurance combining manual and automated testing. Automation with Playwright and visual regression with Percy, focused on reliability and user experience.",
+          "I look after the quality of the Lucy platform end to end: manual testing, E2E automation, API and load testing. When the problem needs code, I also work as a developer, always focused on reliability and user experience.",
       },
       {
         role: "Junior QA Analyst",

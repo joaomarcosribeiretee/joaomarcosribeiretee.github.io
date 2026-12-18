@@ -347,12 +347,14 @@ export const pt = {
         period: "2025 · atual",
         current: true,
         details: [
-          "Testes manuais e automatizados para garantir a qualidade das entregas.",
-          "Automação de fluxos com Playwright e regressão visual com Percy.",
-          "Foco em confiabilidade do sistema e experiência do usuário.",
+          "Testes manuais e de regressão em web e mobile, validando cada entrega antes de ela chegar ao usuário.",
+          "Automação E2E com Playwright: uma rotina noturna percorre as principais jornadas da plataforma, cada uma com uma conta criada só para o teste e limpeza automática no fim, e o resultado chega no Slack todo dia.",
+          "Testes de API para validar as regras de negócio por trás das telas.",
+          "Testes de carga: criei um bot no Slack que dispara desdobramentos do Key Visual em paralelo e acompanha a fila (Kafka), a escala dos pods (KEDA) e a saúde do banco.",
+          "Tarefas de dev quando o problema pede código: no login com Apple, corrigi o nome vazio no cadastro e a desconexão da conta, ajustando o fluxo ao que a Apple exige para aprovar o app.",
         ],
         description:
-          "Garantia de qualidade combinando testes manuais e automatizados. Automação com Playwright e regressão visual com Percy, com foco em confiabilidade e experiência do usuário.",
+          "Cuido da qualidade da plataforma Lucy de ponta a ponta: testes manuais, automação E2E, testes de API e de carga. Quando o problema pede código, também atuo como dev, sempre com foco em confiabilidade e na experiência do usuário.",
       },
       {
         role: "Analista de Testes Jr",
