@@ -56,6 +56,7 @@
   /* type */
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Inria Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, "Liberation Mono", monospace;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-md: 1rem;
@@ -143,5 +144,36 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Recruiter mode (src/lib/recruiter.js) asks for the same calm as reduced motion. */
+html[data-recruiter="true"] *,
+html[data-recruiter="true"] *::before,
+html[data-recruiter="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+
+/* Touch screens: no backdrop blur. A phone redoes the blur for every frame that scrolls
+   under it (the header, the chips on the project covers) and for every frame of a sheet
+   sliding in; an almost opaque glass reads the same and costs nothing. (:root outranks
+   the component sheets, which load after this one.) */
+@media (hover: none) and (pointer: coarse) {
+  :root .header.is-scrolled,
+  :root .site-menu,
+  :root .project-open,
+  :root .media-tabs,
+  :root .modal-close {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--glass-strong);
+  }
+
+  :root .modal-backdrop,
+  :root .palette-backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }

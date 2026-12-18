@@ -169,7 +169,6 @@ const RaceCar = ({ character }) => {
       >
         {letters.map((c, i) => (
           <motion.span
-            // eslint-disable-next-line react/no-array-index-key
             key={i}
             initial={reduce ? false : { scale: 0, y: 18, rotate: scene.tilts[i] * 3 }}
             animate={{ scale: 1, y: 0, rotate: scene.tilts[i] }}

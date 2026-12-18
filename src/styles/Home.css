@@ -190,6 +190,40 @@
   margin-top: 36px;
 }
 
+/* "Recruiting? 10-second summary": turns on recruiter mode (src/lib/recruiter.js) */
+.home-recruiter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: var(--cursor-pointer);
+  transition: color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+}
+
+.home-recruiter:hover {
+  color: var(--text);
+  background: var(--fill-subtle);
+}
+
+.home-recruiter svg:first-child {
+  color: var(--accent);
+}
+
+.home-recruiter-arrow {
+  transition: translate var(--dur-base) var(--ease-out);
+}
+
+.home-recruiter:hover .home-recruiter-arrow {
+  translate: 3px 0;
+}
+
 .home-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -273,6 +307,22 @@
   100% {
     transform: translateY(0);
     opacity: 0;
+  }
+}
+
+/* Touch screens: the glows drift without the 90px blur, which a phone's GPU would redo
+   on every frame of the drift; a wider gradient gives the same soft light. */
+@media (hover: none) and (pointer: coarse) {
+  .home-glow {
+    filter: none;
+  }
+
+  .home-glow--a {
+    background: radial-gradient(circle, var(--accent-glow), transparent 72%);
+  }
+
+  .home-glow--b {
+    background: radial-gradient(circle, var(--neutral-glow), transparent 72%);
   }
 }
 

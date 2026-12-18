@@ -12,14 +12,20 @@ import { isMac, openCommandPalette } from "../lib/commandPalette";
 import "../styles/CommandPalette.css";
 import Logo from "./Logo";
 import { useCvFx } from "./effects/CvSheet";
+import { BugHit, useBug } from "../game/Bug";
+import { track } from "../game/store";
+import { useSectionsReady, whenSectionsReady } from "../lib/sections";
 import "../styles/Header.css";
 
 export const SECTIONS = ["home", "about", "skills", "projects", "experience", "contact"];
 
-export const scrollToSection = (id) => smoothScrollTo(document.getElementById(id));
+// sections below the hero mount a moment after it: a very early click waits for them
+export const scrollToSection = (id) => whenSectionsReady(() => smoothScrollTo(document.getElementById(id)));
 
 const useActiveSection = () => {
   const [active, setActive] = useState("home");
+  // the sections below the hero mount a moment later: observe them once they exist
+  const ready = useSectionsReady();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -35,7 +41,7 @@ const useActiveSection = () => {
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [ready]);
 
   return active;
 };
@@ -46,11 +52,17 @@ const Header = () => {
   const meta = useT("meta");
   const cvFx = useCvFx();
   const active = useActiveSection();
+  const logoBug = useBug("logo");
   const { scrollYProgress } = useScroll();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef(null);
   const firstLinkRef = useRef(null);
+
+  // every section seen counts towards the Explorer achievement
+  useEffect(() => {
+    track("section", active);
+  }, [active]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -90,9 +102,12 @@ const Header = () => {
         <motion.div className="scroll-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
 
         <div className="header-inner">
-          <button className="brand" onClick={() => go("home")} aria-label={t.home}>
-            <Logo className="brand-logo" />
-          </button>
+          <span className={`brand-wrap ${logoBug ? "is-bugged" : ""}`}>
+            <button className="brand" onClick={() => go("home")} aria-label={t.home}>
+              <Logo className="brand-logo" />
+            </button>
+            <BugHit id="logo" />
+          </span>
 
           <nav className="nav-desktop" aria-label={t.mainNav}>
             {SECTIONS.map((id) => (
@@ -183,6 +198,17 @@ const Header = () => {
                 >
                   <FiDownload aria-hidden="true" /> {contact.downloadCV}
                 </a>
+                {/* phones have no ⌘K button in the header: the palette opens from here */}
+                <button
+                  type="button"
+                  className="btn btn-ghost site-menu-palette"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    requestAnimationFrame(openCommandPalette);
+                  }}
+                >
+                  <FiCommand aria-hidden="true" /> {t.palette}
+                </button>
                 <SocialIcons variant="inline" />
               </motion.div>
             </div>

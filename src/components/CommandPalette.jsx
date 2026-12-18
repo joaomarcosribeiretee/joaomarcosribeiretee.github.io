@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Command } from "cmdk";
 import {
+  FiAward,
   FiBriefcase,
   FiCopy,
   FiDownload,
@@ -14,16 +15,19 @@ import {
   FiSearch,
   FiSun,
   FiUser,
+  FiUserCheck,
   FiZap,
 } from "react-icons/fi";
 import { useLanguage, useT } from "../contexts/LanguageContext";
 import { useTheme } from "../contexts/ThemeContext";
 import { projects } from "../data/projects";
+import { openGamePanel } from "../game/events";
 import { cvHref } from "../lib/cv";
 import { isMac } from "../lib/commandPalette";
 import { requestOpenProject } from "../lib/projectsFilter";
+import { setRecruiter, useRecruiter } from "../lib/recruiter";
 import { DUR, EASE_OUT, transitions } from "../lib/motion";
-import { EMAIL } from "../pages/Contact";
+import { EMAIL } from "../data/contact";
 import { SECTIONS, scrollToSection } from "./Header";
 import { SOCIALS } from "./SocialIcons";
 import "../styles/CommandPalette.css";
@@ -52,6 +56,7 @@ const CommandPalette = ({ open, close, returnFocus }) => {
   const items = useT("projects").items;
   const { language, setLanguage } = useLanguage();
   const { theme, toggleTheme } = useTheme();
+  const recruiter = useRecruiter();
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -164,6 +169,24 @@ const CommandPalette = ({ open, close, returnFocus }) => {
                   <Item value="email" keywords={["email", "contato", "contact"]} icon={FiCopy} hint={copied ? t.copied : EMAIL} onSelect={copyEmail}>
                     {t.copyEmail}
                   </Item>
+                  <Item
+                    value="recruiter"
+                    keywords={["recrutador", "recruiter", "resumo", "summary", "rh", "hr"]}
+                    icon={FiUserCheck}
+                    onSelect={run(() => setRecruiter(!recruiter))}
+                  >
+                    {recruiter ? t.recruiterOff : t.recruiterOn}
+                  </Item>
+                  {!recruiter && (
+                    <Item
+                      value="achievements"
+                      keywords={["conquistas", "achievements", "xp", "bugs", "game", "jogo", "nível", "level"]}
+                      icon={FiAward}
+                      onSelect={run(openGamePanel)}
+                    >
+                      {t.achievements}
+                    </Item>
+                  )}
                 </Command.Group>
 
                 <Command.Group heading={t.groups.links}>

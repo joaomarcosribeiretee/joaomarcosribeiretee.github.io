@@ -5,6 +5,8 @@
 //   quality: { pt: string[], en: string[] }  How it was tested/evaluated. Bullets are
 //   shown in the case modal under "Destaques"; the block is hidden while the lists are empty.
 
+import { asset } from "../lib/asset";
+
 const GH = "https://github.com/joaomarcosribeiretee";
 
 // Hover previews on the cards: public/projects/videos/<id>.webm and .mp4 (960x600,
@@ -145,7 +147,7 @@ export const projects = [
   },
 ].map((p) => ({
   ...p,
-  cover: `${process.env.PUBLIC_URL}/projects/${p.id}.webp`,
+  cover: asset(`/projects/${p.id}.webp`),
   // path without extension; the card offers .webm first, then .mp4
-  preview: PREVIEWS.includes(p.id) ? `${process.env.PUBLIC_URL}/projects/videos/${p.id}` : null,
+  preview: PREVIEWS.includes(p.id) ? asset(`/projects/videos/${p.id}`) : null,
 }));

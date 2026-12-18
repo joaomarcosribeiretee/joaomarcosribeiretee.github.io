@@ -229,6 +229,7 @@
 
 .modal-kicker {
   display: block;
+  max-width: 100%;
   overflow: hidden;
   padding-left: 6px;
   color: var(--text-3);
@@ -238,6 +239,16 @@
   text-transform: uppercase;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+/* once the cover scrolls away, the bar carries the title */
+.modal-kicker.is-title {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .modal-nav {
@@ -403,8 +414,48 @@ html[data-cover-flight="out"] .modal-media img,
   box-shadow: 0 30px 80px -30px var(--shadow-strong);
 }
 
-.modal-content {
-  padding: clamp(24px, 4vw, 44px);
+/* ---------- the case's cover: the title sits on it ---------- */
+
+.modal-hero {
+  position: relative;
+}
+
+.modal-header {
+  padding: clamp(24px, 4vw, 44px) clamp(24px, 4vw, 44px) 0;
+}
+
+.modal-hero.is-overlay .modal-header {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding-bottom: clamp(20px, 3vw, 32px);
+}
+
+/* a deeper fade under the title, melting into the panel */
+.modal-hero.is-overlay .modal-media {
+  border-bottom: 0;
+}
+
+.modal-hero.is-overlay .modal-media:has(img)::after {
+  height: 80%;
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--bg-raised) 84%, transparent) 50%,
+    var(--bg-raised) 88%
+  );
+}
+
+.modal-hero.is-overlay .modal-header {
+  text-shadow: 0 1px 14px var(--bg-raised);
+}
+
+.modal-eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .modal-title {
@@ -413,52 +464,94 @@ html[data-cover-flight="out"] .modal-media img,
   font-weight: 600;
   font-size: clamp(1.8rem, 1.3rem + 2vw, 2.8rem);
   line-height: 1.05;
+  text-wrap: balance;
 }
 
-.modal-meta {
+.modal-hero.is-overlay .modal-title {
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.3rem);
+}
+
+.modal-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 28px;
-  margin: 20px 0 0;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--line);
+  gap: 10px 32px;
+  margin: 16px 0 0;
 }
 
-.modal-meta-item {
+.modal-facts div {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  gap: 3px;
 }
 
-.modal-meta-icon {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  border-radius: var(--r-control);
-  border: 1px solid var(--line);
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.modal-meta dt {
-  font-size: var(--fs-xs);
+.modal-facts dt {
   color: var(--text-3);
-  text-transform: uppercase;
+  font-size: var(--fs-xs);
+  font-weight: 700;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.modal-meta dd {
-  margin: 4px 0 0;
+.modal-facts dd {
+  margin: 0;
+  color: var(--text);
   font-weight: 700;
+}
+
+.modal-content {
+  padding: clamp(24px, 4vw, 44px);
+}
+
+/* title below the cover (phones, video): no double gap before the content */
+.modal-hero:not(.is-overlay) + .modal-content {
+  padding-top: 24px;
+}
+
+/* ---------- numbers strip ---------- */
+
+.modal-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid var(--line);
+}
+
+.modal-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+}
+
+.modal-stat:first-child {
+  padding-left: 0;
+}
+
+.modal-stat + .modal-stat {
+  border-left: 1px solid var(--line);
+}
+
+.modal-stat strong {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.modal-stat span {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.35;
 }
 
 .modal-columns {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   gap: clamp(24px, 4vw, 48px);
-  margin-top: 28px;
 }
 
 .modal-label {
@@ -476,14 +569,46 @@ html[data-cover-flight="out"] .modal-media img,
   font-size: var(--fs-lg);
 }
 
-.modal-details h3 {
-  margin: 24px 0 8px;
-  font-size: var(--fs-md);
-  color: var(--text);
+/* ---------- highlights: one numbered card per topic ---------- */
+
+.modal-highlights {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.modal-details h3:first-child {
-  margin-top: 0;
+.modal-highlight {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: var(--r-surface);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.modal-highlight:hover {
+  border-color: var(--line-strong);
+}
+
+.modal-highlight-n {
+  color: var(--accent);
+  font: 600 var(--fs-sm) / 1.6 var(--font-mono);
+}
+
+.modal-details h4 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.modal-highlight .modal-details li:last-child {
+  margin-bottom: 0;
 }
 
 .modal-details ul {
@@ -508,11 +633,6 @@ html[data-cover-flight="out"] .modal-media img,
   height: 6px;
   border-radius: 2px;
   background: var(--accent);
-}
-
-/* separate list block, so it needs the gap the in-HTML headings get from their own margin */
-.modal-quality {
-  margin-top: 16px;
 }
 
 .modal-details em {
@@ -585,6 +705,100 @@ html[data-cover-flight="out"] .modal-media img,
   text-align: center;
 }
 
+/* ---------- next case ---------- */
+
+.modal-next {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  margin-top: 40px;
+  padding: 12px 24px 12px 12px;
+  border-radius: var(--r-surface);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: var(--cursor-pointer);
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.modal-next:hover {
+  border-color: var(--accent-line);
+}
+
+.modal-next:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.modal-next-cover {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: calc(var(--r-surface) - 6px);
+  background: var(--media-bg);
+  overflow: hidden;
+}
+
+.modal-next-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.modal-next:hover .modal-next-cover img {
+  transform: scale(1.05);
+}
+
+.modal-next-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.modal-next-label {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.modal-next-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.modal-next-meta {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.modal-next-arrow {
+  color: var(--text-2);
+  font-size: 1.4rem;
+  transition: transform var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+
+.modal-next:hover .modal-next-arrow {
+  transform: translateX(4px);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-next:hover .modal-next-cover img,
+  .modal-next:hover .modal-next-arrow {
+    transform: none;
+  }
+}
+
 @media (max-width: 1024px) {
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -638,6 +852,41 @@ html[data-cover-flight="out"] .modal-media img,
 
   .modal-overview {
     font-size: var(--fs-md);
+  }
+
+  .modal-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .modal-stat {
+    padding: 16px 16px 16px 0;
+  }
+
+  .modal-stat:nth-child(even) {
+    padding-left: 16px;
+  }
+
+  .modal-stat:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .modal-stat:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .modal-highlight {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .modal-next {
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    gap: 14px;
+    padding-right: 16px;
+  }
+
+  .modal-next-title {
+    font-size: var(--fs-lg);
   }
 }
 

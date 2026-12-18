@@ -14,7 +14,12 @@ const ThemeToggle = () => {
   const label = toLight ? t.themeToLight : t.themeToDark;
 
   return (
-    <button type="button" className="theme-toggle" data-magnetic onClick={toggleTheme} aria-label={label} title={label}>
+    <button type="button" className="theme-toggle" data-magnetic onClick={(e) => {
+        // from the pointer, or from the button's middle when pressed with the keyboard
+        const r = e.currentTarget.getBoundingClientRect();
+        const fromPointer = e.detail > 0;
+        toggleTheme({ x: fromPointer ? e.clientX : r.left + r.width / 2, y: fromPointer ? e.clientY : r.top + r.height / 2 });
+      }} aria-label={label} title={label}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={theme}

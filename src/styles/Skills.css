@@ -73,10 +73,11 @@
 
 /* ---------- track deck ---------- */
 
+/* the column width: the deck, its progress and the piano share one edge, and a chip
+   growing its EQ bars while it plays takes the room from its neighbours */
 .skills-player {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
-  max-width: 100%;
 }
 
 .skills-player-head {
@@ -113,22 +114,32 @@
 }
 
 .skills-live.is-on {
+  position: relative;
   background: var(--hero);
-  animation: skills-live 1.6s ease-in-out infinite;
+}
+
+.skills-live.is-on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgb(var(--hero-rgb));
+  animation: skills-live 1.6s ease-out infinite;
 }
 
 @keyframes skills-live {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(var(--hero-rgb), 0.5);
+  from {
+    opacity: 0.5;
+    transform: scale(1);
   }
-  50% {
-    box-shadow: 0 0 0 6px rgba(var(--hero-rgb), 0);
+  to {
+    opacity: 0;
+    transform: scale(3);
   }
 }
 
 .skills-deck {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 4px;
   padding: 5px;
@@ -142,12 +153,15 @@
 
 .skills-tracks {
   display: flex;
+  flex: 1;
   gap: 2px;
 }
 
 .skills-track {
   display: inline-flex;
+  flex: 1 1 auto;
   align-items: center;
+  justify-content: center;
   gap: 7px;
   height: 38px;
   padding: 0 15px;
@@ -217,9 +231,14 @@
   transition-timing-function: var(--ease-out);
 }
 
-.skills-icon-btn:hover {
+.skills-icon-btn:hover:not(:disabled) {
   color: var(--text);
   background: var(--surface-2);
+}
+
+.skills-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .skills-icon-btn.is-on {
@@ -297,34 +316,70 @@
   }
 }
 
-/* ---------- hints ---------- */
-
-.skills-hint {
-  margin: 28px 0 0 4px;
-  max-width: 42ch;
-  color: var(--text-3);
-  font-size: var(--fs-sm);
-  line-height: 1.6;
+/* paused: the bars, the progress and the live dot hold still */
+.skills-player.is-paused .era-eq i,
+.skills-player.is-paused .skills-progress span {
+  animation-play-state: paused;
 }
 
-.skills-hint p {
-  margin: 0;
-  text-wrap: pretty;
+.skills-player.is-paused .skills-track.is-playing {
+  box-shadow: inset 0 0 0 1px rgba(var(--hero-rgb), 0.55);
 }
 
-.skills-hint .skills-keys {
+/* ---------- piano ---------- */
+
+.skills-keyboard {
+  margin-top: 22px;
+}
+
+.skills-octave {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.skills-octave-pips {
+  display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin-top: 10px;
 }
 
-.skills-keys-dot {
-  margin: 0 6px;
+.skills-octave-pips i {
+  width: 6px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line-strong);
+  transition-property: width, background-color;
+  transition-duration: var(--dur-slow);
+  transition-timing-function: var(--ease-out);
 }
 
-.skills-hint kbd {
+.skills-octave-pips i.is-on {
+  width: 16px;
+  background: var(--accent);
+}
+
+.skills-octave-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.skills-octave-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: var(--cursor-pointer);
+}
+
+.skills-octave-btn kbd {
   display: inline-grid;
   place-items: center;
   min-width: 22px;
@@ -336,13 +391,173 @@
   background: var(--surface);
   color: var(--text-2);
   font: 700 11px/1 var(--font-display);
-  vertical-align: 1px;
+  transition-property: border-color, color, transform;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+.skills-octave-btn:hover:not(:disabled) kbd {
+  border-color: var(--accent-line);
+  color: var(--text);
+}
+
+.skills-octave-btn:active:not(:disabled) kbd {
+  transform: translateY(1px);
+}
+
+.skills-octave-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.skills-octave-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.skills-octave-num {
+  min-width: 20px;
+  color: var(--text);
+  font: 600 var(--fs-md) / 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* a new octave pops in */
+.skills-octave-num span {
+  display: inline-block;
+  animation: skills-octave-pop 0.36s var(--ease-out);
+}
+
+@keyframes skills-octave-pop {
+  from {
+    transform: scale(1.6);
+    color: var(--accent);
+  }
+}
+
+.skills-piano {
+  --key-white: color-mix(in srgb, var(--text) 9%, transparent);
+  --key-white-hover: color-mix(in srgb, var(--text) 15%, transparent);
+  --key-black: var(--bg);
+  --key-black-hover: color-mix(in srgb, var(--text) 14%, var(--bg));
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 20px 44px -26px var(--shadow-strong);
+}
+
+:root[data-theme="light"] .skills-piano {
+  --key-white: #ffffff;
+  --key-white-hover: #eef0f3;
+  --key-black: #1b1e24;
+  --key-black-hover: #343842;
+}
+
+.skills-piano-keys {
+  --gap: 3px;
+  --black-w: 7.2%;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--gap);
+  height: 76px;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+}
+
+.skills-key {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 3px 3px 8px 8px;
+  background: var(--key-white);
+  color: var(--text-3);
+  cursor: var(--cursor-pointer);
+  /* lights fade out slowly, then snap on (see .is-lit) */
+  transition-property: background-color, border-color, box-shadow, color;
+  transition-duration: 0.42s;
+  transition-timing-function: var(--ease-out);
+}
+
+.skills-key:hover {
+  background: var(--key-white-hover);
+}
+
+.skills-key.is-black {
+  position: absolute;
+  top: 0;
+  /* centred on the line between two white keys */
+  left: calc(var(--at) * (100% + var(--gap)) / 8 - var(--gap) / 2 - var(--black-w) / 2);
+  z-index: 1;
+  width: var(--black-w);
+  height: 58%;
+  padding-bottom: 5px;
+  border-color: var(--line-strong);
+  border-radius: 2px 2px 6px 6px;
+  background: var(--key-black);
+  box-shadow: 0 6px 10px -6px var(--shadow-strong);
+}
+
+.skills-key.is-black:hover {
+  background: var(--key-black-hover);
+}
+
+:root[data-theme="light"] .skills-key.is-black {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.skills-key-cap {
+  font: 700 10px/1 var(--font-display);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.skills-key.is-black .skills-key-cap {
+  font-size: 9px;
+}
+
+/* a note sounded: red for the melody (and your own notes), blue for the rest */
+.skills-key.is-lit {
+  transition-duration: 40ms;
+  border-color: var(--hero);
+  background: var(--hero);
+  color: #fff;
+  box-shadow: 0 0 18px -2px rgba(var(--hero-rgb), 0.7);
+}
+
+.skills-key.is-lit.is-accomp {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 18px -2px var(--accent-glow);
+}
+
+/* ---------- hints ---------- */
+
+.skills-hint {
+  margin: 24px 0 0 4px;
+  max-width: 42ch;
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .era-eq i,
-  .skills-live.is-on {
+  .skills-live.is-on::after,
+  .skills-octave-num span {
     animation: none;
+  }
+
+  .skills-live.is-on::after {
+    opacity: 0;
   }
 }
 
@@ -368,67 +583,100 @@
   }
 }
 
-/* ---------- Skill cards ---------- */
+/* ---------- Skill sheet ----------
+   One row per category: index, name, description and count on the left, the chips
+   flowing on the right. Rows are split by hairlines; stacked on small screens. */
 
-/* Desktop: 3 columns. Row 1 = AI (wide, 2/3) + Quality; row 2 = three cards. */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+.skills-sheet {
+  border-bottom: 1px solid var(--line);
 }
 
-.skill-card {
-  grid-column: span 1;
+.skill-row {
   position: relative;
-  padding: 24px;
-  border-radius: var(--r-surface);
-  border: 1px solid var(--line);
-  background: linear-gradient(180deg, var(--surface), var(--bg-raised));
-  overflow: hidden;
-  transition: border-color var(--dur-slow) var(--ease-out);
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 2fr);
+  gap: 16px 48px;
+  align-items: center;
+  padding: 28px 20px;
+  border-top: 1px solid var(--line);
+  transition: background-color var(--dur-slow) var(--ease-out);
 }
 
-.skill-card::before {
+/* an accent line grows down the left edge on hover */
+.skill-row::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent-line), transparent);
-  opacity: 0;
-  transition: opacity var(--dur-slow) var(--ease-out);
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform var(--dur-slow) var(--ease-out);
 }
 
-.skill-card:hover {
-  border-color: var(--line-strong);
+.skill-row:hover {
+  background: linear-gradient(90deg, var(--fill-subtle), transparent 80%);
 }
 
-.skill-card:hover::before {
-  opacity: 1;
+.skill-row:hover::before {
+  transform: scaleY(1);
 }
 
-.skill-card--wide {
-  grid-column: span 2;
+.skill-row-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: baseline;
 }
 
-.skill-card-header h3 {
+.skill-row-index {
+  color: var(--text-3);
+  font: 600 var(--fs-xs) / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+  transition: color var(--dur-slow) var(--ease-out);
+}
+
+.skill-row:hover .skill-row-index {
+  color: var(--accent);
+}
+
+.skill-row-head h3 {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--fs-xl);
   color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 600;
 }
 
-.skill-card-header p {
-  margin: 6px 0 0;
+.skill-row-desc,
+.skill-row-count {
+  grid-column: 2;
+  margin: 0;
+}
+
+.skill-row-desc {
+  margin-top: 6px;
   color: var(--text-2);
   font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.skill-row-count {
+  margin-top: 10px;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .skill-list {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 20px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -485,28 +733,197 @@
   border: 0;
 }
 
-/* Tablet: 2 columns, AI takes the full first row. */
-@media (max-width: 1023px) {
-  .skills-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Tablet and mobile: the head sits above its chips. */
+@media (max-width: 899px) {
+  .skill-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 4px;
+  }
+
+  .skill-row::before {
+    display: none;
+  }
+
+  .skill-row:hover {
+    background: none;
   }
 }
 
-/* Mobile: 1 column in the same order; chips get a 44px touch height. */
+/* Mobile: chips get a 44px touch height. */
 @media (max-width: 767px) {
-  .skills-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .skill-card--wide {
-    grid-column: span 1;
-  }
-
-  .skill-card {
-    padding: 20px;
-  }
-
   .skill-chip {
     height: 44px;
+  }
+}
+
+/* ---------- Touch web (touch screens and narrow windows) ----------
+   The lighter web (skillsWeb/TouchWeb.jsx): drawn once as SVG, the technologies on its
+   knots. Threads spin in the first time it is seen; a plucked thread lights up while
+   it vibrates. The sound button sits in the corner, outside the decorative stage. */
+
+.touch-web {
+  position: relative;
+  width: min(100%, 420px);
+  margin: 0 auto clamp(16px, 5vw, 32px);
+}
+
+.touch-web-stage {
+  position: relative;
+  aspect-ratio: 1;
+  /* vertical swipes scroll the page; sideways ones strum the threads */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(closest-side, var(--accent-glow-soft), transparent 78%);
+}
+
+.touch-web-stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.touch-web-thread {
+  fill: none;
+  stroke: var(--text);
+  stroke-opacity: 0.3;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition:
+    stroke-dashoffset 560ms var(--ease-out) var(--d, 0ms),
+    stroke var(--dur-slow) var(--ease-out),
+    stroke-opacity var(--dur-slow) var(--ease-out);
+}
+
+.touch-web-thread.is-spiral {
+  stroke-opacity: 0.2;
+}
+
+.touch-web-stage.is-spun .touch-web-thread {
+  stroke-dashoffset: 0;
+}
+
+.touch-web-thread.is-lit {
+  stroke: var(--accent);
+  stroke-opacity: 0.9;
+  stroke-width: 1.4;
+  transition:
+    stroke-dashoffset 0s,
+    stroke var(--dur-press) var(--ease-out),
+    stroke-opacity var(--dur-press) var(--ease-out);
+}
+
+.touch-web-node {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-size: 15px;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity var(--dur-slow) var(--ease-out) var(--d, 0ms),
+    scale 420ms var(--ease-out) var(--d, 0ms);
+}
+
+.touch-web-node.is-primary {
+  width: 34px;
+  height: 34px;
+  font-size: 17px;
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+
+.touch-web-stage.is-spun .touch-web-node {
+  opacity: 1;
+  scale: 1;
+}
+
+.touch-web-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% calc(-100% - 24px);
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--text-strong);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.touch-web-label.is-shown {
+  opacity: 1;
+}
+
+.touch-web-sound {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: 18px;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.touch-web-sound.is-on {
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+
+.touch-web-sound:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.touch-web-hint {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--text-3);
+}
+
+/* no spinning in: the web is simply there */
+@media (prefers-reduced-motion: reduce) {
+  .touch-web-thread,
+  .touch-web-node {
+    transition-delay: 0s !important;
+  }
+}
+
+html[data-recruiter="true"] .touch-web-thread,
+html[data-recruiter="true"] .touch-web-node {
+  transition-delay: 0s !important;
+}
+
+@media print {
+  .touch-web {
+    display: none;
   }
 }

@@ -15,6 +15,7 @@ const LOADERS = {
   flight: () => import("./ShieldFlight"),
   slash: () => import("./BladeCut"),
   bolt: () => import("./FlashRun"),
+  stomp: () => import("./TrexStomp"),
 };
 
 const components = {};

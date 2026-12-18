@@ -1,4 +1,5 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import React, { createContext, useCallback, useRef, useState, useContext, useEffect } from 'react';
+import { track } from '../game/store';
 import { translations } from '../translations';
 
 const LanguageContext = createContext();
@@ -14,10 +15,21 @@ const readSaved = () => {
 };
 
 export const LanguageProvider = ({ children }) => {
-    const [language, setLanguage] = useState(() => {
+    const [language, setLanguageState] = useState(() => {
         const saved = readSaved();
         return saved === 'en' || saved === 'pt' ? saved : 'pt';
     });
+
+    // Every change goes through here, so the bug hunt hears about real switches only
+    // (not the initial load, not a click on the language already active).
+    const current = useRef(language);
+    const setLanguage = useCallback((next) => {
+        const value = typeof next === 'function' ? next(current.current) : next;
+        if (value === current.current) return;
+        current.current = value;
+        setLanguageState(value);
+        track('language');
+    }, []);
 
     useEffect(() => {
         try {

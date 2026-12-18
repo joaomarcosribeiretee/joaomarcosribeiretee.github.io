@@ -3,11 +3,14 @@ import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
 import { useT } from "../contexts/LanguageContext";
 import { SKILL_CATEGORIES } from "../data/skills";
+import { BugHit, useBug } from "../game/Bug";
 import "../styles/Skills.css";
 
 const SkillsWeb = lazy(() => import("../components/skillsWeb/SkillsWeb"));
+const TouchWeb = lazy(() => import("../components/skillsWeb/TouchWeb"));
 
-// Wide screens with a mouse; touch and small screens get the grid alone.
+// Wide screens with a mouse get the playable web; touch and small screens a lighter
+// one (tap and swipe), above the grid.
 const canPlay = () => window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)").matches;
 
 // Mount the web shortly before the section scrolls into view, not on page load.
@@ -56,7 +59,23 @@ const Skills = () => {
   const sectionRef = useRef(null);
   const [playable] = useState(canPlay);
   const near = useNearViewport(sectionRef, playable);
-  const header = <SectionHeader id="skills-title" title={t.title} subtitle={t.subtitle} />;
+  const nearTouch = useNearViewport(sectionRef, !playable);
+  const undefinedBug = useBug("undefined");
+  // bug hunt: the subtitle ends in a glitched "undefined"
+  const [before, after] = t.subtitleBug.split("{bug}");
+  const subtitle = undefinedBug ? (
+    <>
+      {before}
+      <span className="bug-host">
+        <span className="bug-glitch">undefined</span>
+        <BugHit id="undefined" />
+      </span>
+      {after}
+    </>
+  ) : (
+    t.subtitle
+  );
+  const header = <SectionHeader id="skills-title" title={t.title} subtitle={subtitle} />;
 
   return (
     <section
@@ -81,7 +100,22 @@ const Skills = () => {
       <div className="container">
         {!playable && header}
 
-        <div className="skills-grid">
+        {/* touch screens: the light web; its box is reserved so nothing jumps when it arrives */}
+        {!playable && (
+          <div className="touch-web">
+            {nearTouch ? (
+              <Suspense fallback={<div className="touch-web-stage" />}>
+                <TouchWeb labels={t.play} />
+              </Suspense>
+            ) : (
+              <div className="touch-web-stage" />
+            )}
+            <p className="touch-web-hint">{t.play.touchHint}</p>
+          </div>
+        )}
+
+        {/* a spec sheet: one row per category, name and count on the left, chips on the right */}
+        <div className="skills-sheet">
           {SKILL_CATEGORIES.map((cat, i) => {
             const copy = t.categories[cat.id];
             return (
@@ -89,12 +123,16 @@ const Skills = () => {
                 as="article"
                 key={cat.id}
                 index={i}
-                className={`skill-card skill-card--${cat.size}`}
+                className="skill-row"
                 aria-labelledby={`skills-${cat.id}`}
               >
-                <header className="skill-card-header">
+                <header className="skill-row-head">
+                  <span className="skill-row-index" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <h3 id={`skills-${cat.id}`}>{copy.label}</h3>
-                  <p>{describe(cat, copy)}</p>
+                  <p className="skill-row-desc">{describe(cat, copy)}</p>
+                  <p className="skill-row-count">{t.count.replace("{n}", cat.skills.length)}</p>
                 </header>
                 <ul className="skill-list">
                   {cat.skills.map((skill) => (

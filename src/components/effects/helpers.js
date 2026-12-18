@@ -1,4 +1,5 @@
 // Shared bits for the character effects.
+import { asset } from "../../lib/asset";
 import { getPerfTier } from "../../lib/perfTier";
 
 export const TAU = Math.PI * 2;
@@ -78,7 +79,7 @@ export const jitter = (points, amp) =>
 
 // CSS mask style that paints a character's icon file as a silhouette
 export const iconMask = (icon) => {
-  const url = `url("${process.env.PUBLIC_URL}${icon}")`;
+  const url = `url("${asset(icon)}")`;
   return { WebkitMaskImage: url, maskImage: url };
 };
 

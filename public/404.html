@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="robots" content="noindex" />
+  <title>404 · Área restrita | João Marcos</title>
+  <link rel="icon" type="image/svg+xml" href="/icons/logo.svg" />
+  <style>
+    /* the site's self-hosted fonts (src/styles/fonts.css) */
+    @font-face {
+      font-family: "Inria Sans";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("/fonts/inria-sans-400.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Inria Sans";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("/fonts/inria-sans-700.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Space Grotesk";
+      font-style: normal;
+      font-weight: 500 700;
+      font-display: swap;
+      src: url("/fonts/space-grotesk-variable.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
+  <script>
+    // GitHub Pages serves this page for any address that doesn't exist. Same theme and
+    // language as the site (see ThemeContext / LanguageContext).
+    (function () {
+      try {
+        if (localStorage.getItem("portfolio-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f6f7f9");
+        }
+        if (localStorage.getItem("portfolio-language") === "en") document.documentElement.lang = "en";
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #09090b;
+      --text: #ededef;
+      --muted: #a1a1aa;
+      --accent: #00bfff;
+      --on-accent: #041018;
+      --amber: #e8a33d;
+      --post: #3f3f46;
+      --wire: #71717a;
+      --ground: #27272a;
+      --print: rgba(232, 163, 61, 0.55);
+      --line: rgba(255, 255, 255, 0.1);
+      color-scheme: dark;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f7f9;
+      --text: #14161a;
+      --muted: #52525b;
+      --accent: #00739a;
+      --on-accent: #ffffff;
+      --amber: #c9861f;
+      --post: #a1a1aa;
+      --wire: #71717a;
+      --ground: #d4d4d8;
+      --print: rgba(140, 90, 20, 0.5);
+      --line: rgba(20, 22, 26, 0.12);
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+      padding: 32px 20px;
+      background:
+        radial-gradient(90% 60% at 50% 100%, color-mix(in srgb, var(--amber) 14%, transparent), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inria Sans", system-ui, sans-serif;
+    }
+
+    main {
+      width: min(760px, 100%);
+      text-align: center;
+    }
+
+    .logo {
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .logo img {
+      width: 44px;
+      height: 44px;
+    }
+
+    .scene {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .post {
+      fill: var(--post);
+    }
+
+    .wire {
+      fill: none;
+      stroke: var(--wire);
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .ground {
+      stroke: var(--ground);
+      stroke-width: 2;
+    }
+
+    .spark {
+      fill: var(--amber);
+      animation: spark 2.4s ease-in-out infinite;
+    }
+
+    .spark:nth-of-type(2n) {
+      animation-delay: -1.1s;
+    }
+
+    @keyframes spark {
+      0%, 100% { opacity: 0.15; }
+      45% { opacity: 0.15; }
+      50% { opacity: 1; }
+      58% { opacity: 0.3; }
+    }
+
+    .sign {
+      transform-box: fill-box;
+      transform-origin: 50% 0;
+      animation: sway 4s ease-in-out infinite;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    .sign-board {
+      fill: var(--amber);
+    }
+
+    .sign-stripe {
+      fill: #111;
+    }
+
+    .sign-text {
+      fill: #111;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-weight: 700;
+      text-anchor: middle;
+    }
+
+    .print {
+      fill: var(--print);
+      opacity: 0;
+      animation: print 0.5s ease-out forwards;
+    }
+
+    @keyframes print {
+      from { opacity: 0; transform: scale(0.6); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .kicker {
+      margin: 24px 0 8px;
+      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: clamp(1.8rem, 1.2rem + 2.6vw, 2.8rem);
+      line-height: 1.1;
+    }
+
+    p.body {
+      max-width: 46ch;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spark,
+      .sign {
+        animation: none;
+      }
+
+      .print {
+        animation: none;
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <a class="logo" href="/" aria-label="João Marcos"><img src="/icons/logo.svg" alt="" /></a>
+
+    <!-- a broken stretch of electric fence, a sign, and tracks heading off-screen -->
+    <svg class="scene" viewBox="0 0 760 280" role="img" aria-labelledby="scene-title">
+      <title id="scene-title">Cerca quebrada com pegadas de dinossauro saindo da área</title>
+      <line class="ground" x1="0" y1="250" x2="760" y2="250" />
+
+      <!-- left stretch -->
+      <g>
+        <rect class="post" x="40" y="60" width="12" height="190" rx="3" />
+        <rect class="post" x="170" y="60" width="12" height="190" rx="3" />
+        <rect class="post" x="300" y="60" width="12" height="190" rx="3" />
+        <path class="wire" d="M46 90H306M46 120H306M46 150H306M46 180H306M46 210H306" />
+      </g>
+
+      <!-- the break: wires snapped and hanging -->
+      <path class="wire" d="M306 90Q330 96 338 130M306 120Q326 130 330 168M306 150Q322 165 322 196M306 180Q318 196 316 222" />
+      <path class="wire" d="M446 90Q420 100 414 140M446 120Q428 134 426 176M446 150Q432 168 434 204M446 180Q436 198 440 226" />
+      <path class="spark" d="M338 130l4 -8 2 7 7 -2 -5 6 6 4 -8 0 -2 7 -2 -7 -7 1z" />
+      <path class="spark" d="M414 140l-4 -8 -2 7 -7 -2 5 6 -6 4 8 0 2 7 2 -7 7 1z" />
+
+      <!-- right stretch -->
+      <g>
+        <rect class="post" x="440" y="60" width="12" height="190" rx="3" />
+        <rect class="post" x="570" y="60" width="12" height="190" rx="3" />
+        <rect class="post" x="700" y="60" width="12" height="190" rx="3" />
+        <path class="wire" d="M446 90H706M446 120H706M446 150H706M446 180H706M446 210H706" />
+      </g>
+
+      <!-- the sign on the left stretch -->
+      <g class="sign">
+        <path class="wire" d="M196 90L214 112M286 90L268 112" />
+        <rect class="sign-board" x="186" y="110" width="110" height="74" rx="6" />
+        <path class="sign-stripe" d="M186 116h110v6H186zM186 172h110v6H186z" />
+        <text class="sign-text" x="241" y="155" font-size="30">404</text>
+        <text class="sign-text" x="241" y="168" font-size="9" letter-spacing="1.6" data-i18n="sign">ÁREA RESTRITA</text>
+      </g>
+
+      <!-- tracks: out through the gap and away -->
+      <g id="tracks"></g>
+    </svg>
+
+    <p class="kicker" data-i18n="kicker">Erro 404 · Área restrita</p>
+    <h1 data-i18n="title">Essa página escapou do cercado.</h1>
+    <p class="body" data-i18n="body">O endereço que você abriu não existe (ou fugiu). Volte pro portão principal antes que escureça.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/" data-i18n="home">Voltar pro portão principal</a>
+      <a class="btn" href="/#projects" data-i18n="projects">Ver projetos</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var en = document.documentElement.lang === "en";
+      var copy = {
+        sign: "RESTRICTED AREA",
+        kicker: "Error 404 · Restricted area",
+        title: "This page got out of its enclosure.",
+        body: "The address you opened doesn't exist (or it escaped). Head back to the main gate before it gets dark.",
+        home: "Back to the main gate",
+        projects: "See projects",
+      };
+      if (en) {
+        document.title = "404 · Restricted area | João Marcos";
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (copy[key]) el.textContent = copy[key];
+        });
+        document.getElementById("scene-title").textContent = "A broken fence with dinosaur tracks leaving the area";
+      }
+
+      // three-toed prints from the gap to the right edge, one after another
+      var NS = "http://www.w3.org/2000/svg";
+      var tracks = document.getElementById("tracks");
+      var steps = [
+        [372, 236], [420, 246], [470, 234], [522, 244], [574, 232], [626, 242], [678, 230], [730, 240]
+      ];
+      steps.forEach(function (p, i) {
+        var g = document.createElementNS(NS, "g");
+        g.setAttribute("transform", "translate(" + p[0] + " " + p[1] + ") rotate(90) scale(0.9)");
+        var print = document.createElementNS(NS, "g");
+        print.setAttribute("class", "print");
+        print.style.animationDelay = 0.6 + i * 0.35 + "s";
+        print.style.transformBox = "fill-box";
+        print.style.transformOrigin = "50% 50%";
+        [
+          ["ellipse", { cx: 0, cy: 4, rx: 6, ry: 5 }],
+          ["ellipse", { cx: -8, cy: -8, rx: 2.6, ry: 8, transform: "rotate(-28 -8 -8)" }],
+          ["ellipse", { cx: 0, cy: -11, rx: 2.6, ry: 9 }],
+          ["ellipse", { cx: 8, cy: -8, rx: 2.6, ry: 8, transform: "rotate(28 8 -8)" }]
+        ].forEach(function (part) {
+          var el = document.createElementNS(NS, part[0]);
+          Object.keys(part[1]).forEach(function (k) { el.setAttribute(k, part[1][k]); });
+          print.appendChild(el);
+        });
+        g.appendChild(print);
+        tracks.appendChild(g);
+      });
+    })();
+  </script>
+</body>
+
+</html>
