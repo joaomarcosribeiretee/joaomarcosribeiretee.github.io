@@ -18,6 +18,7 @@ export const pt = {
     mainNav: "Principal",
     themeToLight: "Mudar para o tema claro",
     themeToDark: "Mudar para o tema escuro",
+    palette: "Buscar e atalhos",
   },
 
   home: {
@@ -42,9 +43,17 @@ export const pt = {
       "Sou <strong>João Marcos Ribeirete Garbelini</strong>, desenvolvedor full stack focado em levar produtos com IA do protótipo à produção. Comecei na qualidade de software, e por isso construo pensando em como as coisas podem quebrar antes que quebrem.",
     bio2:
       "Trabalho principalmente com <strong>React, React Native, Node.js e Python</strong>. Nos projetos mais recentes integro <strong>LLMs, RAG e agentes</strong> em produtos de voz, finanças, saúde e fitness, sempre com testes automatizados (<strong>Playwright, Cypress e Percy</strong>) garantindo que tudo continue funcionando.",
-    bio3:
-      "Fora do terminal: musculação, futebol, games, ficção científica e animação. É de lá que sai boa parte das ideias que viram projeto.",
+    hobbiesTitle: "Fora do terminal",
+    hobbies: ["Musculação", "Futebol", "Games", "Ficção científica", "Animação"],
+    hobbiesNote: "É de lá que sai boa parte das ideias que viram projeto.",
+    stats: { years: "anos de experiência", projects: "projetos", tech: "tecnologias" },
+    clock: {
+      label: "Hora local",
+      zone: "GMT−3",
+      periods: { night: "Madrugada por aqui", morning: "Manhã por aqui", afternoon: "Tarde por aqui", evening: "Noite por aqui" },
+    },
     soundHint: "Clique nos personagens",
+    charsNote: "Cada um toca seu som e atravessa a tela.",
     // {name} is replaced with the character's name
     playSound: "Tocar som do {name}",
     // on-screen text of the character effects (the Lightning McQueen catchphrase)
@@ -57,6 +66,19 @@ export const pt = {
     title: "Habilidades",
     subtitle: "O que uso no dia a dia, do protótipo ao teste automatizado.",
     coreTech: "Tecnologia principal",
+    play: {
+      tracks: "Trilhas da teia",
+      gesture: "Dedilhe os fios, puxe os nós ou clique no vazio pra lançar teia.",
+      keys: "tocam notas",
+      octave: "mudam a oitava",
+      reset: "Tecer de novo",
+      shot: "VAI TEIA!!",
+      soundLabel: "Som da teia",
+      erasLabel: "Tema e lança-teia de cada era",
+      playEra: "Tocar o tema e o lança-teia de {name}",
+      stopEra: "Parar o tema de {name}",
+      notes: ["Dó", "Dó♯", "Ré", "Ré♯", "Mi", "Fá", "Fá♯", "Sol", "Sol♯", "Lá", "Lá♯", "Si"],
+    },
     categories: {
       ai: { label: "IA & Agentes", description: "LLMs, RAG, agentes e integração com ferramentas." },
       qa: {
@@ -79,6 +101,9 @@ export const pt = {
     showLess: "Mostrar menos",
     open: "Ver case",
     close: "Fechar",
+    prev: "Projeto anterior",
+    next: "Próximo projeto",
+    counter: "{n} de {total}",
     github: "Repositório",
     video: "Vídeo",
     cover: "Capa",
@@ -307,6 +332,18 @@ export const pt = {
         message: "Escreva uma mensagem",
       },
     },
+  },
+
+  palette: {
+    label: "Paleta de comandos",
+    placeholder: "Busque uma seção, um projeto ou uma ação…",
+    empty: "Nada encontrado.",
+    groups: { navigate: "Navegar", projects: "Projetos", actions: "Ações", links: "Perfis" },
+    language: "Switch to English",
+    downloadCV: "Baixar currículo",
+    copyEmail: "Copiar email",
+    copied: "Copiado!",
+    hints: { move: "navegar", select: "abrir", toggle: "abrir/fechar" },
   },
 
   footer: {

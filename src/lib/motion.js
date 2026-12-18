@@ -12,6 +12,8 @@ export const DUR = {
   base: 0.2,
   slow: 0.3,
   reveal: 0.6,
+  scroll: 1.1, // smooth scroll to a section
+  count: 1.4, // a number counting up
 };
 
 export const transitions = {

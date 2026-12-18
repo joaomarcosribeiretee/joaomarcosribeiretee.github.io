@@ -16,7 +16,7 @@ const Footer = () => {
         </p>
         <div className="footer-actions">
           <SocialIcons variant="inline" />
-          <button className="btn btn-ghost btn-sm" onClick={() => scrollToSection("home")}>
+          <button className="btn btn-ghost btn-sm" data-magnetic onClick={() => scrollToSection("home")}>
             <FiArrowUp aria-hidden="true" /> {t.top}
           </button>
         </div>

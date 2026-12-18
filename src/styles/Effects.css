@@ -7,127 +7,181 @@
   overflow: hidden;
 }
 
-.fx-layer svg {
-  display: block;
-  filter: drop-shadow(0 0 3px rgb(var(--fx-ink-rgb) / 0.45));
+/* Paper plane (contact form success, src/components/effects/PaperPlane.jsx) */
+.fx-plane-trail {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
 }
 
-.fx-layer path {
+.fx-layer .fx-plane-trail {
+  filter: none;
+}
+
+.fx-plane-trail path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.fx-plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  offset-rotate: auto;
+  perspective: 400px;
+}
+
+.fx-layer .fx-plane svg {
+  overflow: visible;
+  filter: drop-shadow(0 8px 12px var(--shadow-strong));
+}
+
+.fx-plane polygon {
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.fx-plane-top {
+  fill: #ffffff;
+}
+
+.fx-plane-keel {
+  fill: #b7c8d6;
+}
+
+.fx-plane-under {
+  fill: #dbe6ee;
+}
+
+/* CV download sheet (src/components/effects/CvSheet.jsx) */
+.fx-cv-anchor {
+  position: absolute;
+  width: 0;
+  height: 0;
+  perspective: 700px;
+}
+
+.fx-cv-sheet {
+  position: absolute;
+  left: -46px;
+  top: -60px;
+  width: 92px;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 11px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 24, 32, 0.12);
+  box-shadow: 0 18px 40px -12px var(--shadow-strong), 0 0 0 1px var(--accent-line);
+  backface-visibility: visible;
+}
+
+.fx-cv-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.fx-layer .fx-cv-logo {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: #14161a;
+  filter: none;
+}
+
+.fx-cv-title {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: #14161a;
+}
+
+.fx-cv-line {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: #d3dbe3;
+}
+
+.fx-cv-line--accent {
+  width: 60%;
+  background: #00a3e0;
+}
+
+.fx-cv-line--short {
+  width: 70%;
+}
+
+.fx-cv-stamp {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--success);
+  color: #ffffff;
+  font-size: 17px;
+  box-shadow: 0 6px 14px -4px var(--shadow-strong);
+}
+
+.fx-layer .fx-cv-stamp svg {
+  filter: none;
+  stroke-width: 3.5;
+}
+
+/* glows are drawn as wide translucent copies of a stroke: a full-screen filter would be
+   recomputed on every frame */
+.fx-layer svg {
+  display: block;
+}
+
+/* strands are outlines; the JM logo on the CV sheet keeps its own fills */
+.fx-layer :where(path:not(.fx-cv-logo path)) {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-/* Spider-Man web: a wide faint copy under a thin bright one */
-.fx-strand {
-  stroke: rgb(var(--fx-ink-rgb) / 0.95);
-  stroke-width: 1.6;
-}
 
-.fx-strand--glow {
-  stroke: rgb(var(--fx-ink-rgb) / 0.28);
-  stroke-width: 4;
-}
+/* ---------- character effects (src/components/effects) ---------- */
 
-.fx-web--spokes {
-  stroke: rgb(var(--fx-ink-rgb) / 0.9);
-  stroke-width: 1.4;
-}
-
-.fx-web--rings {
-  stroke: rgb(var(--fx-ink-rgb) / 0.7);
-  stroke-width: 1;
-}
-
-.fx-fill {
+/* a full-screen SVG to draw threads, trails and cuts in */
+.fx-full {
   position: absolute;
   inset: 0;
+  overflow: visible;
 }
 
-/* Flash: lightning bolts and speed streaks */
-.fx-bolt {
-  stroke: var(--fx-bolt, var(--fx-accent, #ffd23f));
-  stroke-width: 3;
-  stroke-linejoin: miter;
-}
-
-.fx-bolt--glow {
-  stroke: var(--fx-bolt, var(--fx-accent, #ffd23f));
-  stroke-width: 10;
-  opacity: 0.25;
-}
-
-.fx-bolt--core {
-  stroke: var(--fx-core);
-  stroke-width: 1.2;
-}
-
-.fx-streak {
-  stroke: var(--fx-streak);
-  stroke-width: 1.4;
-}
-
-.fx-streak--race {
-  stroke: rgb(var(--fx-ink-rgb) / 0.85);
-  stroke-width: 2;
-}
-
-/* McQueen: comic burst */
-.fx-center {
-  position: absolute;
-  left: 50%;
-  top: 40%;
-  width: 0;
-  height: 0;
-}
-
-.fx-kachow {
+/* a moving piece, placed with transforms only */
+.fx-sprite {
   position: absolute;
   left: 0;
   top: 0;
-  margin: 0;
-  translate: -50% -50%;
-  display: grid;
-  place-items: center;
-  filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.35));
+  will-change: transform;
 }
 
-.fx-kachow svg {
-  position: absolute;
-  inset: 0;
+/* a character's icon file painted as a silhouette (iconMask in helpers.js) */
+.fx-glyph {
   width: 100%;
   height: 100%;
-}
-
-.fx-kachow-burst {
-  fill: #ffd23f;
-  stroke: #1a0a00;
-  stroke-width: 5;
-  stroke-linejoin: round;
-}
-
-.fx-kachow-burst--inner {
-  fill: var(--fx-accent, #ff7a1a);
-  stroke: none;
-}
-
-.fx-kachow-text {
-  position: relative;
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: #fff;
-  -webkit-text-stroke: 0.14em #1a0a00;
-  paint-order: stroke fill;
-  white-space: nowrap;
+  -webkit-mask: no-repeat center / contain;
+  mask: no-repeat center / contain;
 }
 
 .fx-sparkle {
   position: absolute;
   left: 0;
   top: 0;
-  translate: -50% -50%;
   filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
 }
 
@@ -137,43 +191,9 @@
   stroke-width: 0.07;
 }
 
-/* Thorfinn: vignette, slashes, snow */
-.fx-vignette {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, transparent 42%, var(--fx-vignette) 100%);
-}
-
-.fx-slash {
-  stroke: rgb(var(--fx-ink-rgb));
-  stroke-width: 2.2;
-}
-
-.fx-slash--glow {
-  stroke: var(--fx-accent, #9fb7cc);
-  stroke-width: 9;
-  opacity: 0.45;
-}
-
-.fx-layer .fx-flake {
-  fill: var(--fx-flake);
-  stroke: none;
-}
-
-/* Superman: shield, sonic rings, trail */
-.fx-shield-glow {
-  position: absolute;
-  left: 0;
-  top: 0;
-  filter: drop-shadow(0 0 14px rgba(70, 130, 255, 0.75));
-}
-
-.fx-shield {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(160deg, #7db2ff 0%, #1e6bff 55%, #1346b8 100%);
-  -webkit-mask: no-repeat center / contain;
-  mask: no-repeat center / contain;
+.fx-streak {
+  stroke: var(--fx-streak);
+  stroke-width: 1.6;
 }
 
 .fx-ring {
@@ -182,6 +202,285 @@
   stroke-width: 3;
 }
 
-.fx-trail {
-  stroke-width: 5;
+/* Spider-Man: the web up top, the thread, the spider */
+.fx-webtop path {
+  stroke: rgba(255, 255, 255, 0.8);
+  stroke-width: 1.2;
+}
+
+:root[data-theme="light"] .fx-webtop path {
+  stroke: rgba(20, 24, 32, 0.55);
+}
+
+.fx-thread {
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.fx-thread--halo {
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-width: 3.6;
+}
+
+/* outline and glow are extra layers, not filters: a filter on a moving sprite is
+   recomputed on every frame */
+.fx-spider .fx-glyph {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #ff4d4d 0%, #e62429 45%, #8e070c 100%);
+}
+
+.fx-spider .fx-glyph--edge {
+  background: #0b0b0d;
+  scale: 1.08;
+}
+
+.fx-spider-glow {
+  position: absolute;
+  inset: -30%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(230, 36, 41, 0.35), transparent);
+}
+
+/* McQueen: the car, its tyre marks and smoke, the catchphrase */
+/* a soft shadow drawn as a gradient (a blur filter on a moving car costs every frame) */
+.fx-car-shadow {
+  position: absolute;
+  inset: 8% -6% -14% -6%;
+  border-radius: 40%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.42), transparent);
+}
+
+.fx-car-body-wrap {
+  position: relative;
+}
+
+.fx-car svg {
+  display: block;
+  overflow: visible;
+}
+
+.fx-car .fx-car-tyre {
+  fill: #121214;
+}
+
+.fx-car .fx-car-paint {
+  fill: #e0262b;
+}
+
+.fx-car .fx-car-shade {
+  fill: #9e1217;
+}
+
+.fx-car .fx-car-roof {
+  fill: #f03a3f;
+}
+
+.fx-car .fx-car-spoiler {
+  fill: #7a0e12;
+}
+
+.fx-car .fx-car-glass {
+  fill: #18222e;
+}
+
+.fx-car .fx-car-bolt {
+  fill: #ffd23f;
+}
+
+.fx-car .fx-car-light {
+  fill: #fff1b8;
+}
+
+.fx-car-decal {
+  position: absolute;
+  left: 34%;
+  top: 31%;
+  width: 21%;
+  height: 38%;
+  background: #fff;
+  -webkit-mask: no-repeat center / contain;
+  mask: no-repeat center / contain;
+}
+
+.fx-skid {
+  stroke: var(--fx-skid);
+  stroke-width: 7;
+  stroke-linecap: butt;
+}
+
+.fx-smoke {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  background: radial-gradient(circle, var(--fx-smoke) 0%, transparent 68%);
+}
+
+.fx-kachow-text {
+  position: absolute;
+  margin: 0;
+  translate: -50% -50%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #ffd23f;
+  -webkit-text-stroke: 0.12em #1a0a00;
+  paint-order: stroke fill;
+  text-shadow: 0.06em 0.08em 0 #e0262b;
+  white-space: nowrap;
+}
+
+.fx-kachow-text span {
+  display: inline-block;
+}
+
+/* Superman: the shield and its cape trail */
+.fx-shield-glow {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 14px rgba(70, 130, 255, 0.75));
+}
+
+.fx-shield {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #ff6b6b 0%, #e0262b 50%, #9e1217 100%);
+  -webkit-mask: no-repeat center / contain;
+  mask: no-repeat center / contain;
+}
+
+.fx-cape {
+  stroke: #e0262b;
+  stroke-width: 8;
+}
+
+.fx-cape--glow {
+  stroke: #1e6bff;
+  stroke-width: 20;
+  opacity: 0.32;
+}
+
+.fx-cape--core {
+  stroke: #ffe066;
+  stroke-width: 2;
+}
+
+/* Flash: bolts, the runner and its after-images, the charge ring */
+.fx-bolt {
+  stroke: var(--fx-bolt, #ffd23f);
+  stroke-width: 3.2;
+  stroke-linejoin: miter;
+}
+
+.fx-bolt--glow {
+  stroke-width: 12;
+  opacity: 0.28;
+}
+
+.fx-bolt--core {
+  stroke: var(--fx-core);
+  stroke-width: 1.2;
+}
+
+.fx-bolt--thin {
+  stroke-width: 1.6;
+}
+
+.fx-runner {
+  filter: drop-shadow(0 0 10px rgba(255, 90, 40, 0.85));
+}
+
+.fx-runner .fx-glyph {
+  background: linear-gradient(180deg, #fff6c2 0%, #ffd23f 45%, #ff8a1a 100%);
+}
+
+.fx-runner--ghost {
+  filter: none;
+}
+
+.fx-runner--ghost .fx-glyph {
+  opacity: calc(var(--ghost, 1) * 0.55);
+}
+
+.fx-charge {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 2px solid var(--fx-bolt, #ffd23f);
+  box-shadow: 0 0 16px var(--fx-bolt, #ffd23f);
+}
+
+/* Thorfinn: the blade, the cut, the gap and its sparks */
+.fx-blade {
+  filter: drop-shadow(0 0 8px rgba(200, 230, 255, 0.7));
+}
+
+.fx-blade svg {
+  display: block;
+}
+
+.fx-layer .fx-dagger-wrap {
+  stroke: #2a1a0e;
+  stroke-width: 1.4;
+}
+
+.fx-layer .fx-dagger-fuller {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1;
+}
+
+.fx-blade--ghost {
+  filter: none;
+}
+
+.fx-blade--ghost svg {
+  opacity: calc(var(--ghost, 1) * 0.4);
+}
+
+.fx-cut {
+  stroke: #fff;
+  stroke-width: 2.2;
+}
+
+.fx-cut--glow {
+  stroke: rgba(170, 215, 255, 0.5);
+  stroke-width: 10;
+}
+
+:root[data-theme="light"] .fx-cut {
+  stroke: #0e2a44;
+}
+
+.fx-void {
+  fill: url(#fx-void);
+}
+
+.fx-spark {
+  stroke: #e6f4ff;
+  stroke-width: 1.6;
+}
+
+:root[data-theme="light"] .fx-spark {
+  stroke: #5d86ad;
+}
+
+.fx-layer .fx-glint {
+  fill: #fff;
+  filter: drop-shadow(0 0 6px rgba(200, 235, 255, 0.95));
+}
+
+.fx-layer .fx-glint-star {
+  fill: #fff;
+  stroke: #9fb7cc;
+  stroke-width: 0.06;
+}
+
+.fx-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
 }

@@ -1,82 +1,89 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="_cover.css">
 <style>
-  :root { --c1: #f59e0b; --c2: #ea580c; }
-  .app { left: 170px; top: 150px; width: 1260px; height: 740px; display: grid; grid-template-rows: 44px 1fr; }
-  .body { display: grid; grid-template-columns: 1fr 340px; }
-  .map { position: relative; background: #0c0d10; overflow: hidden; }
-  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .panel { border-left: 1px solid var(--line); padding: 26px 24px; display: flex; flex-direction: column; gap: 16px; }
-  .box { padding: 18px; }
-  .big { margin-top: 8px; font-size: 30px; white-space: nowrap; font-weight: 800; }
-  .big small { white-space: nowrap; font-size: 15px; color: #34d399; font-weight: 700; margin-left: 8px; }
-  .cmp { margin-top: 14px; display: grid; gap: 12px; font-size: 13px; }
-  .cmp .row { display: grid; grid-template-columns: 112px 1fr 56px; align-items: center; gap: 10px; color: var(--text-2); }
-  .cmp .bar span { background: #3f3f46; } .cmp .ga .bar span { background: #f59e0b; } .cmp .ga { color: #fff; font-weight: 700; }
-  .veh { display: grid; gap: 10px; margin-top: 12px; font-size: 14px; }
-  .veh div { display: flex; align-items: center; gap: 10px; }
-  .veh i { width: 22px; height: 4px; border-radius: 2px; }
-  .veh span:last-child { margin-left: auto; color: var(--text-2); font-variant-numeric: tabular-nums; }
-  .legend { position: absolute; left: 24px; bottom: 22px; display: flex; gap: 10px; }
+  :root { --c1: #f5a623; --c2: #2c6fd1; }
+  .app { left: 110px; top: 140px; width: 1060px; height: 790px; background: #1b1d22; }
+  .map { position: absolute; top: 44px; left: 0; right: 0; bottom: 0; }
+  .zoom { position: absolute; left: 14px; top: 58px; width: 34px; border-radius: 6px; background: #fff; color: #333; font-size: 20px; text-align: center; line-height: 34px; box-shadow: 0 1px 5px rgba(0,0,0,.6); }
+  .zoom div + div { border-top: 1px solid #ccc; }
+  .attr { position: absolute; right: 0; bottom: 0; padding: 2px 8px; background: rgba(255,255,255,.75); color: #333; font-size: 11px; }
+  .ga { left: 1000px; top: 120px; width: 520px; padding: 16px 18px 12px; border-radius: 12px; background: #fff; color: #111; }
+  .ga h6 { text-align: center; font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .ga .lg { position: absolute; right: 30px; top: 48px; font-size: 11px; line-height: 1.6; border: 1px solid #ddd; padding: 4px 8px; background: #fff; }
+  .lg i { display: inline-block; width: 16px; height: 2px; vertical-align: middle; margin-right: 6px; }
+  .llm { left: 1060px; top: 540px; width: 440px; padding: 20px 22px; border-radius: 12px; background: #171a21; border: 1px solid #2a2f3a; font-size: 14px; line-height: 1.55; color: #c9cdd8; }
+  .llm .k { font-size: 12px; letter-spacing: .14em; color: #9aa1b2; font-weight: 600; margin-bottom: 8px; }
+  .llm b { color: #fff; }
+  .llm ol { margin: 4px 0 0 18px; }
 </style></head>
 <body><div class="stage">
   <div class="mark"><i></i>Rotas Médicas <small>FIAP · Fase 2</small></div>
   <div class="win app">
-    <div class="win-bar"><b></b><b></b><b></b><span class="url">notebooks/01_experimentos.ipynb · Folium</span></div>
-    <div class="body">
-      <div class="map">
-        <svg viewBox="0 0 920 696" preserveAspectRatio="xMidYMid slice">
-          <g stroke="rgba(255,255,255,.05)" stroke-width="10" fill="none" stroke-linecap="round">
-            <path d="M-20,180 C200,160 400,240 940,200"/><path d="M-20,520 C260,480 520,560 940,500"/>
-            <path d="M200,-20 C220,200 160,420 240,720"/><path d="M640,-20 C600,240 700,460 660,720"/>
-            <path d="M-20,360 L940,330"/><path d="M420,-20 L460,720"/>
-          </g>
-          <g stroke="rgba(255,255,255,.035)" stroke-width="3" fill="none">
-            <path d="M0,90 L920,120"/><path d="M0,270 L920,250"/><path d="M0,440 L920,420"/><path d="M0,620 L920,600"/>
-            <path d="M100,0 L120,696"/><path d="M320,0 L330,696"/><path d="M540,0 L560,696"/><path d="M780,0 L770,696"/>
-          </g>
-          <path d="M150,640 C260,560 380,600 520,520 C600,470 760,540 840,480" fill="none" stroke="rgba(56,189,248,.12)" stroke-width="22" stroke-linecap="round"/>
-          <!-- routes: best GA solution of experiment C (4 | 6 | 4 stops) -->
-          <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="450,350 300,270 200,170 330,100 400,200 450,350" stroke="#f59e0b"/>
-            <polyline points="450,350 560,240 680,150 800,210 830,330 720,400 600,390 450,350" stroke="#38bdf8"/>
-            <polyline points="450,350 580,500 700,590 480,620 290,520 450,350" stroke="#a78bfa"/>
-          </g>
-          <g fill="#0c0d10" stroke-width="3">
-            <circle cx="300" cy="270" r="9" stroke="#f59e0b"/><circle cx="200" cy="170" r="9" stroke="#f59e0b"/><circle cx="330" cy="100" r="9" stroke="#f59e0b"/><circle cx="400" cy="200" r="9" stroke="#f59e0b"/>
-            <circle cx="560" cy="240" r="9" stroke="#38bdf8"/><circle cx="680" cy="150" r="9" stroke="#38bdf8"/><circle cx="800" cy="210" r="9" stroke="#38bdf8"/><circle cx="830" cy="330" r="9" stroke="#38bdf8"/><circle cx="720" cy="400" r="9" stroke="#38bdf8"/><circle cx="600" cy="390" r="9" stroke="#38bdf8"/>
-            <circle cx="580" cy="500" r="9" stroke="#a78bfa"/><circle cx="700" cy="590" r="9" stroke="#a78bfa"/><circle cx="480" cy="620" r="9" stroke="#a78bfa"/><circle cx="290" cy="520" r="9" stroke="#a78bfa"/>
-          </g>
-          <g fill="#f87171"><circle cx="200" cy="170" r="4"/><circle cx="700" cy="590" r="4"/><circle cx="800" cy="210" r="4"/></g>
-          <rect x="430" y="330" width="40" height="40" rx="10" fill="#fff"/><path d="M450,340 v20 M440,350 h20" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
-        </svg>
-        <div class="legend"><span class="pill">● Farmácia central</span><span class="pill" style="color:#fca5a5">● prioridade alta</span><span class="pill">14 unidades · SP</span></div>
-      </div>
-      <aside class="panel">
-        <div class="card box">
-          <div class="label">Melhor solução · experimento C</div>
-          <div class="big num">68,3 km <small>14/14 atendidas</small></div>
-          <div class="label" style="margin-top:18px">Custo (km + penalidades)</div>
-          <div class="cmp">
-            <div class="row"><span>Aleatória</span><div class="bar"><span style="width:43%"></span></div><span class="num">564</span></div>
-            <div class="row"><span>Vizinho próx.</span><div class="bar"><span style="width:100%"></span></div><span class="num">1.307</span></div>
-            <div class="row ga"><span>Alg. genético</span><div class="bar"><span style="width:25%"></span></div><span class="num">324</span></div>
-          </div>
-          <div class="sub" style="margin-top:12px;font-size:12px;color:var(--text-3)">Vizinho mais próximo deixa 3 unidades sem atender</div>
-        </div>
-        <div class="card box">
-          <div class="label">Frota · 90 kg · 70 km</div>
-          <div class="veh">
-            <div><i style="background:#f59e0b"></i>Veículo 1<span>4 paradas</span></div>
-            <div><i style="background:#38bdf8"></i>Veículo 2<span>6 paradas</span></div>
-            <div><i style="background:#a78bfa"></i>Veículo 3<span>4 paradas</span></div>
-          </div>
-        </div>
-        <div class="card box" style="font-size:14px;line-height:1.5;color:#d4d4d8">
-          <div class="label" style="margin-bottom:8px">LLM · instruções</div>
-          “Veículo 1: saia da farmácia central e comece pela unidade de prioridade alta…”
-        </div>
-      </aside>
-    </div>
+    <div class="win-bar"><b></b><b></b><b></b><span class="url">rotas_folium.html</span></div>
+    <svg class="map" id="m" viewBox="0 0 1060 746" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="zoom"><div>+</div><div>−</div></div>
+    <div class="attr">Leaflet | © OpenStreetMap contributors</div>
   </div>
-</div></body></html>
+  <div class="ga float">
+    <h6>Evolução do GA hospitalar — menor é melhor</h6>
+    <svg id="g" width="484" height="220" viewBox="0 0 484 220"></svg>
+    <div class="lg"><div><i style="background:#1f77b4"></i>A_small — melhor</div><div><i style="background:#2ca02c"></i>B_medium — melhor</div><div><i style="background:#9467bd"></i>C_large — melhor</div><div><i style="background:#d62728;opacity:.7"></i>média</div></div>
+  </div>
+  <div class="llm float">
+    <div class="k">INSTRUÇÕES PARA OS MOTORISTAS · LLM</div>
+    <b>Veículo 1</b> · 70 kg · 15,2 km
+    <ol><li>Hospital das Clínicas | prioridade 3</li><li>UBS Itaim Bibi | prioridade 2</li><li>UBS Vila Mariana | prioridade 2</li></ol>
+  </div>
+</div>
+<script>
+  const NS = "http://www.w3.org/2000/svg", m = document.getElementById("m");
+  const add = (p, tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  let s = 3; const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  // street grid (inverted OSM look)
+  for (let i = 0; i < 140; i++) {
+    const x = r() * 1100 - 20, y = r() * 780 - 20, a = r() * Math.PI, l = 60 + r() * 220;
+    add(m, "path", { d: `M${x},${y} q${Math.cos(a) * l / 2 + 20},${Math.sin(a) * l / 2 - 15} ${Math.cos(a) * l},${Math.sin(a) * l}`, stroke: "#34373e", "stroke-width": 1 + r() * 1.5, fill: "none" });
+  }
+  for (let i = 0; i < 9; i++) {
+    const y = r() * 746, x = r() * 1060;
+    add(m, "path", { d: `M-20,${y} C${x},${y - 120} ${x + 200},${y + 140} 1080,${y + (r() - .5) * 200}`, stroke: "#5b4148", "stroke-width": 4, fill: "none", opacity: .8 });
+  }
+  add(m, "path", { d: "M-20,150 C200,120 400,90 560,140 S900,110 1080,60", stroke: "#3b5560", "stroke-width": 7, fill: "none", opacity: .7 });
+  ["Pinheiros", "Itaim Bibi", "Vila Mariana", "Mooca", "Santana", "Butantã", "Ipiranga", "Consolação", "Lapa", "Aclimação", "Moema", "Vila Olímpia", "Perdizes", "Tatuapé"].forEach((n) => {
+    add(m, "text", { x: 40 + r() * 980, y: 70 + r() * 640, fill: "#9aa0aa", "font-size": 13, "font-family": "Inter" }).textContent = n;
+  });
+  const depot = [540, 300];
+  const routes = [
+    { c: "#d9534f", pts: [[300, 150], [210, 330], [330, 300], [420, 250]] },
+    { c: "#2c6fd1", pts: [[470, 360], [430, 540], [600, 560], [560, 400]] },
+    { c: "#2e9e5b", pts: [[860, 210], [780, 520], [660, 640], [600, 480]] },
+  ];
+  const prio = ["#f5a623", "#e01b1b", "#1a8f2e"];
+  routes.forEach((rt, i) => {
+    const all = [depot, ...rt.pts, depot];
+    add(m, "polyline", { points: all.map((p) => p.join(",")).join(" "), fill: "none", stroke: rt.c, "stroke-width": 4, "stroke-linejoin": "round", opacity: .95 });
+    rt.pts.forEach((p, k) => add(m, "circle", { cx: p[0], cy: p[1], r: 9, fill: prio[(k + i) % 3], stroke: "rgba(0,0,0,.35)", "stroke-width": 1.5 }));
+  });
+  add(m, "path", { d: `M${depot[0]},${depot[1]} c-14,-18 -14,-34 0,-36 c14,2 14,18 0,36z`, fill: "#72b026", stroke: "#3d6a10", "stroke-width": 1.5 });
+  add(m, "circle", { cx: depot[0], cy: depot[1] - 22, r: 6, fill: "#fff" });
+  // GA chart
+  const g = document.getElementById("g");
+  add(g, "rect", { x: 40, y: 6, width: 436, height: 186, fill: "none", stroke: "#222" });
+  for (let k = 0; k < 4; k++) add(g, "line", { x1: 40, x2: 476, y1: 40 + k * 44, y2: 40 + k * 44, stroke: "#eee" });
+  const curve = (gens, start, floor, noise, color, w, dash) => {
+    let d = "", v = start;
+    for (let k = 0; k <= gens; k++) {
+      v = floor + (v - floor) * (noise ? 0.9 : 0.86) + (noise ? (r() - .3) * noise : 0);
+      const x = 40 + (k / 180) * 436, y = 186 - ((v - 310) / 330) * 180;
+      d += (k ? "L" : "M") + x.toFixed(1) + "," + Math.max(8, y).toFixed(1);
+    }
+    add(g, "path", { d, fill: "none", stroke: color, "stroke-width": w, "stroke-dasharray": dash || "" });
+  };
+  curve(120, 630, 345, 40, "#d62728", 1.2, "4 3");
+  curve(180, 620, 345, 30, "#8c564b", 1.2, "4 3");
+  curve(80, 370, 329, 0, "#1f77b4", 2);
+  curve(120, 368, 326, 0, "#2ca02c", 2);
+  curve(180, 366, 324, 0, "#9467bd", 2);
+  ["0", "50", "100", "150"].forEach((t, k) => add(g, "text", { x: 40 + (k * 50 / 180) * 436, y: 208, "font-size": 11, fill: "#333", "text-anchor": "middle" }).textContent = t);
+</script>
+</body></html>

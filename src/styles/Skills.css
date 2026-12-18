@@ -1,3 +1,375 @@
+/* ---------- Stage (desktop with a mouse) ----------
+   No panel: the playable web (src/components/skillsWeb) is drawn edge to edge and fades
+   into the page. The heading, the track deck and the hints sit in a column on the left;
+   the threads run on behind it, faded. */
+
+.skills.has-stage {
+  padding-top: clamp(24px, 3vw, 48px);
+}
+
+.skills-stage {
+  position: relative;
+  height: clamp(620px, 86vh, 800px);
+  margin-bottom: clamp(8px, 2vw, 24px);
+}
+
+.skills-playground {
+  --hero: #ff4054;
+  --hero-rgb: 255, 64, 84;
+  position: absolute;
+  inset: 0;
+  /* soft light behind the web; its centre comes from scene.js */
+  background: radial-gradient(
+    ellipse 32% 44% at var(--web-x, 66%) var(--web-y, 50%),
+    var(--accent-glow-soft),
+    transparent 72%
+  );
+}
+
+:root[data-theme="light"] .skills-playground {
+  --hero: #d62438;
+  --hero-rgb: 214, 36, 56;
+}
+
+.skills-web-canvas {
+  --fade-y: linear-gradient(to bottom, transparent, #000 12%, #000 84%, transparent);
+  --fade-x: linear-gradient(
+    to right,
+    rgb(0 0 0 / 0.14),
+    rgb(0 0 0 / 0.14) calc(var(--copy-edge, 40%) - 180px),
+    #000 calc(var(--copy-edge, 40%) + 40px),
+    #000 88%,
+    transparent
+  );
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: var(--fade-y), var(--fade-x);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade-y), var(--fade-x);
+  mask-composite: intersect;
+}
+
+/* the text column, aligned with the page container */
+.skills-overlay {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  pointer-events: none; /* the web stays playable around the column */
+}
+
+.skills-copy {
+  width: clamp(340px, 34%, 420px);
+  pointer-events: auto;
+}
+
+.skills-copy .section-header {
+  margin-bottom: 40px;
+}
+
+/* ---------- track deck ---------- */
+
+.skills-player {
+  display: inline-flex;
+  flex-direction: column;
+  max-width: 100%;
+}
+
+.skills-player-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.skills-player-tools {
+  display: flex;
+  gap: 2px;
+}
+
+.skills-player-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 0 4px;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.skills-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.skills-live.is-on {
+  background: var(--hero);
+  animation: skills-live 1.6s ease-in-out infinite;
+}
+
+@keyframes skills-live {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--hero-rgb), 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(var(--hero-rgb), 0);
+  }
+}
+
+.skills-deck {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 20px 44px -26px var(--shadow-strong);
+}
+
+.skills-tracks {
+  display: flex;
+  gap: 2px;
+}
+
+.skills-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  cursor: var(--cursor-pointer);
+  transition-property: color, background-color, box-shadow;
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-out);
+}
+
+.skills-track:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.skills-track.is-active {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.skills-track.is-playing {
+  color: var(--hero);
+  background: rgba(var(--hero-rgb), 0.12);
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--hero-rgb), 0.55),
+    0 0 26px -6px rgba(var(--hero-rgb), 0.65);
+}
+
+.skills-track:focus-visible,
+.skills-icon-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skills-deck > * {
+  flex-shrink: 0;
+}
+
+@media (max-width: 1199px) {
+  .skills-track {
+    padding: 0 11px;
+  }
+}
+
+.skills-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 1rem;
+  cursor: var(--cursor-pointer);
+  transition-property: color, background-color;
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-out);
+}
+
+.skills-icon-btn:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.skills-icon-btn.is-on {
+  color: var(--accent);
+}
+
+/* three tiny bars that bounce while a track plays */
+.era-eq {
+  display: none;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 10px;
+}
+
+.skills-track.is-playing .era-eq {
+  display: inline-flex;
+}
+
+.era-eq i {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: era-eq 0.9s ease-in-out infinite;
+}
+
+.era-eq i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.era-eq i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+@keyframes era-eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* how far the track has played */
+.skills-progress {
+  position: relative;
+  height: 2px;
+  margin: 12px 20px 0;
+  border-radius: var(--r-pill);
+  background: var(--line);
+  overflow: hidden;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.skills-progress:empty {
+  opacity: 0;
+}
+
+.skills-progress span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(var(--hero-rgb), 0.35), var(--hero));
+  transform-origin: left;
+  animation: skills-progress var(--dur) linear forwards;
+}
+
+@keyframes skills-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- hints ---------- */
+
+.skills-hint {
+  margin: 28px 0 0 4px;
+  max-width: 42ch;
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+.skills-hint p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.skills-hint .skills-keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.skills-keys-dot {
+  margin: 0 6px;
+}
+
+.skills-hint kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  background: var(--surface);
+  color: var(--text-2);
+  font: 700 11px/1 var(--font-display);
+  vertical-align: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .era-eq i,
+  .skills-live.is-on {
+    animation: none;
+  }
+}
+
+/* a window narrowed after load (or a touch screen): heading only, in the page flow */
+@media (max-width: 899px), (hover: none), (pointer: coarse) {
+  .skills-stage {
+    height: auto;
+  }
+
+  .skills-playground {
+    position: relative;
+    background: none;
+  }
+
+  .skills-web-canvas,
+  .skills-player,
+  .skills-hint {
+    display: none;
+  }
+
+  .skills-copy {
+    width: auto;
+  }
+}
+
+/* ---------- Skill cards ---------- */
+
 /* Desktop: 3 columns. Row 1 = AI (wide, 2/3) + Quality; row 2 = three cards. */
 .skills-grid {
   display: grid;

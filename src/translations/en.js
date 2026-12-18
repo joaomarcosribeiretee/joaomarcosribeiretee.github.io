@@ -18,6 +18,7 @@ export const en = {
     mainNav: "Main",
     themeToLight: "Switch to light theme",
     themeToDark: "Switch to dark theme",
+    palette: "Search and shortcuts",
   },
 
   home: {
@@ -42,9 +43,17 @@ export const en = {
       "I'm <strong>João Marcos Ribeirete Garbelini</strong>, a full stack developer focused on taking AI products from prototype to production. I started out in software quality, so I build thinking about how things can break before they do.",
     bio2:
       "I work mostly with <strong>React, React Native, Node.js and Python</strong>. In my recent projects I integrate <strong>LLMs, RAG and agents</strong> into voice, finance, health and fitness products, always backed by automated tests (<strong>Playwright, Cypress and Percy</strong>) to keep everything working.",
-    bio3:
-      "Away from the terminal: weight training, soccer, video games, sci-fi and animation. That's where many of my project ideas come from.",
+    hobbiesTitle: "Away from the terminal",
+    hobbies: ["Weight training", "Soccer", "Video games", "Sci-fi", "Animation"],
+    hobbiesNote: "That's where many of my project ideas come from.",
+    stats: { years: "years of experience", projects: "projects", tech: "technologies" },
+    clock: {
+      label: "Local time",
+      zone: "GMT−3",
+      periods: { night: "Late night here", morning: "Morning here", afternoon: "Afternoon here", evening: "Evening here" },
+    },
     soundHint: "Click the characters",
+    charsNote: "Each one plays its sound and crosses the screen.",
     // {name} is replaced with the character's name
     playSound: "Play {name} sound",
     // on-screen text of the character effects (the Lightning McQueen catchphrase)
@@ -57,6 +66,19 @@ export const en = {
     title: "Skills",
     subtitle: "What I use day to day, from prototype to automated tests.",
     coreTech: "Core technology",
+    play: {
+      tracks: "Web tracks",
+      gesture: "Strum the threads, pull the knots or click empty space to shoot web.",
+      keys: "play notes",
+      octave: "change octave",
+      reset: "Spin again",
+      shot: "THWIP!",
+      soundLabel: "Web sound",
+      erasLabel: "Each era's theme and web-shooter",
+      playEra: "Play the {name} theme and web-shooter",
+      stopEra: "Stop the {name} theme",
+      notes: ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"],
+    },
     categories: {
       ai: { label: "AI & Agents", description: "LLMs, RAG, agents and tool integration." },
       qa: {
@@ -79,6 +101,9 @@ export const en = {
     showLess: "Show less",
     open: "Open case",
     close: "Close",
+    prev: "Previous project",
+    next: "Next project",
+    counter: "{n} of {total}",
     github: "Repository",
     video: "Video",
     cover: "Cover",
@@ -307,6 +332,18 @@ export const en = {
         message: "Please write a message",
       },
     },
+  },
+
+  palette: {
+    label: "Command palette",
+    placeholder: "Search a section, a project or an action…",
+    empty: "Nothing found.",
+    groups: { navigate: "Go to", projects: "Projects", actions: "Actions", links: "Profiles" },
+    language: "Mudar para Português",
+    downloadCV: "Download résumé",
+    copyEmail: "Copy email",
+    copied: "Copied!",
+    hints: { move: "move", select: "open", toggle: "open/close" },
   },
 
   footer: {

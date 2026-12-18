@@ -1,66 +1,75 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="_cover.css">
 <style>
-  :root { --c1: #ff2d2d; --c2: #7a0b0b; }
-  .app { left: 250px; top: 150px; width: 1100px; height: 720px; background: #050506; }
-  .cockpit { position: relative; height: calc(100% - 44px); display: grid; place-items: center; }
-  .hud { position: absolute; top: 26px; left: 30px; right: 30px; display: flex; justify-content: space-between; font-family: "JetBrains Mono"; font-size: 13px; color: #8a8a92; letter-spacing: .08em; }
-  .hud b { color: #ff3b3b; font-weight: 600; }
-  .core { position: relative; width: 340px; height: 340px; transform: translateY(-60px); display: grid; place-items: center; }
-  .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255,60,60,.25); }
-  .r1 { inset: 0; } .r2 { inset: 36px; border-color: rgba(255,60,60,.4); } .r3 { inset: 76px; border: 2px solid rgba(255,60,60,.7); box-shadow: 0 0 60px rgba(255,40,40,.35), inset 0 0 40px rgba(255,40,40,.25); }
-  .nucleus { width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ff6a6a, #d10f0f 55%, #4a0000); box-shadow: 0 0 80px rgba(255,30,30,.7); }
-  .ticks { position: absolute; inset: 0; }
-  .ticks span { position: absolute; left: 50%; top: 50%; width: 4px; margin-left: -2px; border-radius: 2px; background: #ff3b3b; transform-origin: 50% 0; }
-  .say { position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); width: 640px; text-align: center; }
-  .say p { font-size: 26px; font-weight: 600; line-height: 1.35; }
-  .say small { display: block; margin-top: 10px; font-size: 14px; color: #8a8a92; }
-  .event { right: 110px; top: 300px; width: 340px; padding: 20px; border-radius: 16px; background: #fff; color: #1f1f1f; }
-  .event .cal { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: #5f6368; }
-  .event .cal i { width: 12px; height: 12px; border-radius: 3px; background: #d50000; }
-  .event h4 { margin-top: 12px; font-size: 22px; font-weight: 700; }
-  .event p { margin-top: 6px; font-size: 15px; color: #5f6368; }
-  .event .ok { margin-top: 16px; display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 700; color: #188038; }
-  .chip { left: 150px; top: 560px; padding: 14px 18px; border-radius: 14px; background: #121215; border: 1px solid rgba(255,255,255,.12); font-family: "JetBrains Mono"; font-size: 13px; color: #c9c9cf; }
-  .chip b { color: #ff4d4d; }
+  :root { --c1: #e10600; --c2: #7a0000; --red: #e10600; }
+  .app { left: 150px; top: 140px; width: 1100px; height: 760px; background: #050505; border-color: rgba(225,6,0,.22); }
+  .app::before { content: ""; position: absolute; left: 50%; top: 42%; width: 1300px; height: 1300px; transform: translate(-50%,-50%); border-radius: 50%;
+    background: radial-gradient(circle, rgba(225,6,0,.2) 0%, rgba(120,0,0,.07) 28%, transparent 55%); }
+  .hd { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 30px 38px; font-family: "JetBrains Mono", monospace; font-size: 13px; letter-spacing: .38em; color: rgba(255,255,255,.8); }
+  .hd .l { display: flex; gap: 14px; align-items: center; }
+  .hd .r { display: flex; gap: 18px; align-items: center; letter-spacing: .18em; color: rgba(255,255,255,.4); }
+  .agenda { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.65); }
+  .agenda i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red); }
+  .core { position: absolute; left: 50%; top: 300px; transform: translate(-50%,-50%); width: 400px; height: 400px; }
+  .rail { position: absolute; top: 300px; height: 1px; width: 300px; }
+  .rail.a { left: 0; background: linear-gradient(90deg, transparent, rgba(225,6,0,.5)); }
+  .rail.b { right: 0; background: linear-gradient(270deg, transparent, rgba(225,6,0,.5)); }
+  .t { position: absolute; left: 0; right: 0; text-align: center; }
+  .phase { top: 505px; font-size: 76px; font-weight: 600; letter-spacing: -.04em; }
+  .hint { top: 600px; font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .32em; color: rgba(255,255,255,.35); }
+  .you { top: 640px; font-size: 16px; color: rgba(255,255,255,.42); }
+  .say { top: 668px; font-size: 21px; color: rgba(255,255,255,.88); }
+  .ev { left: 1110px; top: 300px; width: 340px; padding: 22px 24px; border-radius: 16px; background: #0d0d0f; border: 1px solid rgba(255,255,255,.1); }
+  .ev .k { display: flex; align-items: center; gap: 10px; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .24em; color: rgba(255,255,255,.45); }
+  .ev .k i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red); }
+  .ev .row { margin-top: 16px; display: flex; gap: 14px; }
+  .ev .row b { width: 4px; border-radius: 4px; background: var(--red); }
+  .ev h4 { font-size: 20px; font-weight: 700; }
+  .ev p { margin-top: 6px; font-size: 14px; color: rgba(255,255,255,.55); line-height: 1.5; }
+  .ev .ok { margin-top: 16px; font-size: 13px; font-weight: 600; color: #ff6a5c; }
 </style></head>
 <body><div class="stage">
   <div class="mark"><i></i>Relâmpago <small>Assistente de voz</small></div>
-
   <div class="win app">
-    <div class="win-bar"><b></b><b></b><b></b><span class="url">localhost:3000</span></div>
-    <div class="cockpit">
-      <div class="hud"><span><b>●</b> OUVINDO</span><span>AMERICA/SAO_PAULO · 18:42</span></div>
-      <div class="core">
-        <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
-        <div class="ticks" id="ticks"></div>
-        <div class="nucleus"></div>
-      </div>
-      <div class="say">
-        <p>“Marca treino de perna amanhã às 7h e reunião com o time às 14h.”</p>
-        <small>Silêncio detectado · enviando</small>
-      </div>
+    <div class="hd">
+      <div class="l"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#E10600" d="M13.5 1.5 4 13.5h6.5L9 22.5l10-13h-6.8z"/></svg>RELÂMPAGO</div>
+      <div class="r">SÃO PAULO 20:14 <span class="agenda"><i></i>AGENDA</span></div>
     </div>
+    <span class="rail a"></span><span class="rail b"></span>
+    <svg class="core" viewBox="0 0 400 400">
+      <defs>
+        <radialGradient id="s" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#ff3b2f"/><stop offset=".55" stop-color="#e10600"/><stop offset="1" stop-color="#5a0000"/></radialGradient>
+        <radialGradient id="h" r="50%"><stop offset=".45" stop-color="rgba(225,6,0,.35)"/><stop offset="1" stop-color="rgba(225,6,0,0)"/></radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="200" fill="url(#h)"/>
+      <g id="ticks" stroke="#e10600" stroke-linecap="round"></g>
+      <circle cx="200" cy="200" r="118" fill="none" stroke="rgba(225,6,0,.65)" stroke-width="2"/>
+      <circle cx="200" cy="200" r="104" fill="none" stroke="rgba(225,6,0,.35)" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="78" fill="url(#s)"/>
+      <ellipse cx="182" cy="172" rx="30" ry="18" fill="rgba(255,255,255,.14)"/>
+    </svg>
+    <div class="t phase">Falando</div>
+    <div class="t hint">TOQUE PARA INTERROMPER</div>
+    <div class="t you">“Marca treino de upper amanhã às oito da noite.”</div>
+    <div class="t say">Feito. Treino de upper amanhã, 20h às 21h, na agenda Treinos.</div>
   </div>
-
-  <div class="float event">
-    <div class="cal"><i></i>Treinos (Musculação)</div>
-    <h4>Treino de perna</h4>
-    <p>Amanhã · 07:00 – 08:00</p>
+  <div class="ev float">
+    <div class="k"><i></i>GOOGLE AGENDA</div>
+    <div class="row"><b></b><div><h4>Treino de upper</h4><p>Amanhã · 20:00 – 21:00<br>Treinos (Musculação)</p></div></div>
     <div class="ok">✓ Evento criado</div>
   </div>
-
-  <div class="float chip">gpt-4o-mini-transcribe → <b>agente</b> → Google Agenda → tts</div>
 </div>
 <script>
-  const t = document.getElementById('ticks');
-  for (let i = 0; i < 64; i++) {
-    const s = document.createElement('span');
-    const h = 10 + Math.abs(Math.sin(i * 0.9) * 26) + (i % 5) * 2;
-    s.style.height = h + 'px';
-    s.style.opacity = 0.35 + (h / 70) * 0.65;
-    s.style.transform = `rotate(${(i / 64) * 360}deg) translateY(150px)`;
-    t.appendChild(s);
+  const g = document.getElementById("ticks");
+  for (let i = 0; i < 96; i++) {
+    const a = (i / 96) * Math.PI * 2;
+    const amp = 12 + 22 * Math.abs(Math.sin(i * 0.37) * Math.cos(i * 0.11)) + (i % 5 === 0 ? 8 : 0);
+    const r0 = 128, r1 = r0 + amp;
+    const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    l.setAttribute("x1", 200 + Math.cos(a) * r0); l.setAttribute("y1", 200 + Math.sin(a) * r0);
+    l.setAttribute("x2", 200 + Math.cos(a) * r1); l.setAttribute("y2", 200 + Math.sin(a) * r1);
+    l.setAttribute("stroke-width", 2.4); l.setAttribute("opacity", 0.55 + amp / 80);
+    g.appendChild(l);
   }
 </script>
 </body></html>

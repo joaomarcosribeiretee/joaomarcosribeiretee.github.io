@@ -1,67 +1,65 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="_cover.css">
 <style>
-  :root { --c1: #f97316; --c2: #dc2626; }
-  .app { left: 180px; top: 150px; width: 1240px; height: 740px; display: grid; grid-template-rows: 44px 1fr; }
-  .body { display: grid; grid-template-columns: 230px 1fr; }
-  .side { border-right: 1px solid var(--line); padding: 24px 16px; display: flex; flex-direction: column; gap: 4px; }
-  .logo { font-weight: 800; font-size: 20px; margin: 0 10px 24px; letter-spacing: .02em; }
-  .logo span { color: #f97316; }
-  .nav { padding: 10px 12px; border-radius: 10px; font-size: 14px; color: var(--text-2); font-weight: 500; }
-  .nav.on { background: rgba(249,115,22,.14); color: #fff; }
-  .main { padding: 26px 30px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-content: start; }
-  .main h2 { grid-column: 1 / -1; font-size: 22px; display: flex; justify-content: space-between; align-items: center; }
-  .btn { height: 38px; padding: 0 16px; border-radius: 10px; background: #f97316; color: #1c0a00; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; }
-  .stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .stat { padding: 16px 18px; }
-  .stat b { display: block; margin-top: 8px; font-size: 26px; font-variant-numeric: tabular-nums; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th { text-align: left; font-size: 12px; color: var(--text-3); font-weight: 600; padding: 0 0 10px; text-transform: uppercase; letter-spacing: .06em; }
-  td { padding: 12px 0; border-top: 1px solid var(--line); }
-  .who { display: flex; align-items: center; gap: 10px; font-weight: 600; }
-  .who i { width: 30px; height: 30px; border-radius: 50%; background: #27272a; display: grid; place-items: center; font-style: normal; font-size: 12px; }
-  .st { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
-  .ok { background: rgba(52,211,153,.14); color: #6ee7b7; } .due { background: rgba(249,115,22,.14); color: #fdba74; }
-  .list { padding: 20px; }
-  .sheet { padding: 20px; }
-  .ex { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
-  .ex span:last-child { color: var(--text-2); font-variant-numeric: tabular-nums; }
-  .grp { display: inline-block; margin-top: 6px; font-size: 12px; color: #fdba74; font-weight: 700; }
+  :root { --c1: #6cf23a; --c2: #1d4d12; --lime: #72f33f; --bg: #0b0b0d; }
+  .app { left: 130px; top: 140px; width: 1040px; height: 790px; background: #1c1c21; font-family: "Segoe UI", Inter, sans-serif; }
+  .nav { height: 46px; display: flex; align-items: center; gap: 26px; padding: 0 26px; background: #16161a; border-bottom: 1px solid #2a2a30; font-size: 14px; }
+  .nav b { color: var(--lime); }
+  .nav span { color: var(--lime); font-weight: 600; }
+  .col { width: 520px; margin: 0 auto; padding-top: 28px; }
+  h2 { text-align: center; color: var(--lime); font-size: 30px; font-weight: 700; }
+  .mont { margin-top: 26px; display: flex; justify-content: space-between; align-items: center; }
+  .mont b { color: var(--lime); font-size: 22px; }
+  .gbtn { background: var(--lime); color: #111; font-weight: 700; font-size: 15px; border-radius: 3px; display: grid; place-items: center; height: 34px; }
+  .l { margin-top: 18px; font-size: 14px; color: #ddd; }
+  .sel { margin-top: 6px; height: 36px; border-radius: 4px; background: #2c2c31; color: #eee; font-size: 14px; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; }
+  .three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .obs { margin-top: 6px; height: 64px; border-radius: 4px; background: #2c2c31; padding: 10px; font-size: 13px; color: #ccc; font-family: "JetBrains Mono", monospace; }
+  .added { margin-top: 22px; padding: 18px; border-radius: 6px; background: #26262b; }
+  .added h4 { color: var(--lime); font-size: 19px; }
+  .ex { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 4px; background: #303036; font-size: 14px; color: #eee; }
+  .ex b { color: var(--lime); }
+  .ex i { font-style: normal; color: #111; background: var(--lime); border-radius: 3px; padding: 2px 8px; font-weight: 700; font-size: 12px; }
+  .home { left: 1100px; top: 170px; width: 400px; padding: 30px 32px; border-radius: 12px; background: #1c1c21; border: 1px solid #2f2f36; text-align: center; font-family: "Segoe UI", Inter, sans-serif; }
+  .home h5 { color: var(--lime); font-size: 22px; font-weight: 700; }
+  .home .gbtn { margin: 14px auto 0; width: 200px; height: 38px; }
+  .list { left: 1060px; top: 560px; width: 460px; padding: 20px 22px; border-radius: 12px; background: #1c1c21; border: 1px solid #2f2f36; font-family: "Segoe UI", Inter, sans-serif; }
+  .list h5 { color: var(--lime); font-size: 19px; text-align: center; margin-bottom: 12px; }
+  .list table { width: 100%; border-collapse: collapse; font-size: 13px; color: #ddd; }
+  .list th { text-align: left; color: var(--lime); font-weight: 600; padding: 6px; border-bottom: 1px solid #333; }
+  .list td { padding: 6px; border-bottom: 1px solid #2a2a30; }
 </style></head>
 <body><div class="stage">
-  <div class="mark"><i></i>UltraFit Gym <small>Gestão de academia</small></div>
+  <div class="mark"><i></i>Ultrafit <small>Gestão de academia</small></div>
   <div class="win app">
-    <div class="win-bar"><b></b><b></b><b></b><span class="url">ultrafit.app/alunos</span></div>
-    <div class="body">
-      <aside class="side"><div class="logo">ULTRA<span>FIT</span></div>
-        <div class="nav">Painel</div><div class="nav on">Alunos</div><div class="nav">Treinos</div><div class="nav">Avaliações</div><div class="nav">Exercícios</div></aside>
-      <section class="main">
-        <h2>Alunos <span class="btn">+ Novo aluno</span></h2>
-        <div class="stats">
-          <div class="card stat"><div class="label">Alunos ativos</div><b>128</b></div>
-          <div class="card stat"><div class="label">Treinos esta semana</div><b>342</b></div>
-          <div class="card stat"><div class="label">Avaliações pendentes</div><b>9</b></div>
-        </div>
-        <div class="card list">
-          <table>
-            <tr><th>Aluno</th><th>Plano</th><th>Avaliação</th></tr>
-            <tr><td><div class="who"><i>AC</i>Ana Costa</div></td><td class="muted">Hipertrofia</td><td><span class="st ok">Em dia</span></td></tr>
-            <tr><td><div class="who"><i>BL</i>Bruno Lima</div></td><td class="muted">Emagrecimento</td><td><span class="st due">Vence em 3 dias</span></td></tr>
-            <tr><td><div class="who"><i>CM</i>Carla Mendes</div></td><td class="muted">Condicionamento</td><td><span class="st ok">Em dia</span></td></tr>
-            <tr><td><div class="who"><i>DS</i>Diego Souza</div></td><td class="muted">Força</td><td><span class="st due">Pendente</span></td></tr>
-          </table>
-        </div>
-        <div class="card sheet">
-          <div class="label">Ficha · Ana Costa</div>
-          <div class="grp">Treino A · Peito e tríceps</div>
-          <div style="margin-top:10px">
-            <div class="ex"><span>Supino reto</span><span>4 × 10</span></div>
-            <div class="ex"><span>Crucifixo inclinado</span><span>3 × 12</span></div>
-            <div class="ex"><span>Tríceps corda</span><span>3 × 15</span></div>
-            <div class="ex"><span>Mergulho no banco</span><span>3 × 12</span></div>
-          </div>
-        </div>
-      </section>
+    <div class="nav"><b>ULTRAFIT</b><span>Alunos</span><span>Treinos</span><span>Vincular Treino</span></div>
+    <div class="col">
+      <h2>Montar Treino</h2>
+      <div class="mont"><b>Montando:</b><div class="gbtn" style="width:260px">Voltar</div></div>
+      <div class="l">Grupo Muscular</div><div class="sel">Costas <span>⌄</span></div>
+      <div class="l">Exercício</div><div class="sel">Remada Curvada <span>⌄</span></div>
+      <div class="three">
+        <div><div class="l">Séries</div><div class="sel">3 <span>⇕</span></div></div>
+        <div><div class="l">Repetições</div><div class="sel">10 <span>⇕</span></div></div>
+        <div><div class="l">Carga (kg)</div><div class="sel">40 <span>⇕</span></div></div>
+      </div>
+      <div class="l">Observações (opcional)</div><div class="obs">Realizar movimento lento na descida</div>
+      <div class="gbtn" style="width:180px;margin-top:16px">Adicionar Exercício</div>
+      <div class="added"><h4>Exercícios Adicionados</h4>
+        <div class="ex"><span><b>Remada Curvada</b> · 3x10 · 40 kg</span><i>✕</i></div>
+        <div class="ex"><span><b>Puxada Frontal Aberta</b> · 4x12 · 50 kg</span><i>✕</i></div>
+      </div>
     </div>
+  </div>
+  <div class="home float">
+    <h5>Sistema de Gestão ULTRAFIT</h5>
+    <div class="gbtn">Alunos</div><div class="gbtn">Treinos</div><div class="gbtn">Vincular Treino</div>
+  </div>
+  <div class="list float">
+    <h5>Treino de Costas</h5>
+    <table><tr><th>Exercício</th><th>Séries</th><th>Reps</th><th>Carga</th></tr>
+      <tr><td>Remada Curvada</td><td>3</td><td>10</td><td>40</td></tr>
+      <tr><td>Puxada Frontal Aberta</td><td>4</td><td>12</td><td>50</td></tr>
+      <tr><td>Remada Baixa Máquina</td><td>3</td><td>12</td><td>45</td></tr></table>
   </div>
 </div></body></html>

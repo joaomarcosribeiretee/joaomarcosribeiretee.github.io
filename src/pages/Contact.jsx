@@ -6,13 +6,15 @@ import { FiCheck, FiCopy, FiDownload, FiMail, FiSend } from "react-icons/fi";
 import { LuBriefcase, LuClock, LuGlobe, LuMapPin } from "react-icons/lu";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
+import PaperPlane, { PLANE_DURATION } from "../components/effects/PaperPlane";
+import { useCvFx } from "../components/effects/CvSheet";
 import { SOCIALS } from "../components/SocialIcons";
 import { useT } from "../contexts/LanguageContext";
 import { cvHref } from "../lib/cv";
 import { pressable, transitions } from "../lib/motion";
 import "../styles/Contact.css";
 
-const EMAIL = "jmribeirete@hotmail.com";
+export const EMAIL = "jmribeirete@hotmail.com";
 // white confetti would vanish on the light theme
 const confettiColors = () =>
   document.documentElement.dataset.theme === "light" ? ["#00739a", "#14161a"] : ["#00BFFF", "#ffffff"];
@@ -44,19 +46,33 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | null
   const [copied, setCopied] = useState(false);
+  const [plane, setPlane] = useState(null); // { key, origin } while the success plane flies
+  const cvFx = useCvFx();
 
   const fieldRefs = { name: useRef(null), email: useRef(null), message: useRef(null) };
   const emailTextRef = useRef(null);
+  const submitRef = useRef(null);
   const successTimer = useRef(0);
   const copiedTimer = useRef(0);
+  const planeTimer = useRef(0);
 
   useEffect(
     () => () => {
       clearTimeout(successTimer.current);
       clearTimeout(copiedTimer.current);
+      clearTimeout(planeTimer.current);
     },
     []
   );
+
+  const launchPlane = () => {
+    const button = submitRef.current;
+    if (!button || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = button.getBoundingClientRect();
+    setPlane({ key: Date.now(), origin: { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } });
+    clearTimeout(planeTimer.current);
+    planeTimer.current = setTimeout(() => setPlane(null), PLANE_DURATION * 1000 + 300);
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -71,6 +87,7 @@ const Contact = () => {
     setSubmitStatus("success");
     setFormData(EMPTY_FORM);
     setErrors({});
+    launchPlane();
     confetti({ particleCount: 120, spread: 70, origin: { y: 0.7 }, colors: confettiColors() });
     clearTimeout(successTimer.current);
     successTimer.current = setTimeout(() => setSubmitStatus(null), 6000);
@@ -225,7 +242,7 @@ const Contact = () => {
               download={meta.cvFile}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => confetti({ particleCount: 80, spread: 90, origin: { y: 0.8 }, colors: confettiColors() })}
+              onClick={(e) => cvFx.celebrate(e.currentTarget)}
               {...pressable}
             >
               <FiDownload aria-hidden="true" /> {t.downloadCV}
@@ -284,7 +301,7 @@ const Contact = () => {
             </div>
 
             <div className="form-footer">
-              <motion.button type="submit" className="btn btn-primary" disabled={isSubmitting} {...pressable}>
+              <motion.button ref={submitRef} type="submit" className="btn btn-primary" disabled={isSubmitting} {...pressable}>
                 {isSubmitting ? <span className="spinner" aria-hidden="true" /> : <FiSend aria-hidden="true" />}{" "}
                 {isSubmitting ? t.form.sending : t.form.sendButton}
               </motion.button>
@@ -302,6 +319,9 @@ const Contact = () => {
           </form>
         </Reveal>
       </div>
+
+      <AnimatePresence>{plane && <PaperPlane key={plane.key} origin={plane.origin} />}</AnimatePresence>
+      {cvFx.fx}
     </section>
   );
 };

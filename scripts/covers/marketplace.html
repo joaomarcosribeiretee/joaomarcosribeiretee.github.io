@@ -1,61 +1,82 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="_cover.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&display=block">
 <style>
-  :root { --c1: #a855f7; --c2: #2563eb; }
-  .app { left: 180px; top: 150px; width: 1240px; height: 740px; }
-  .top { display: flex; align-items: center; gap: 24px; padding: 18px 30px; border-bottom: 1px solid var(--line); }
-  .logo { font-weight: 800; font-size: 20px; }
-  .logo span { color: #c084fc; }
-  .search { flex: 1; height: 42px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--line); display: flex; align-items: center; padding: 0 16px; color: var(--text-3); font-size: 14px; }
-  .cart { position: relative; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line-2); display: grid; place-items: center; }
-  .cart::after { content: "3"; position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; background: #a855f7; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
-  .user { font-size: 14px; color: var(--text-2); }
-  .main { padding: 26px 30px; }
-  .cats { display: flex; gap: 8px; margin-bottom: 20px; }
-  .cats .pill.on { background: #a855f7; color: #fff; border-color: #a855f7; }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .prod { overflow: hidden; }
-  .img { height: 190px; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, rgba(168,85,247,.18), transparent 70%), #15151b; border-bottom: 1px solid var(--line); }
-  .info { padding: 14px 16px 16px; }
-  .info b { display: block; font-size: 15px; }
-  .info .muted { font-size: 12px; margin-top: 4px; }
-  .row { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; }
-  .price { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .add { height: 32px; padding: 0 12px; border-radius: 9px; background: rgba(168,85,247,.18); color: #d8b4fe; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
-  .stock { font-size: 11px; color: #6ee7b7; font-weight: 700; }
-  .login { right: 90px; top: 520px; width: 300px; padding: 22px; border-radius: 16px; background: #15151b; border: 1px solid var(--line-2); }
-  .login h4 { font-size: 18px; }
-  .field { margin-top: 12px; height: 40px; border-radius: 10px; border: 1px solid var(--line-2); display: flex; align-items: center; padding: 0 12px; color: var(--text-3); font-size: 13px; }
-  .login .go { margin-top: 14px; height: 42px; border-radius: 10px; background: #a855f7; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
-  .lock { margin-top: 10px; font-size: 12px; color: var(--text-3); font-family: "JetBrains Mono"; }
+  :root { --c1: #7ee02a; --c2: #1f5f0d; --lg: #9ccf6c; --neon: #8fe31b; }
+  .app { left: 120px; top: 140px; width: 1080px; height: 790px; background: #e3e5e1; font-family: Georgia, serif; }
+  .hdr { position: absolute; top: 58px; left: 18px; right: 18px; height: 52px; border-radius: 10px; background: var(--lg); display: flex; align-items: center; gap: 30px; padding: 0 26px; z-index: 2; }
+  .hdr .lo { font-family: "Archivo Black", sans-serif; font-size: 30px; color: #111; }
+  .hdr .s { flex: 1; height: 30px; border-radius: 99px; border: 2px solid #222; background: #b9df92; font: 13px Inter, sans-serif; color: #444; display: flex; align-items: center; padding: 0 14px; justify-content: space-between; }
+  .hdr .ic { display: flex; gap: 20px; font-size: 20px; color: #111; }
+  .hero { position: absolute; top: 44px; left: 0; right: 0; height: 410px; background: #050805; overflow: hidden; }
+  .hero svg { position: absolute; inset: 0; }
+  .hero h1 { position: absolute; right: 230px; top: 150px; text-align: right; font-family: Anton, sans-serif; color: var(--neon); font-size: 84px; line-height: .98; letter-spacing: .01em; text-shadow: 0 0 30px rgba(143,227,27,.35); }
+  .strip { position: absolute; top: 454px; left: 0; right: 0; bottom: 0; }
+  .ttl { text-align: center; margin-top: 16px; font-size: 14px; color: #222; }
+  .ttl b { display: block; letter-spacing: .12em; font-size: 15px; }
+  .prods { margin: 16px auto 0; display: flex; gap: 18px; justify-content: center; }
+  .pc { width: 200px; background: #f6f6f3; border: 1px solid #c9cbc5; padding: 10px; text-align: center; font-size: 13px; color: #222; }
+  .pc .img { height: 120px; background: #fff; border: 1px solid #ddd; display: grid; place-items: center; }
+  .pc b { display: block; margin-top: 6px; font-size: 15px; }
+  .pc .buy { margin-top: 8px; background: var(--lg); font: 600 13px Inter, sans-serif; padding: 6px; border-radius: 3px; }
+  .pp { left: 1060px; top: 210px; width: 460px; padding: 22px; border-radius: 10px; background: #dfe3dc; color: #222; font-family: Inter, sans-serif; display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: center; }
+  .pp .img { height: 160px; background: #fff; border: 1px solid #ccc; display: grid; place-items: center; }
+  .pp h5 { font-size: 18px; font-weight: 500; }
+  .pp .pr { font-size: 30px; font-weight: 700; margin-top: 4px; }
+  .pp small { display: block; font-size: 12px; color: #555; margin-top: 4px; }
+  .pp .add { margin-top: 12px; background: #7fbf4d; padding: 8px; text-align: center; border-radius: 3px; font-size: 13px; font-weight: 600; }
+  .cart { left: 1130px; top: 520px; width: 360px; padding: 20px; border-radius: 10px; background: #fff; color: #222; font-family: Inter, sans-serif; font-size: 14px; }
+  .cart h5 { font-size: 18px; margin-bottom: 12px; }
+  .cart .it { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
+  .cart .tot { display: flex; justify-content: space-between; margin-top: 12px; font-weight: 700; }
+  .cart .fin { margin-top: 12px; background: #222; color: #fff; text-align: center; padding: 10px; border-radius: 4px; font-weight: 600; }
 </style></head>
 <body><div class="stage">
-  <div class="mark"><i></i>Marketplace <small>Periféricos</small></div>
+  <div class="mark"><i></i>Marketplace <small>Node · Express · MySQL</small></div>
   <div class="win app">
-    <div class="win-bar"><b></b><b></b><b></b><span class="url">localhost:3000/produtos</span></div>
-    <div class="top"><div class="logo">peri<span>shop</span></div><div class="search">Buscar teclados, mouses, headsets…</div><div class="user">Olá, João</div><div class="cart">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 6h15l-2 9H8L6 3H3"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></div></div>
-    <div class="main">
-      <div class="cats"><span class="pill on">Todos</span><span class="pill">Teclados</span><span class="pill">Mouses</span><span class="pill">Headsets</span><span class="pill">Monitores</span></div>
-      <div class="grid">
-        <div class="card prod"><div class="img"><svg width="150" height="70" viewBox="0 0 150 70"><rect x="2" y="8" width="146" height="56" rx="10" fill="#26262f" stroke="#3f3f4a"/><g fill="#3a3a46">
-          <rect x="12" y="18" width="14" height="12" rx="3"/><rect x="30" y="18" width="14" height="12" rx="3"/><rect x="48" y="18" width="14" height="12" rx="3"/><rect x="66" y="18" width="14" height="12" rx="3"/><rect x="84" y="18" width="14" height="12" rx="3"/><rect x="102" y="18" width="14" height="12" rx="3"/><rect x="120" y="18" width="18" height="12" rx="3"/>
-          <rect x="12" y="34" width="20" height="12" rx="3"/><rect x="36" y="34" width="14" height="12" rx="3"/><rect x="54" y="34" width="14" height="12" rx="3"/><rect x="72" y="34" width="14" height="12" rx="3"/><rect x="90" y="34" width="14" height="12" rx="3"/><rect x="108" y="34" width="30" height="12" rx="3"/>
-          <rect x="40" y="50" width="70" height="8" rx="3" fill="#c084fc"/></g></svg></div>
-          <div class="info"><b>Teclado mecânico TKL</b><div class="muted">Switch red · RGB</div><div class="row"><span class="price">R$ 349</span><span class="add">+ Carrinho</span></div></div></div>
-        <div class="card prod"><div class="img"><svg width="70" height="110" viewBox="0 0 70 110"><rect x="4" y="4" width="62" height="102" rx="31" fill="#26262f" stroke="#3f3f4a"/><line x1="35" y1="8" x2="35" y2="44" stroke="#3f3f4a"/><rect x="31" y="18" width="8" height="16" rx="4" fill="#c084fc"/></svg></div>
-          <div class="info"><b>Mouse gamer 26K DPI</b><div class="muted">58 g · sem fio</div><div class="row"><span class="price">R$ 289</span><span class="add">+ Carrinho</span></div></div></div>
-        <div class="card prod"><div class="img"><svg width="120" height="110" viewBox="0 0 120 110"><path d="M18 64 C18 22 102 22 102 64" fill="none" stroke="#3f3f4a" stroke-width="10" stroke-linecap="round"/><rect x="6" y="58" width="28" height="44" rx="12" fill="#26262f" stroke="#3f3f4a"/><rect x="86" y="58" width="28" height="44" rx="12" fill="#26262f" stroke="#3f3f4a"/><rect x="14" y="70" width="12" height="20" rx="6" fill="#c084fc"/></svg></div>
-          <div class="info"><b>Headset 7.1</b><div class="muted">Microfone removível</div><div class="row"><span class="price">R$ 419</span><span class="add">+ Carrinho</span></div></div></div>
-        <div class="card prod"><div class="img"><svg width="150" height="110" viewBox="0 0 150 110"><rect x="6" y="6" width="138" height="80" rx="8" fill="#26262f" stroke="#3f3f4a"/><rect x="14" y="14" width="122" height="64" rx="4" fill="#1b1b22"/><path d="M14 64 L50 40 L80 56 L110 30 L136 46 V78 H14Z" fill="rgba(192,132,252,.25)"/><rect x="66" y="86" width="18" height="12" fill="#3f3f4a"/><rect x="46" y="98" width="58" height="6" rx="3" fill="#3f3f4a"/></svg></div>
-          <div class="info"><b>Monitor 27" 165 Hz</b><div class="muted">IPS · 1 ms</div><div class="row"><span class="price">R$ 1.299</span><span class="stock">3 em estoque</span></div></div></div>
+    <div class="win-bar" style="background:#1b1d1a"><b></b><b></b><b></b><span class="url">localhost:3000</span></div>
+    <div class="hero">
+      <svg viewBox="0 0 1080 410" preserveAspectRatio="none">
+        <defs><radialGradient id="gl" cx="30%" cy="60%" r="60%"><stop offset="0" stop-color="#1f5f0d" stop-opacity=".8"/><stop offset="1" stop-color="#050805" stop-opacity="0"/></radialGradient></defs>
+        <rect width="1080" height="410" fill="url(#gl)"/>
+        <g fill="none" stroke-linecap="round">
+          <path d="M-40,320 C120,180 260,420 420,250 S640,120 700,330" stroke="#8fe31b" stroke-width="26" opacity=".9"/>
+          <path d="M-40,320 C120,180 260,420 420,250 S640,120 700,330" stroke="#050805" stroke-width="10"/>
+          <path d="M40,60 C180,140 220,20 380,90 S520,200 600,60" stroke="#8fe31b" stroke-width="18" opacity=".75"/>
+          <path d="M40,60 C180,140 220,20 380,90 S520,200 600,60" stroke="#050805" stroke-width="6"/>
+          <path d="M120,400 C240,300 340,360 520,410" stroke="#e8f5d8" stroke-width="14" opacity=".9"/>
+        </g>
+        <g fill="#8fe31b"><circle cx="200" cy="190" r="10"/><circle cx="480" cy="160" r="7"/><circle cx="330" cy="300" r="6"/></g>
+      </svg>
+      <h1>PREÇOS FORA DA<br>GALÁXIA!!</h1>
+    </div>
+    <div class="hdr"><span class="lo">CHE</span><span class="s">Buscar produtos... <span>⌕</span></span><span class="ic">☏ &nbsp;⚇ &nbsp;🛒</span></div>
+    <div class="strip">
+      <div class="ttl">Veja nossos melhores<b>PERIFÉRICOS</b></div>
+      <div class="prods">
+        <div class="pc"><div class="img"><svg width="80" height="96" viewBox="0 0 80 96"><path d="M40 4 C64 4 72 30 72 54 C72 80 58 92 40 92 C22 92 8 80 8 54 C8 30 16 4 40 4Z" fill="#1d1d1f"/><line x1="40" y1="6" x2="40" y2="38" stroke="#444" stroke-width="2"/><path d="M28 62 q12 10 24 0" stroke="#e8a33b" stroke-width="3" fill="none"/></svg></div><b>Mouse Gamer</b>R$ 55,00<div class="buy">Comprar</div></div>
+        <div class="pc"><div class="img"><svg width="150" height="100" viewBox="0 0 150 100"><rect x="6" y="8" width="96" height="62" rx="3" fill="#2a1645"/><rect x="10" y="12" width="88" height="54" fill="url(#sc)"/><defs><linearGradient id="sc" x1="0" x2="1"><stop offset="0" stop-color="#7a2bd6"/><stop offset=".5" stop-color="#e0368b"/><stop offset="1" stop-color="#2b8bd6"/></linearGradient></defs><rect x="50" y="70" width="8" height="12" fill="#333"/><rect x="34" y="82" width="40" height="4" fill="#333"/><rect x="108" y="10" width="36" height="78" rx="3" fill="#151515"/><circle cx="126" cy="30" r="9" fill="none" stroke="#e0368b" stroke-width="3"/><circle cx="126" cy="56" r="9" fill="none" stroke="#2bd6c4" stroke-width="3"/></svg></div><b>Computador Gamer</b>R$ 4.000,00<div class="buy">Comprar</div></div>
+        <div class="pc"><div class="img"><svg width="160" height="60" viewBox="0 0 160 60"><rect x="2" y="6" width="156" height="48" rx="4" fill="#1b1b1d"/><g fill="#3a3a3e" id="k"></g></svg></div><b>Teclado Comum</b>R$ 40,00<div class="buy">Comprar</div></div>
       </div>
     </div>
   </div>
-  <div class="float login">
-    <h4>Entrar para anunciar</h4>
-    <div class="field">joao@email.com</div><div class="field">••••••••••</div>
-    <div class="go">Entrar</div>
-    <div class="lock">bcrypt · hash + salt</div>
+  <div class="pp float">
+    <div class="img"><svg width="150" height="100" viewBox="0 0 150 100"><rect x="6" y="8" width="96" height="62" rx="3" fill="#2a1645"/><rect x="10" y="12" width="88" height="54" fill="url(#sc2)"/><defs><linearGradient id="sc2" x1="0" x2="1"><stop offset="0" stop-color="#7a2bd6"/><stop offset=".5" stop-color="#e0368b"/><stop offset="1" stop-color="#2b8bd6"/></linearGradient></defs><rect x="50" y="70" width="8" height="12" fill="#333"/><rect x="34" y="82" width="40" height="4" fill="#333"/><rect x="108" y="10" width="36" height="78" rx="3" fill="#151515"/><circle cx="126" cy="30" r="9" fill="none" stroke="#e0368b" stroke-width="3"/><circle cx="126" cy="56" r="9" fill="none" stroke="#2bd6c4" stroke-width="3"/></svg></div>
+    <div><h5>Computador Gamer</h5><div class="pr">R$ 4000</div><small>Estoque: 2 unidades</small><div class="add">Adicionar ao Carrinho</div></div>
   </div>
-</div></body></html>
+  <div class="cart float">
+    <h5>Meu Carrinho</h5>
+    <div class="it"><span>Computador Gamer</span><span>R$ 4.000,00</span></div>
+    <div class="it"><span>Mouse Gamer</span><span>R$ 55,00</span></div>
+    <div class="tot"><span>Total</span><span>R$ 4.055,00</span></div>
+    <div class="fin">Finalizar compra</div>
+  </div>
+</div>
+<script>
+  const k = document.getElementById("k");
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 14; c++) {
+    const e = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    e.setAttribute("x", 8 + c * 10.4); e.setAttribute("y", 11 + r * 10); e.setAttribute("width", 8.4); e.setAttribute("height", 8); e.setAttribute("rx", 1.5); k.appendChild(e);
+  }
+</script>
+</body></html>
