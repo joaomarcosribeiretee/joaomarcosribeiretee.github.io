@@ -56,6 +56,7 @@
   /* type */
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Inria Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, "Liberation Mono", monospace;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-md: 1rem;
@@ -144,4 +145,13 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Recruiter mode (src/lib/recruiter.js) asks for the same calm as reduced motion. */
+html[data-recruiter="true"] *,
+html[data-recruiter="true"] *::before,
+html[data-recruiter="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { MotionConfig } from "framer-motion";
 
 import Header from "./components/Header";
@@ -7,10 +7,13 @@ import SocialIcons from "./components/SocialIcons";
 import Footer from "./components/Footer";
 import Magnetic from "./components/motion/Magnetic";
 import CommandPaletteHost from "./components/CommandPaletteHost";
+import RecruiterBrief from "./components/RecruiterBrief";
+import GameHost from "./game/GameHost";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { installInputModality } from "./lib/inputModality";
-import { startSmoothScroll } from "./lib/smoothScroll";
+import { isRecruiter, useRecruiter } from "./lib/recruiter";
+import { setSmoothScroll } from "./lib/smoothScroll";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -26,41 +29,55 @@ import "./styles/Cursor.css";
 installInputModality();
 
 const AppContent = () => {
-  const [isLoading, setIsLoading] = useState(shouldShowIntro);
+  const recruiter = useRecruiter();
+  // recruiter mode skips the intro too
+  const [isLoading, setIsLoading] = useState(() => shouldShowIntro() && !isRecruiter());
+  const wasRecruiter = useRef(recruiter);
 
   useEffect(() => {
-    if (!isLoading) startSmoothScroll();
-  }, [isLoading]);
+    if (!isLoading) setSmoothScroll(!recruiter);
+  }, [isLoading, recruiter]);
 
-  if (isLoading) return <LoadingScreen onLoadingComplete={() => setIsLoading(false)} />;
+  // turned on mid-page (⌘K, the hero link): bring the summary into view
+  useEffect(() => {
+    if (recruiter && !wasRecruiter.current) window.scrollTo({ top: 0, behavior: "auto" });
+    wasRecruiter.current = recruiter;
+  }, [recruiter]);
 
   return (
-    <div className="app-container">
-      <Header />
-      <SocialIcons variant="rail" />
+    // recruiter mode asks for the calm of reduced motion
+    <MotionConfig reducedMotion={recruiter ? "always" : "user"}>
+      {isLoading ? (
+        <LoadingScreen onLoadingComplete={() => setIsLoading(false)} />
+      ) : (
+        <div className="app-container">
+          <Header />
+          <SocialIcons variant="rail" />
 
-      <main>
-        <Home />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Contact />
-      </main>
+          <main>
+            {recruiter && <RecruiterBrief />}
+            <Home />
+            <About />
+            <Skills />
+            <Projects />
+            <Experience />
+            <Contact />
+          </main>
 
-      <Footer />
-      <CommandPaletteHost />
-      <Magnetic />
-    </div>
+          <Footer />
+          <CommandPaletteHost />
+          <GameHost />
+          <Magnetic />
+        </div>
+      )}
+    </MotionConfig>
   );
 };
 
 const App = () => (
   <LanguageProvider>
     <ThemeProvider>
-      <MotionConfig reducedMotion="user">
-        <AppContent />
-      </MotionConfig>
+      <AppContent />
     </ThemeProvider>
   </LanguageProvider>
 );

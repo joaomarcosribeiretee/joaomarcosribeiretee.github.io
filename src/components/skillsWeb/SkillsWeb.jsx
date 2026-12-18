@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { FiRefreshCw, FiVolume2, FiVolumeX } from "react-icons/fi";
 import { useTheme } from "../../contexts/ThemeContext";
 import { SKILL_CATEGORIES } from "../../data/skills";
+import { track } from "../../game/store";
 import { createScene } from "./scene";
 import * as sfx from "./audio";
 import { KEYS, OCTAVE_KEYS, OCTAVES, SONGS, songEvents, songLength } from "./music";
@@ -123,6 +124,7 @@ const SkillsWeb = ({ labels, children }) => {
       getFrame: frameBeside(wrapRef.current, copyRef.current, boxRef.current),
       reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
       onSoundAuto: setSoundState,
+      onPlay: () => track("note"),
     });
     return () => {
       clearInterval(player.current.timer);
@@ -191,6 +193,7 @@ const SkillsWeb = ({ labels, children }) => {
           if (player.current === run) {
             player.current = { timer: 0 };
             setPlaying(null);
+            track("song", id); // heard to the end
           }
         }
       };
@@ -221,6 +224,7 @@ const SkillsWeb = ({ labels, children }) => {
     const m = 12 * (octave.current + 1) + idx;
     const name = `${labels.notes[idx % 12]}${Math.floor(m / 12) - 1}`;
     scene.current?.note(m, { velocity: 0.8, lead: true, label: name });
+    track("note");
   };
 
   // keys play while the pointer is over the toy or focus is inside it

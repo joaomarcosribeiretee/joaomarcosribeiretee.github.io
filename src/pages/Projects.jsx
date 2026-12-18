@@ -1,6 +1,14 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useScroll, useSpring } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import { FaGithub } from "react-icons/fa";
 import {
   FiArrowUpRight,
@@ -18,6 +26,8 @@ import Reveal from "../components/Reveal";
 import { scrollToSection } from "../components/Header";
 import { useLanguage, useT } from "../contexts/LanguageContext";
 import { projects, PROJECT_FILTERS } from "../data/projects";
+import { BugHit, useBug } from "../game/Bug";
+import { track } from "../game/store";
 import { FILTER_EVENT, OPEN_PROJECT_EVENT } from "../lib/projectsFilter";
 import { DUR, EASE_DRAWER, EASE_OUT, fadeInUp, itemEnter, pressable, transitions } from "../lib/motion";
 import "../styles/Projects.css";
@@ -174,10 +184,13 @@ const ProjectCard = ({ project, copy, openLabel, onOpen, index, landing }) => {
   const extra = project.stack.length - CHIP_COUNT;
   const tilt = useTilt();
   const preview = usePreview(project.preview);
+  // bug hunt: the first project's cover is upside down
+  const flipOn = useBug("flip");
+  const flipped = flipOn && project.id === projects[0].id;
   return (
     <motion.li
       layout
-      className="project-card-item"
+      className={`project-card-item ${flipped ? "is-bugged" : ""}`}
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0, transition: itemEnter(index, 0.05, 0.3) }}
       exit={{ opacity: 0, scale: 0.96, transition: transitions.fast }}
@@ -220,6 +233,7 @@ const ProjectCard = ({ project, copy, openLabel, onOpen, index, landing }) => {
           </ul>
         </div>
       </motion.button>
+      {flipped && <BugHit id="flip" />}
     </motion.li>
   );
 };
@@ -268,6 +282,10 @@ const ProjectModal = ({ project, copy, t, onClose, onNavigate, position, flightF
   const scrollRef = useRef(null);
   const mediaRef = useRef(null);
   const { scrollYProgress } = useScroll({ container: scrollRef });
+  // a case read to the end (Reader achievement)
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    if (v > 0.97) track("caseEnd");
+  });
   const quality = project.quality?.[language] ?? [];
   const flying = Boolean(flightFrom);
 
@@ -619,6 +637,11 @@ const Projects = () => {
 
   const selectedRef = useRef(null);
   selectedRef.current = selected;
+
+  // every case opened counts (Curious, Marathon)
+  useEffect(() => {
+    if (selected) track("project", selected.id);
+  }, [selected]);
 
   const close = React.useCallback(() => {
     const current = selectedRef.current;

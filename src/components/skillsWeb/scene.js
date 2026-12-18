@@ -90,6 +90,7 @@ export const createScene = ({
   reduced,
   onSoundAuto,
   onNote,
+  onPlay, // the visitor played a note by hand (a strummed string or a released knot)
 }) => {
   const ctx = canvas.getContext("2d");
   const glow = document.createElement("canvas");
@@ -1145,6 +1146,7 @@ export const createScene = ({
       spawn(id, v, -1, 0.5 + vel * 0.4);
     }
     sfx.pluck({ freq: sfx.noteForLength(l.built, web.minLen, web.maxLen), velocity: 0.35 + vel * 0.65, pan: panAt(x) });
+    onPlay?.();
   };
 
   const updateCursor = () => {
@@ -1224,6 +1226,7 @@ export const createScene = ({
     emitFrom(point, 1);
     sfx.pluck({ freq: sfx.SCALE[Math.round((1 - ten) * 4)], velocity: 0.45 + ten * 0.55, pan: panAt(web.points[point].x) });
     if (ten > 0.5) sfx.pluck({ freq: sfx.SCALE[Math.round((1 - ten) * 4) + 5], velocity: 0.3, pan: panAt(web.points[point].x) });
+    onPlay?.();
     updateCursor();
   };
 

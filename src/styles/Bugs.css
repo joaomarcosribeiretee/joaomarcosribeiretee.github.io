@@ -1,0 +1,106 @@
+/* The planted bugs of the bug hunt (src/game/Bug.jsx): how each one looks while it is
+   live, and the invisible button that fixes it. Only rendered while the hunt is on. */
+
+.bug-host {
+  position: relative;
+}
+
+.bug-hit {
+  position: absolute;
+  inset: -6px;
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: var(--cursor-pointer);
+}
+
+.bug-hit:hover,
+.bug-hit:focus-visible {
+  outline: 2px dashed color-mix(in srgb, var(--danger) 75%, transparent);
+  outline-offset: 2px;
+}
+
+/* a broken value: red, monospaced, with an occasional RGB split */
+.bug-glitch {
+  font-family: var(--font-mono);
+  color: var(--danger);
+  animation: bug-glitch 3.2s steps(1, end) infinite;
+}
+
+@keyframes bug-glitch {
+  0%, 86%, 100% { text-shadow: none; translate: 0 0; }
+  88% { text-shadow: -2px 0 rgba(0, 191, 255, 0.8), 2px 0 rgba(255, 40, 80, 0.8); translate: 1px 0; }
+  91% { text-shadow: 2px 0 rgba(0, 191, 255, 0.8), -2px 0 rgba(255, 40, 80, 0.8); translate: -1px 0; }
+  94% { text-shadow: none; translate: 0 0; }
+}
+
+/* the typo: a spell-checker squiggle */
+.bug-typo {
+  text-decoration: underline wavy var(--danger);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+
+/* the crooked, twitching logo */
+.brand-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.brand-wrap.is-bugged .brand-logo {
+  rotate: -9deg;
+  animation: bug-twitch 2.8s steps(1, end) infinite;
+}
+
+@keyframes bug-twitch {
+  0%, 84%, 100% { translate: 0 0; }
+  86% { translate: 1px -1px; rotate: -6deg; }
+  89% { translate: -1px 1px; rotate: -12deg; }
+  92% { translate: 0 0; rotate: -9deg; }
+}
+
+/* the upside-down cover */
+.project-card-item.is-bugged {
+  position: relative;
+}
+
+.project-card-item.is-bugged .project-cover img {
+  rotate: 180deg;
+}
+
+.bug-hit--flip {
+  inset: 0 0 auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px 18px 0 0;
+}
+
+/* the dot that fell off the timeline */
+.timeline .timeline-dot[data-bugged] {
+  translate: 14px -6px;
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 30%, var(--bg));
+}
+
+.bug-hit--dot {
+  inset: auto;
+  left: -28px;
+  top: 6px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+@media (max-width: 520px) {
+  .bug-hit--dot {
+    left: -23px;
+  }
+}
+
+/* the forgotten placeholder */
+.contact textarea.is-bugged::placeholder {
+  font-family: var(--font-mono);
+  color: var(--danger);
+  opacity: 0.85;
+}

@@ -1,7 +1,8 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { track } from "../game/store";
 
 // Dark is the default. The choice is saved in localStorage and applied as
-// <html data-theme="dark|light">; public/index.html applies it before first paint.
+// <html data-theme="dark|light">; index.html applies it before first paint.
 const STORAGE_KEY = "portfolio-theme";
 const META_COLOR = { dark: "#09090b", light: "#f6f7f9" };
 
@@ -34,6 +35,7 @@ export const ThemeProvider = ({ children }) => {
     root.classList.add("theme-switching");
     setTimeout(() => root.classList.remove("theme-switching"), 400);
     setTheme((current) => (current === "dark" ? "light" : "dark"));
+    track("theme");
   }, []);
 
   const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme]);

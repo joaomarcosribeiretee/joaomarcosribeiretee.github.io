@@ -3,6 +3,7 @@ import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
 import { useT } from "../contexts/LanguageContext";
 import { SKILL_CATEGORIES } from "../data/skills";
+import { BugHit, useBug } from "../game/Bug";
 import "../styles/Skills.css";
 
 const SkillsWeb = lazy(() => import("../components/skillsWeb/SkillsWeb"));
@@ -56,7 +57,22 @@ const Skills = () => {
   const sectionRef = useRef(null);
   const [playable] = useState(canPlay);
   const near = useNearViewport(sectionRef, playable);
-  const header = <SectionHeader id="skills-title" title={t.title} subtitle={t.subtitle} />;
+  const undefinedBug = useBug("undefined");
+  // bug hunt: the subtitle ends in a glitched "undefined"
+  const [before, after] = t.subtitleBug.split("{bug}");
+  const subtitle = undefinedBug ? (
+    <>
+      {before}
+      <span className="bug-host">
+        <span className="bug-glitch">undefined</span>
+        <BugHit id="undefined" />
+      </span>
+      {after}
+    </>
+  ) : (
+    t.subtitle
+  );
+  const header = <SectionHeader id="skills-title" title={t.title} subtitle={subtitle} />;
 
   return (
     <section

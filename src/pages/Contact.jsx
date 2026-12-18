@@ -10,6 +10,8 @@ import PaperPlane, { PLANE_DURATION } from "../components/effects/PaperPlane";
 import { useCvFx } from "../components/effects/CvSheet";
 import { SOCIALS } from "../components/SocialIcons";
 import { useT } from "../contexts/LanguageContext";
+import { useBug } from "../game/Bug";
+import { squash, track } from "../game/store";
 import { cvHref } from "../lib/cv";
 import { pressable, transitions } from "../lib/motion";
 import "../styles/Contact.css";
@@ -36,9 +38,17 @@ const isValid = (name, value) =>
 const validate = (data) =>
   FIELD_ORDER.reduce((errors, name) => (isValid(name, data[name]) ? errors : { ...errors, [name]: true }), {});
 
+const LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit…";
+const centerOf = (el) => {
+  const r = el.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+};
+
 const Contact = () => {
   const t = useT("contact");
   const meta = useT("meta");
+  const game = useT("game");
+  const loremBug = useBug("lorem");
 
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
@@ -128,7 +138,10 @@ const Contact = () => {
         },
         "Z5f16b-UG0q8Kb3pG"
       )
-      .then(finishSuccess)
+      .then(() => {
+        track("contact");
+        finishSuccess();
+      })
       .catch((error) => {
         console.error("Erro ao enviar:", error);
         // the error stays until the next attempt (and so does what was typed)
@@ -284,7 +297,15 @@ const Contact = () => {
             </div>
             <div className="field">
               <label htmlFor="contact-message">{t.form.message}</label>
-              <textarea rows={5} placeholder={t.form.messagePlaceholder} {...fieldProps("message")} />
+              {/* bug hunt: a leftover lorem ipsum, fixed by clicking into the field */}
+              <textarea
+                rows={5}
+                placeholder={loremBug ? LOREM : t.form.messagePlaceholder}
+                className={loremBug ? "is-bugged" : undefined}
+                title={loremBug ? game.bugs.lorem : undefined}
+                onFocus={loremBug ? (e) => squash("lorem", centerOf(e.currentTarget)) : undefined}
+                {...fieldProps("message")}
+              />
               {fieldError("message")}
             </div>
 

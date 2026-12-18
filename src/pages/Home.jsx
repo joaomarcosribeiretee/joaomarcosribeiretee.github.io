@@ -1,11 +1,13 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { FiArrowRight, FiDownload } from "react-icons/fi";
+import { FiArrowRight, FiBriefcase, FiDownload } from "react-icons/fi";
 import { useT } from "../contexts/LanguageContext";
 import { scrollToSection } from "../components/Header";
+import { BugHit, useBug } from "../game/Bug";
 import { cvHref } from "../lib/cv";
 import { EASE_OUT, itemEnter, pressable } from "../lib/motion";
 import { getPerfTier } from "../lib/perfTier";
+import { setRecruiter, useRecruiter } from "../lib/recruiter";
 import { useCvFx } from "../components/effects/CvSheet";
 import "../styles/Home.css";
 
@@ -41,6 +43,9 @@ const Home = () => {
   const heroRef = useRef(null);
   const [tier] = useState(getPerfTier);
   const cvFx = useCvFx();
+  const recruiter = useRecruiter();
+  const recruiterCopy = useT("recruiter");
+  const typoBug = useBug("typo");
   useSpotlight(heroRef);
 
   const words = t.name.split(" ");
@@ -55,7 +60,7 @@ const Home = () => {
         <div className="home-grid" />
         <div className="home-glow home-glow--a" />
         <div className="home-glow home-glow--b" />
-        {tier !== "off" && (
+        {tier !== "off" && !recruiter && (
           <Suspense fallback={null}>
             <HeroParticles tier={tier} heroRef={heroRef} />
           </Suspense>
@@ -101,7 +106,15 @@ const Home = () => {
           {roleParts.map((part, i) => (
             <React.Fragment key={part}>
               {i > 0 && " · "}
-              <span className="home-role-part">{part}</span>
+              {typoBug && part.includes("Stack") ? (
+                // bug hunt: a typo with the spell-checker squiggle
+                <span className="home-role-part bug-host">
+                  <span className="bug-typo">{part.replace("Stack", "Stakc")}</span>
+                  <BugHit id="typo" />
+                </span>
+              ) : (
+                <span className="home-role-part">{part}</span>
+              )}
             </React.Fragment>
           ))}
         </motion.p>
@@ -134,6 +147,19 @@ const Home = () => {
             <FiDownload aria-hidden="true" /> {contact.downloadCV}
           </motion.a>
         </motion.div>
+
+        {!recruiter && (
+          <motion.button
+            type="button"
+            className="home-recruiter"
+            onClick={() => setRecruiter(true)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: itemEnter(8, 0.08, 0.9) }}
+          >
+            <FiBriefcase aria-hidden="true" /> {recruiterCopy.heroLink}
+            <FiArrowRight aria-hidden="true" className="home-recruiter-arrow" />
+          </motion.button>
+        )}
 
         <motion.dl
           className="home-facts"

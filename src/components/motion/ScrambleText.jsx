@@ -89,7 +89,6 @@ const ScrambleText = ({ text }) => {
           c === " " ? (
             " "
           ) : (
-            // eslint-disable-next-line react/no-array-index-key
             <span key={`${i}${c}`} className="scramble-char">
               {c}
             </span>

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { asset } from "../lib/asset";
 import { EASE_IN_OUT, transitions } from "../lib/motion";
 import "../styles/LoadingScreen.css";
 
@@ -52,7 +53,7 @@ const LoadingScreen = ({ onLoadingComplete }) => {
               />
             </svg>
             <motion.img
-              src={`${process.env.PUBLIC_URL}/icons/foto.png`}
+              src={asset("/icons/foto.png")}
               alt="João Marcos"
               className="loading-photo"
               initial={{ opacity: 0, scale: 0.95 }}

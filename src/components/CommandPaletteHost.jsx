@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
+import { track } from "../game/store";
 import { PALETTE_EVENT } from "../lib/commandPalette";
 
 const CommandPalette = lazy(() => import("./CommandPalette"));
@@ -24,6 +25,7 @@ const CommandPaletteHost = () => {
     const onKey = (e) => {
       if (e.key?.toLowerCase() !== "k" || !(e.metaKey || e.ctrlKey)) return;
       e.preventDefault();
+      if (!isOpen.current) track("palette"); // the bug hunt rewards knowing the shortcut
       setPalette(!isOpen.current);
     };
     const onOpen = () => setPalette(true);

@@ -5,6 +5,7 @@ import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
 import { useT } from "../contexts/LanguageContext";
 import { scrollToSection } from "../components/Header";
+import { BugHit, useBug } from "../game/Bug";
 import { requestProjectsFilter } from "../lib/projectsFilter";
 import "../styles/Experience.css";
 
@@ -19,8 +20,10 @@ const spotlight = (e) => {
 
 // A vertical timeline whose line fills as the user scrolls through it. A glowing head
 // rides the end of the fill, and each dot lights up once the line reaches it.
-const Timeline = ({ label, Icon, items, copy, offset = 0 }) => {
+const Timeline = ({ label, Icon, items, copy, offset = 0, bugFirstDot = false }) => {
   const ref = useRef(null);
+  // bug hunt: the first dot slipped off the line
+  const dotBug = useBug("dot") && bugFirstDot;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
   const headTop = useTransform(scrollYProgress, (v) => `${v * 100}%`);
   const headOpacity = useTransform(scrollYProgress, [0, 0.02, 0.98, 1], [0, 1, 1, 0]);
@@ -52,7 +55,13 @@ const Timeline = ({ label, Icon, items, copy, offset = 0 }) => {
 
         {items.map((item, i) => (
           <Reveal as="li" key={`${item.company}-${item.role}`} index={offset + i + 1} className="timeline-item">
-            <span className={`timeline-dot ${item.current ? "is-current" : ""}`} aria-hidden="true" />
+            {/* data-bugged, not a class: the dots' classes are toggled straight on the DOM */}
+            <span
+              className={`timeline-dot ${item.current ? "is-current" : ""}`}
+              data-bugged={dotBug && i === 0 ? "" : undefined}
+              aria-hidden="true"
+            />
+            {dotBug && i === 0 && <BugHit id="dot" />}
             <div className="timeline-card" onPointerMove={spotlight}>
               <p className="timeline-period">{item.period}</p>
               <h3 className="timeline-role">{item.role}</h3>
@@ -97,7 +106,7 @@ const Experience = () => {
       <div className="container">
         <SectionHeader id="experience-title" title={t.title} subtitle={t.subtitle} />
         <div className="experience-grid">
-          <Timeline label={t.workLabel} Icon={FiBriefcase} items={t.work} copy={t} />
+          <Timeline label={t.workLabel} Icon={FiBriefcase} items={t.work} copy={t} bugFirstDot />
           <Timeline label={t.educationLabel} Icon={FiBookOpen} items={t.education} copy={t} offset={1} />
         </div>
       </div>
