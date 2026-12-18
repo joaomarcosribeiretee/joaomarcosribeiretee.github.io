@@ -124,6 +124,7 @@ export const pt = {
       reset: "Tecer de novo",
       shot: "VAI TEIA!!",
       soundLabel: "Som da teia",
+      touchHint: "Toque nos nós ou passe o dedo de lado pelos fios.",
       erasLabel: "Tema e lança-teia de cada era",
       playEra: "Tocar o tema e o lança-teia de {name}",
       stopEra: "Parar o tema de {name}",

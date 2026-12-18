@@ -1,7 +1,7 @@
-import { test, expect, NOW } from "./fixtures";
+import { test, expect, NOW, scrollThrough } from "./fixtures";
 
 // Visual comparison: each part of the page is compared with a reference screenshot
-// (e2e/visual.spec.js-snapshots/, one set per OS since fonts render differently).
+// (e2e/__screenshots__/<os>/, one set per OS since fonts render differently).
 // After an intended visual change: `npm run test:visual:update`, then review the new
 // images in the diff before committing them.
 
@@ -15,11 +15,8 @@ const open = async (page, { theme } = {}) => {
   if (theme) await page.addInitScript((t) => localStorage.setItem("portfolio-theme", t), theme);
   await page.goto("/");
   await expect(page.locator("#contact")).toBeAttached();
-  for (const id of SECTIONS) {
-    await page.locator(`#${id}`).scrollIntoViewIfNeeded();
-    await page.mouse.wheel(0, 400);
-  }
-  await page.locator(".footer").scrollIntoViewIfNeeded();
+  await expect(page.locator(".footer")).toBeAttached();
+  await scrollThrough(page);
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all(

@@ -2,10 +2,11 @@ import { defineConfig, devices } from "@playwright/test";
 
 // End-to-end tests against the production build, served like GitHub Pages serves it
 // (scripts/serve.mjs: real 404 page for unknown paths). Run `npm run build` first.
-// Locally they use the installed Chrome; CI installs Playwright's Chromium.
+// Locally and in CI they run on Playwright's own Chromium (`npx playwright install
+// chromium` once): the reference screenshots then come from the same browser everywhere,
+// and an update or a crash of the installed Chrome can't break the suite.
 
 const PORT = 4173;
-const chrome = process.env.CI ? {} : { channel: "chrome" };
 
 export default defineConfig({
   testDir: "e2e",
@@ -25,22 +26,22 @@ export default defineConfig({
     {
       name: "desktop",
       testIgnore: [/mobile\.spec/, /visual/],
-      use: { ...devices["Desktop Chrome"], ...chrome, viewport: { width: 1440, height: 900 } },
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
     },
     {
       name: "mobile",
       testMatch: /(?<!visual-)mobile\.spec/,
-      use: { ...devices["Pixel 7"], ...chrome },
+      use: { ...devices["Pixel 7"] },
     },
     {
       name: "visual",
       testMatch: /visual\.spec/,
-      use: { ...devices["Desktop Chrome"], ...chrome, viewport: { width: 1440, height: 900 } },
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
     },
     {
       name: "visual-mobile",
       testMatch: /visual-mobile\.spec/,
-      use: { ...devices["Pixel 7"], ...chrome },
+      use: { ...devices["Pixel 7"] },
     },
   ],
   webServer: {

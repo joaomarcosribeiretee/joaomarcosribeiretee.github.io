@@ -35,6 +35,17 @@ const PUSH_EVENTS = [
 // known noise: a three.js deprecation notice, and requests the tests block on purpose
 const IGNORED = [/THREE\.Clock/, /ERR_FAILED/, /ERR_BLOCKED/];
 
+// Scrolls the whole page down in half-screen steps, so every block that fades in on
+// view has played (the visual tests screenshot blocks taller than the screen).
+export const scrollThrough = (page) =>
+  page.evaluate(async () => {
+    const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) {
+      window.scrollTo(0, y);
+      await frames();
+    }
+  });
+
 export const test = base.extend({
   errors: async ({ page }, use) => {
     const errors = [];

@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FiPause, FiPlay, FiRefreshCw, FiVolume2, FiVolumeX } from "react-icons/fi";
 import { useTheme } from "../../contexts/ThemeContext";
-import { SKILL_CATEGORIES } from "../../data/skills";
 import { track } from "../../game/store";
 import { createScene } from "./scene";
+import { WEB_SKILLS } from "./skills";
 import * as sfx from "./audio";
 import { KEYS, OCTAVE_KEYS, OCTAVES, SONGS, songEvents, songLength } from "./music";
 import { HAPTIC, buzz } from "../../lib/haptics";
@@ -16,20 +16,7 @@ import { HAPTIC, buzz } from "../../lib/haptics";
 // play notes on the spokes; Z/X (or the stepper) change the octave.
 // Decorative: the skills grid below stays the accessible source.
 
-const PICK = [
-  "openai", "langchain", "claude-api", "langgraph", "mcp",
-  "playwright", "cypress", "postman",
-  "react", "nextjs", "typescript", "tailwind", "electron",
-  "nodejs", "python", "fastapi", "postgresql", "supabase", "prisma",
-  "docker", "git", "figma",
-];
-
-// primaries first: they take the inner ring
-const SKILLS = (() => {
-  const all = SKILL_CATEGORIES.flatMap((c) => c.skills);
-  const list = PICK.map((id) => all.find((s) => s.id === id)).filter(Boolean);
-  return [...list.filter((s) => s.primary), ...list.filter((s) => !s.primary)];
-})();
+const SKILLS = WEB_SKILLS;
 
 const ICON_COLORS = {
   dark: { icon: "#ededef", primary: "#00bfff" },

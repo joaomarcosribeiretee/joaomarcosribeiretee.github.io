@@ -755,3 +755,175 @@
     height: 44px;
   }
 }
+
+/* ---------- Touch web (touch screens and narrow windows) ----------
+   The lighter web (skillsWeb/TouchWeb.jsx): drawn once as SVG, the technologies on its
+   knots. Threads spin in the first time it is seen; a plucked thread lights up while
+   it vibrates. The sound button sits in the corner, outside the decorative stage. */
+
+.touch-web {
+  position: relative;
+  width: min(100%, 420px);
+  margin: 0 auto clamp(16px, 5vw, 32px);
+}
+
+.touch-web-stage {
+  position: relative;
+  aspect-ratio: 1;
+  /* vertical swipes scroll the page; sideways ones strum the threads */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(closest-side, var(--accent-glow-soft), transparent 78%);
+}
+
+.touch-web-stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.touch-web-thread {
+  fill: none;
+  stroke: var(--text);
+  stroke-opacity: 0.3;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition:
+    stroke-dashoffset 560ms var(--ease-out) var(--d, 0ms),
+    stroke var(--dur-slow) var(--ease-out),
+    stroke-opacity var(--dur-slow) var(--ease-out);
+}
+
+.touch-web-thread.is-spiral {
+  stroke-opacity: 0.2;
+}
+
+.touch-web-stage.is-spun .touch-web-thread {
+  stroke-dashoffset: 0;
+}
+
+.touch-web-thread.is-lit {
+  stroke: var(--accent);
+  stroke-opacity: 0.9;
+  stroke-width: 1.4;
+  transition:
+    stroke-dashoffset 0s,
+    stroke var(--dur-press) var(--ease-out),
+    stroke-opacity var(--dur-press) var(--ease-out);
+}
+
+.touch-web-node {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-size: 15px;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity var(--dur-slow) var(--ease-out) var(--d, 0ms),
+    scale 420ms var(--ease-out) var(--d, 0ms);
+}
+
+.touch-web-node.is-primary {
+  width: 34px;
+  height: 34px;
+  font-size: 17px;
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+
+.touch-web-stage.is-spun .touch-web-node {
+  opacity: 1;
+  scale: 1;
+}
+
+.touch-web-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% calc(-100% - 24px);
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--text-strong);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.touch-web-label.is-shown {
+  opacity: 1;
+}
+
+.touch-web-sound {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: 18px;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.touch-web-sound.is-on {
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+
+.touch-web-sound:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.touch-web-hint {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--text-3);
+}
+
+/* no spinning in: the web is simply there */
+@media (prefers-reduced-motion: reduce) {
+  .touch-web-thread,
+  .touch-web-node {
+    transition-delay: 0s !important;
+  }
+}
+
+html[data-recruiter="true"] .touch-web-thread,
+html[data-recruiter="true"] .touch-web-node {
+  transition-delay: 0s !important;
+}
+
+@media print {
+  .touch-web {
+    display: none;
+  }
+}

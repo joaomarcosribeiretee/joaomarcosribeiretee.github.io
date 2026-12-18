@@ -7,8 +7,10 @@ import { BugHit, useBug } from "../game/Bug";
 import "../styles/Skills.css";
 
 const SkillsWeb = lazy(() => import("../components/skillsWeb/SkillsWeb"));
+const TouchWeb = lazy(() => import("../components/skillsWeb/TouchWeb"));
 
-// Wide screens with a mouse; touch and small screens get the grid alone.
+// Wide screens with a mouse get the playable web; touch and small screens a lighter
+// one (tap and swipe), above the grid.
 const canPlay = () => window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)").matches;
 
 // Mount the web shortly before the section scrolls into view, not on page load.
@@ -57,6 +59,7 @@ const Skills = () => {
   const sectionRef = useRef(null);
   const [playable] = useState(canPlay);
   const near = useNearViewport(sectionRef, playable);
+  const nearTouch = useNearViewport(sectionRef, !playable);
   const undefinedBug = useBug("undefined");
   // bug hunt: the subtitle ends in a glitched "undefined"
   const [before, after] = t.subtitleBug.split("{bug}");
@@ -96,6 +99,20 @@ const Skills = () => {
 
       <div className="container">
         {!playable && header}
+
+        {/* touch screens: the light web; its box is reserved so nothing jumps when it arrives */}
+        {!playable && (
+          <div className="touch-web">
+            {nearTouch ? (
+              <Suspense fallback={<div className="touch-web-stage" />}>
+                <TouchWeb labels={t.play} />
+              </Suspense>
+            ) : (
+              <div className="touch-web-stage" />
+            )}
+            <p className="touch-web-hint">{t.play.touchHint}</p>
+          </div>
+        )}
 
         {/* a spec sheet: one row per category, name and count on the left, chips on the right */}
         <div className="skills-sheet">

@@ -155,3 +155,25 @@ html[data-recruiter="true"] *::after {
   animation-iteration-count: 1 !important;
   scroll-behavior: auto !important;
 }
+
+/* Touch screens: no backdrop blur. A phone redoes the blur for every frame that scrolls
+   under it (the header, the chips on the project covers) and for every frame of a sheet
+   sliding in; an almost opaque glass reads the same and costs nothing. (:root outranks
+   the component sheets, which load after this one.) */
+@media (hover: none) and (pointer: coarse) {
+  :root .header.is-scrolled,
+  :root .site-menu,
+  :root .project-open,
+  :root .media-tabs,
+  :root .modal-close {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--glass-strong);
+  }
+
+  :root .modal-backdrop,
+  :root .palette-backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

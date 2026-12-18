@@ -291,7 +291,7 @@ const ProjectCard = ({ project, copy, openLabel, onOpen, index, landing }) => {
       >
         <motion.span className="project-glare" style={tilt.glare} aria-hidden="true" />
         <div className="project-cover">
-          <img src={project.cover} alt="" loading="lazy" width="1600" height="1000" />
+          <img src={project.cover} alt="" loading="lazy" decoding="async" width="1600" height="1000" />
           {preview.video}
           <span className="project-open" aria-hidden="true">
             {openLabel} <FiArrowUpRight />
@@ -713,7 +713,7 @@ const ProjectModal = ({ project, copy, t, onClose, onNavigate, position, next, f
                     {...pressable}
                   >
                     <span className="modal-next-cover">
-                      <img src={next.cover} alt="" loading="lazy" />
+                      <img src={next.cover} alt="" loading="lazy" decoding="async" />
                     </span>
                     <span className="modal-next-text">
                       <span className="modal-next-label">{t.next}</span>

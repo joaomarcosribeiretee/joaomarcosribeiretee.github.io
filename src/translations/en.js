@@ -124,6 +124,7 @@ export const en = {
       reset: "Spin again",
       shot: "THWIP!",
       soundLabel: "Web sound",
+      touchHint: "Tap the knots or swipe sideways across the threads.",
       erasLabel: "Each era's theme and web-shooter",
       playEra: "Play the {name} theme and web-shooter",
       stopEra: "Stop the {name} theme",

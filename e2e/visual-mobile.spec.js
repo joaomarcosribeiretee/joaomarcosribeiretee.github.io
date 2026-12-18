@@ -1,4 +1,4 @@
-import { test, expect, NOW } from "./fixtures";
+import { test, expect, NOW, scrollThrough } from "./fixtures";
 
 // Visual comparison on a phone (see visual.spec.js for how the references work).
 
@@ -8,9 +8,7 @@ const open = async (page) => {
   await page.clock.setFixedTime(NOW);
   await page.goto("/");
   await expect(page.locator("#contact")).toBeAttached();
-  for (const id of ["about", "skills", "projects", "experience", "contact"]) {
-    await page.locator(`#${id}`).scrollIntoViewIfNeeded();
-  }
+  await scrollThrough(page);
   await page.evaluate(async () => {
     await document.fonts.ready;
     document.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
